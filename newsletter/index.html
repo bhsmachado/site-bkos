@@ -1,0 +1,83 @@
+---
+layout: default
+title: Receba as novidades da BKOS
+description: Cadastre seu e-mail e receba as notícias do ramo da beleza, da terapia capilar e da cosmetologia, os textos do blog do Bruno e os lançamentos Grandha.
+---
+<style>
+#nl [hidden]{display:none!important}
+#nl{max-width:600px;margin:0 auto;padding-block:32px 72px}
+#nl .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px 22px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:16px}
+#nl h1{font-family:var(--display);font-weight:500;font-size:2.3rem;line-height:1.1;margin:0;text-wrap:balance}
+#nl .lead{color:var(--muted);margin:0}
+#nl ul.ben{margin:0;padding-left:20px;color:var(--ink)}#nl ul.ben li{margin:4px 0}
+#nl label{font-weight:500;display:block;margin-bottom:6px}
+#nl .opt{font-weight:400;color:var(--muted);font-size:.85rem}
+#nl input[type=text],#nl input[type=email],#nl input[type=tel]{width:100%;font:inherit;font-size:1.05rem;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:48px}
+#nl input:focus{outline:2px solid var(--gold);outline-offset:2px}
+#nl .ops{display:flex;flex-wrap:wrap;gap:8px}
+#nl .op input{position:absolute;opacity:0;pointer-events:none}
+#nl .op span{display:inline-block;padding:9px 16px;border:1px solid var(--line);border-radius:999px;cursor:pointer;background:var(--bg)}
+#nl .op input:checked+span{background:var(--sage);border-color:var(--sage);color:var(--card)}
+#nl .op input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+#nl .lgpd{display:flex;gap:10px;align-items:flex-start;font-size:.92rem;color:var(--muted)}
+#nl .lgpd input{width:20px;height:20px;margin-top:2px;flex:none}
+#nl .err{color:#b4462f;font-size:.88rem;min-height:1em}
+#nl button{font:inherit;font-size:1.05rem;font-weight:500;background:var(--sage);color:var(--card);border:0;border-radius:999px;padding:14px 22px;cursor:pointer;min-height:50px}
+#nl button:disabled{opacity:.6}
+#nl .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+#nl .ok h2{font-family:var(--display);font-weight:500;font-size:1.9rem;margin:0}
+</style>
+<section id="nl">
+<form class="box" id="f" novalidate>
+  <h1>Receba as novidades da BKOS</h1>
+  <p class="lead">Um e-mail de vez em quando, sem excesso. Você recebe:</p>
+  <ul class="ben">
+    <li>notícias do ramo da beleza, da terapia capilar e da cosmetologia;</li>
+    <li>os textos novos do blog, com a revisão do Bruno;</li>
+    <li>lançamentos Grandha e condições especiais para quem é da casa.</li>
+  </ul>
+  <div><label for="nome">Seu nome</label><input type="text" id="nome" autocomplete="name" required></div>
+  <div><label for="email">Seu e-mail</label><input type="email" id="email" autocomplete="email" inputmode="email" required></div>
+  <div><span class="lb" style="font-weight:500;display:block;margin-bottom:6px">Você é</span>
+    <div class="ops">
+      <label class="op"><input type="radio" name="perfil" value="Profissional da beleza" checked><span>Profissional da beleza</span></label>
+      <label class="op"><input type="radio" name="perfil" value="Profissional da saúde"><span>Profissional da saúde</span></label>
+      <label class="op"><input type="radio" name="perfil" value="Cuido do cabelo em casa"><span>Cuido do cabelo em casa</span></label>
+    </div></div>
+  <div><label for="cidade">Cidade <span class="opt">(opcional)</span></label><input type="text" id="cidade" autocomplete="address-level2"></div>
+  <div><label for="whats">WhatsApp <span class="opt">(opcional)</span></label><input type="tel" id="whats" autocomplete="tel" inputmode="tel" placeholder="(77) 9 0000-0000"></div>
+  <div class="hp" aria-hidden="true"><label for="site_web">Não preencha</label><input type="text" id="site_web" tabindex="-1" autocomplete="off"></div>
+  <label class="lgpd"><input type="checkbox" id="lgpd"><span>Autorizo a BKOS a guardar meu nome e e-mail para enviar novidades. Posso pedir para sair a qualquer momento (LGPD).</span></label>
+  <p class="err" id="err" role="alert"></p>
+  <button type="submit" id="bt">Quero receber</button>
+</form>
+<div class="box ok" id="ok" hidden>
+  <h2 id="okh">Pronto, cadastro feito!</h2>
+  <p class="lead">Você vai receber um e-mail de boas-vindas. Enquanto isso, siga a BKOS no Instagram: <a href="https://instagram.com/bkos.oficial" target="_blank" rel="noopener">@bkos.oficial</a>.</p>
+  <p class="lead"><a href="/blog/">Ler o blog</a> · <a href="/noticias.html">Ver as notícias</a></p>
+</div>
+</section>
+<script>
+(function(){
+var SCRIPT_URL='https://script.google.com/macros/s/AKfycbzD7rZcSSmKH3MBd-gjvV1Dg6F3xd753_DT6oD0l8nA5PwquNi-kUkK3ngD_Zx8tEZF/exec';
+var $=function(id){return document.getElementById(id)};
+var f=$('f'),err=$('err'),bt=$('bt');
+var src=new URLSearchParams(location.search).get('origem')||'site';
+f.addEventListener('submit',function(e){
+  e.preventDefault();err.textContent='';
+  var nome=$('nome').value.trim(),email=$('email').value.trim();
+  if(nome.length<2){err.textContent='Escreva o seu nome.';$('nome').focus();return}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){err.textContent='Confira o e-mail.';$('email').focus();return}
+  if(!$('lgpd').checked){err.textContent='Marque a autorização para receber as novidades.';return}
+  var p=document.querySelector('input[name=perfil]:checked');
+  var d={form:'newsletter',nome:nome,email:email,perfil:p?p.value:'',cidade:$('cidade').value.trim(),whats:$('whats').value.trim(),lgpd:'Sim',origem:src,site_web:$('site_web').value};
+  if(d.site_web)return;
+  bt.disabled=true;bt.textContent='Enviando...';
+  fetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)})
+   .then(function(r){return r.json()}).then(function(j){if(!j.ok)throw new Error(j.erro||'erro');
+     f.hidden=true;$('ok').hidden=false;$('okh').textContent='Pronto, '+nome.split(' ')[0]+'!';window.scrollTo({top:0})})
+   .catch(function(){bt.disabled=false;bt.textContent='Quero receber';
+     err.innerHTML='Não consegui enviar agora. Tente de novo em instantes ou mande "Quero receber as novidades" no <a href="https://wa.me/5577988129822?text=Quero%20receber%20as%20novidades%20da%20BKOS" target="_blank" rel="noopener">WhatsApp (77) 98812-9822</a>.'});
+});
+})();
+</script>
