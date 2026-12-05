@@ -60,7 +60,7 @@ image: /img/og-cadastro.jpg
 </style>
 
 <main><div class="wrap"><div id="cad">
-<div class="ped" id="ped" hidden><div class="ped-h"><b>Seu pedido</b><span id="ped-t"></span></div><ul id="ped-l"></ul><p class="ped-n">Confirme seus dados uma vez só e o pedido chega na hora para o Bruno, que combina pagamento e entrega com você. <a href="/catalogo/">Voltar ao catálogo</a> (nada se perde).</p></div>
+<div class="ped" id="ped" hidden><div class="ped-h"><b>Seu pedido</b><span id="ped-t"></span></div><ul id="ped-l"></ul><p class="ped-n">Confirme seus dados uma vez só e o pedido chega na hora para a nossa equipe, que combina pagamento e entrega com você. <a href="/catalogo/">Voltar ao catálogo</a> (nada se perde).</p></div>
 <div class="prog" id="prog" hidden><span id="pt"></span><div class="bar"><i id="pb" style="width:0%"></i></div><span id="pn"></span></div>
 
 <form id="f" novalidate>
@@ -343,7 +343,7 @@ function resumo(d){
 }
 function fim(d,j){
   try{localStorage.removeItem(RASC)}catch(e){}
-  if(PED&&j&&j.pedido){CART.limpa();$('ped').hidden=true;$('h-fim').textContent='Pedido e cadastro recebidos!';$('fim-ok').textContent='Pedido '+j.pedido+'. O Bruno já recebeu o seu pedido e os seus dados, e vai chamar você no WhatsApp para combinar pagamento e entrega. Mandei uma cópia para o seu e-mail.'}
+  if(PED&&j&&j.pedido){CART.limpa();$('ped').hidden=true;$('h-fim').textContent='Pedido e cadastro recebidos!';$('fim-ok').textContent='Pedido '+j.pedido+'. Já recebemos o seu pedido e os seus dados, e vamos chamar você no WhatsApp para combinar pagamento e entrega. Mandamos uma cópia para o seu e-mail.'}
   f.hidden=true;$('prog').hidden=true;$('fim').hidden=false;
   var nome=primeiro();if(nome)$('h-fim').textContent=(PED&&j&&j.pedido?'Pedido recebido, obrigado, ':'Obrigado, ')+nome+'!';
   if(!SCRIPT_URL){$('fim-ok').hidden=true;$('fim-wa').hidden=false;$('wa-envio').href='https://wa.me/'+WA+'?text='+encodeURIComponent('*CADASTRO DE CLIENTE BKOS*\n'+resumo(d)+'\nAutorizo o uso dos dados (LGPD): sim\nQuer receber novidades: '+d.novidades)}
