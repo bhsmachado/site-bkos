@@ -141,3 +141,21 @@ section.res{padding-block:0 8px}
 @media (max-width:720px){.busca .bx{flex-wrap:wrap;gap:6px}.busca .mini{flex:1 1 100%;order:0}.busca .bx .vit-nec{flex:1 1 0;order:1}.busca .conta{order:2;font-size:.72rem}.busca .fx{padding-top:6px}}
 @media (max-width:720px){.srvs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:8px;margin-top:10px}.srvs::-webkit-scrollbar{display:none}.srv{flex:0 0 82%;scroll-snap-align:start;min-height:92px;grid-template-columns:1fr 32%}.srv b{font-size:.9rem}.srv span{font-size:.76rem}.srv em{font-size:.74rem}}
 @media (max-width:720px){.busca{padding-block:6px 4px}.busca .conta,.vit-nec::before{display:none}.busca .mini input{padding:7px 2px}.busca .fx{padding-top:5px}}
+
+/* v3 05/12: banner mais baixo, busca numa linha */
+.cat-bnr .bnr-sl{min-height:210px}.cat-bnr .bnr-tx{padding:22px 34px;gap:6px}.cat-bnr .bnr-tx h2{font-size:clamp(1.4rem,2.6vw,2rem)}.cat-bnr .bnr-tx p{font-size:.95rem}.cat-bnr .bnr-bt{margin-top:4px;padding:8px 18px;font-size:.9rem}
+.cat-bnr .bnr-sl{grid-template-columns:minmax(0,50%) minmax(0,50%)}
+.busca{padding-block:6px}
+.busca .bx{display:flex;align-items:center;gap:10px}
+.busca .mini{flex:0 0 230px;max-width:230px}
+.busca .mini input{padding:6px 2px;font-size:.88rem}
+.busca .fx{flex:1;min-width:0;padding-top:0}
+.busca .bx .vit-nec{flex:none;overflow:visible}
+.vit-nec::before{content:none}
+.vit-nec button{min-height:28px;padding:3px 10px}
+.busca .chip{min-height:28px;padding:3px 10px}
+@media (max-width:720px){.cat-bnr .bnr-sl{grid-template-rows:auto 140px}.cat-bnr .bnr-tx{padding:16px 18px 12px}.cat-bnr .bnr-tx h2{font-size:1.25rem}.cat-bnr .bnr-tx p{font-size:.86rem}
+.busca .bx{flex-wrap:wrap;gap:6px}.busca .mini{flex:1 1 100%;max-width:none}.busca .fx{flex:1 1 100%;padding-top:0}}
+.cat-bnr .bnr-im{position:relative}.cat-bnr .bnr-im img{position:absolute;inset:0}
+@media (max-width:720px){.cat-bnr .bnr-sl{grid-template-columns:1fr}}
+.cat-bnr .bnr-im{background:#F2F1EE}.cat-bnr .bnr-im img{object-fit:contain}
