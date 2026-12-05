@@ -1,4 +1,4 @@
-/* Carrinho BKOS: monta o pedido no navegador e envia ao Bruno; pagamento e entrega combinados direto com ele. */
+/* Carrinho BKOS: monta o pedido no navegador e envia à equipe BKOS; pagamento e entrega combinados com o cliente. */
 (function(){
   var C=window.CATALOGO;if(!C)return;
   var P={};C.produtos.forEach(function(p){P[p.c]=p});
@@ -56,13 +56,13 @@
     var it=itens(),E=ent();
     var lista=it.length?it.map(function(i){return '<div class="cx-i"><img src="'+(i.p.img||'/img/simbolo.png')+'" alt=""><div><div class="n">'+esc(i.p.n)+'</div><div class="v">'+i.p.pf+' cada</div></div>'+
       '<div class="cx-q"><button type="button" data-m="'+i.p.c+'" aria-label="Menos">−</button><span>'+i.q+'</span><button type="button" data-p="'+i.p.c+'" aria-label="Mais">+</button></div></div>'}).join(''):'<p class="cx-vazio">Escolha seus produtos: toque em "Adicionar" ou em "Adicionar família".</p>';
-    var form=it.length?'<div class="cx-t"><span>Total</span><span>'+brl(total())+'</span></div><small>Preço sugerido ao público (tabela Grandha). É profissional? O Bruno prepara seu orçamento com o preço profissional.</small>'+
+    var form=it.length?'<div class="cx-t"><span>Total</span><span>'+brl(total())+'</span></div><small>Preço sugerido ao público (tabela Grandha). É profissional? Nossa equipe prepara seu orçamento com o preço profissional.</small>'+
       '<h3 class="cx-sub">Entrega</h3><p class="cx-nota">Somos uma loja virtual: entregamos direto para você, no endereço do seu cadastro ou no local que você escolher.</p>'+
       '<label for="cx-onde">Onde entregar</label><select id="cx-onde"><option value="cad">No endereço do meu cadastro</option><option value="outro"'+(E.onde==='outro'?' selected':'')+'>Em outro local</option></select>'+
       '<div id="cx-lw"'+(E.onde==='outro'?'':' hidden')+'><label for="cx-local">Endereço de entrega</label><textarea id="cx-local" rows="2" placeholder="Rua, número, bairro, cidade e um ponto de referência">'+esc(E.local||'')+'</textarea></div>'+
       '<label class="cx-chk"><input type="checkbox" id="cx-urg"'+(E.urg?' checked':'')+'> Preciso com urgência (combinamos a entrega expressa com você)</label>'+
       '<label for="cx-obs">Observação (opcional)</label><textarea id="cx-obs" rows="2" placeholder="Ex.: melhor horário para receber, dúvida sobre algum produto...">'+esc(E.obs||'')+'</textarea>'+
-      '<p class="cx-aviso"><b>Simples assim:</b> você toca em Comprar, confirma seus dados e o Bruno recebe seu pedido na hora. Ele chama você no WhatsApp para combinar pagamento e entrega, tira suas dúvidas e manda o material para o seu cuidado em casa.</p>'+
+      '<p class="cx-aviso"><b>Simples assim:</b> você toca em Comprar, confirma seus dados e nós recebemos seu pedido na hora. Chamamos você no WhatsApp para combinar pagamento e entrega, tiramos suas dúvidas e mandamos o material para o seu cuidado em casa.</p>'+
       '<div id="cx-ja" hidden><p style="margin:14px 0 0;font-weight:500">Que bom ter você de volta! Só para eu achar o seu cadastro:</p>'+
       '<label for="cx-doc">CPF ou CNPJ do cadastro</label><input id="cx-doc" inputmode="numeric" autocomplete="off">'+
       '<label for="cx-wa">WhatsApp com DDD</label><input id="cx-wa" type="tel" inputmode="tel" autocomplete="tel" placeholder="(77) 9 9999-9999">'+
@@ -92,14 +92,14 @@
       .then(function(r){return r.json()}).then(function(j){clearTimeout(t);
         if(j&&j.ok&&j.pedido){
           cart={};salva();try{localStorage.removeItem(K+'_ent')}catch(e){}atualiza();
-          box.querySelector('.cx-b').innerHTML='<div class="cx-ok"><h3>Pedido recebido!</h3><p>Pedido <b>'+esc(j.pedido)+'</b>'+(j.nome?' em nome de '+esc(j.nome):'')+'. O Bruno já recebeu e vai chamar você no WhatsApp '+esc(d.whats)+' para combinar pagamento e entrega.</p><p><a class="pill ghost" href="/catalogo/">Voltar ao catálogo</a></p></div>';
+          box.querySelector('.cx-b').innerHTML='<div class="cx-ok"><h3>Pedido recebido!</h3><p>Pedido <b>'+esc(j.pedido)+'</b>'+(j.nome?' em nome de '+esc(j.nome):'')+'. Nossa equipe já recebeu e vai chamar você no WhatsApp '+esc(d.whats)+' para combinar pagamento e entrega.</p><p><a class="pill ghost" href="/catalogo/">Voltar ao catálogo</a></p></div>';
           ['cx-f1','cx-f2','cx-f3'].forEach(function(id){var x=document.getElementById(id);if(x)x.remove()});
         }else if(j&&j.erro==='cadastro'){
           b.disabled=false;b.textContent='Finalizar pedido';
           err.innerHTML='Vamos confirmar seus dados rapidinho? <a href="/cadastro/?pedido=1" style="color:inherit">Toque aqui</a>: seu pedido fica guardado e segue junto.';
         }else throw 0;
       })
-      .catch(function(){clearTimeout(t);b.disabled=false;b.textContent='Tentar de novo';err.textContent='A internet oscilou. Seu pedido está guardado: toque de novo para enviar. Se preferir, o Bruno atende você no (77) 98812-9822.'});
+      .catch(function(){clearTimeout(t);b.disabled=false;b.textContent='Tentar de novo';err.textContent='A internet oscilou. Seu pedido está guardado: toque de novo para enviar. Se preferir, nossa equipe atende você no (77) 98812-9822.'});
   }
   document.addEventListener('click',function(ev){
     var a=ev.target.closest('[data-add]');if(a){ev.preventDefault();var cs=a.getAttribute('data-add').split(',');if(a.classList.contains('on')&&cs.length===1){abre();return}add(cs);return}
