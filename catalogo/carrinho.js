@@ -24,6 +24,7 @@
   '.cx-i img{width:52px;height:52px;object-fit:contain;background:#fff;border-radius:8px}.cx-i .n{font-size:.92rem;line-height:1.3}.cx-i .v{font-size:.85rem;color:var(--muted)}'+
   '.cx-q{display:flex;align-items:center;gap:4px}.cx-q button{width:34px;height:34px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer}.cx-q span{min-width:22px;text-align:center}'+
   '.cx-t{display:flex;justify-content:space-between;font-weight:600;font-size:1.1rem;margin:14px 0 2px}.cx-t+small{color:var(--muted);font-size:.8rem}'+
+  '.cx-sub{font-family:var(--body);font-size:.95rem;font-weight:600;margin:18px 0 4px}.cx-nota{font-size:.85rem;color:var(--muted);margin:0}.cx-chk{display:flex!important;gap:10px;align-items:center;color:var(--ink)!important;font-size:.92rem!important;margin-top:12px!important}.cx-chk input{width:20px!important;height:20px;accent-color:var(--sage)}'+
   '.cx-aviso{background:var(--sage-soft);border-radius:12px;padding:10px 12px;font-size:.88rem;margin:14px 0}'+
   '.cx label{display:block;font-size:.85rem;color:var(--muted);margin:10px 0 4px}.cx input,.cx select,.cx textarea{width:100%;font:inherit;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}'+
   '.cx-f{padding:12px 16px;border-top:1px solid var(--line)}.cx-f .pill{width:100%}.cx-err{color:#b3261e;font-size:.88rem;margin:8px 0 0}'+
@@ -52,12 +53,16 @@
   }
   function add(cs){cs.forEach(function(c){if(P[c])cart[c]=Math.max(cart[c]||0,1)});salva();atualiza();toast(cs.length>1?'Família adicionada ao seu pedido':'Adicionado ao seu pedido')}
   function desenha(){
-    var it=itens();
+    var it=itens(),E=ent();
     var lista=it.length?it.map(function(i){return '<div class="cx-i"><img src="'+(i.p.img||'/img/simbolo.png')+'" alt=""><div><div class="n">'+esc(i.p.n)+'</div><div class="v">'+i.p.pf+' cada</div></div>'+
       '<div class="cx-q"><button type="button" data-m="'+i.p.c+'" aria-label="Menos">−</button><span>'+i.q+'</span><button type="button" data-p="'+i.p.c+'" aria-label="Mais">+</button></div></div>'}).join(''):'<p class="cx-vazio">Seu pedido está vazio. Toque em "Adicionar" nos produtos ou em "Adicionar família".</p>';
     var form=it.length?'<div class="cx-t"><span>Total</span><span>'+brl(total())+'</span></div><small>Preço sugerido ao público (tabela Grandha). Se você for profissional, o Bruno ajusta o orçamento para o preço profissional.</small>'+
-      '<label for="cx-obs">Observação (opcional)</label><textarea id="cx-obs" rows="2" placeholder="Ex.: prefiro retirar, quero saber de outro tamanho...">'+esc(obs())+'</textarea>'+
-      '<p class="cx-aviso"><b>Nenhum pagamento é feito no site.</b> Ao comprar, você confirma seus dados e o Bruno recebe o pedido na hora. Ele chama você no WhatsApp para combinar pagamento e entrega.</p>'+
+      '<h3 class="cx-sub">Entrega</h3><p class="cx-nota">Não temos loja para retirada. Entregamos no endereço do seu cadastro ou no local que você indicar. Entrega com urgência (motoboy) pode ter frete, conforme os produtos; o Bruno combina com você.</p>'+
+      '<label for="cx-onde">Onde entregar</label><select id="cx-onde"><option value="cad">No endereço do meu cadastro</option><option value="outro"'+(E.onde==='outro'?' selected':'')+'>Em outro local</option></select>'+
+      '<div id="cx-lw"'+(E.onde==='outro'?'':' hidden')+'><label for="cx-local">Endereço de entrega</label><textarea id="cx-local" rows="2" placeholder="Rua, número, bairro, cidade e um ponto de referência">'+esc(E.local||'')+'</textarea></div>'+
+      '<label class="cx-chk"><input type="checkbox" id="cx-urg"'+(E.urg?' checked':'')+'> Preciso com urgência (pode ter frete de motoboy)</label>'+
+      '<label for="cx-obs">Observação (opcional)</label><textarea id="cx-obs" rows="2" placeholder="Ex.: melhor horário para receber, dúvida sobre algum produto...">'+esc(E.obs||'')+'</textarea>'+
+      '<p class="cx-aviso"><b>Nenhum pagamento é feito no site.</b> Ao comprar, você confirma seus dados e o Bruno recebe o pedido na hora. Ele chama você no WhatsApp para combinar pagamento, entrega e frete, se houver.</p>'+
       '<div id="cx-ja" hidden><p style="margin:14px 0 0;font-weight:500">Que bom ter você de volta! Só para eu achar o seu cadastro:</p>'+
       '<label for="cx-doc">CPF ou CNPJ do cadastro</label><input id="cx-doc" inputmode="numeric" autocomplete="off">'+
       '<label for="cx-wa">WhatsApp com DDD</label><input id="cx-wa" type="tel" inputmode="tel" autocomplete="tel" placeholder="(77) 9 9999-9999">'+
@@ -68,13 +73,14 @@
         '<div class="cx-f" id="cx-f3" hidden><button class="pill" type="button" id="cx-env">Finalizar pedido</button></div>':'');
     try{var s=JSON.parse(localStorage.getItem(K+'_dados')||'{}');['doc','wa'].forEach(function(k){var e=document.getElementById('cx-'+k);if(e&&s[k])e.value=s[k]})}catch(e){}
   }
-  function obs(){try{return localStorage.getItem(K+'_obs')||''}catch(e){return ''}}
+  function ent(){try{return JSON.parse(localStorage.getItem(K+'_ent')||'{}')||{}}catch(e){return {}}}
+  function obs(){var E=ent();return ['Entrega: '+(E.onde==='outro'?'em outro local: '+(E.local||'(não escreveu)'):'no endereço do cadastro'),E.urg?'URGENTE (combinar frete de motoboy)':'',E.obs?'Obs.: '+E.obs:''].filter(String).join(' | ')}
   function abre(){desenha();bg.hidden=box.hidden=false;document.body.style.overflow='hidden'}
   function fecha(){bg.hidden=box.hidden=true;document.body.style.overflow=''}
-  function guardaObs(){try{localStorage.setItem(K+'_obs',v('cx-obs'))}catch(e){}}
+  function guardaObs(){var u=document.getElementById('cx-urg');if(!document.getElementById('cx-onde'))return;try{localStorage.setItem(K+'_ent',JSON.stringify({onde:v('cx-onde'),local:v('cx-local'),urg:!!(u&&u.checked),obs:v('cx-obs')}))}catch(e){}var lw=document.getElementById('cx-lw');if(lw)lw.hidden=v('cx-onde')!=='outro'}
   function v(id){var e=document.getElementById(id);return e?e.value.trim():''}
   function envia(){
-    var err=document.getElementById('cx-err'),d={form:'pedido',doc:v('cx-doc'),whats:v('cx-wa'),obs:v('cx-obs'),site_web:v('cx-site'),
+    var err=document.getElementById('cx-err'),d={form:'pedido',doc:v('cx-doc'),whats:v('cx-wa'),obs:(guardaObs(),obs()),site_web:v('cx-site'),
       itens:itens().map(function(i){return {c:i.p.c,n:i.p.n,q:i.q,p:i.p.p}}),total:Math.round(total()*100)/100,pagina:location.href};
     var nd=d.doc.replace(/\D/g,'');if(nd.length!==11&&nd.length!==14){err.textContent='Escreva o CPF (11 números) ou o CNPJ (14 números) do seu cadastro.';return}
     if(d.whats.replace(/\D/g,'').length<10){err.textContent='Escreva o WhatsApp com DDD.';return}
@@ -85,7 +91,7 @@
     fetch(URL_PEDIDO,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d),signal:ctl?ctl.signal:undefined})
       .then(function(r){return r.json()}).then(function(j){clearTimeout(t);
         if(j&&j.ok&&j.pedido){
-          cart={};salva();try{localStorage.removeItem(K+'_obs')}catch(e){}atualiza();
+          cart={};salva();try{localStorage.removeItem(K+'_ent')}catch(e){}atualiza();
           box.querySelector('.cx-b').innerHTML='<div class="cx-ok"><h3>Pedido recebido!</h3><p>Pedido <b>'+esc(j.pedido)+'</b>'+(j.nome?' em nome de '+esc(j.nome):'')+'. O Bruno já recebeu e vai chamar você no WhatsApp '+esc(d.whats)+' para combinar pagamento e entrega.</p><p><a class="pill ghost" href="/catalogo/">Voltar ao catálogo</a></p></div>';
           ['cx-f1','cx-f2','cx-f3'].forEach(function(id){var x=document.getElementById(id);if(x)x.remove()});
         }else if(j&&j.erro==='cadastro'){
@@ -107,8 +113,9 @@
     if(ev.target.closest('#cx-novo')){guardaObs();return}
     if(ev.target.closest('#cx-tenho')){document.getElementById('cx-f2').hidden=true;document.getElementById('cx-f3').hidden=false;document.getElementById('cx-ja').hidden=false;document.getElementById('cx-doc').focus();return}
   });
-  document.addEventListener('input',function(e){if(e.target&&e.target.id==='cx-obs')guardaObs()});
+  document.addEventListener('input',function(e){if(e.target&&/^cx-(obs|local|onde|urg)$/.test(e.target.id))guardaObs()});
+  document.addEventListener('change',function(e){if(e.target&&/^cx-(onde|urg)$/.test(e.target.id))guardaObs()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!box.hidden)fecha()});
-  window.BKOSCART={add:add,abre:abre,atualiza:atualiza,brl:brl,itens:itens,total:total,obs:obs,limpa:function(){cart={};salva();try{localStorage.removeItem(K+'_obs')}catch(e){}atualiza()}};
+  window.BKOSCART={add:add,abre:abre,atualiza:atualiza,brl:brl,itens:itens,total:total,obs:obs,limpa:function(){cart={};salva();try{localStorage.removeItem(K+'_ent')}catch(e){}atualiza()}};
   atualiza();
 })();
