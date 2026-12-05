@@ -14,6 +14,7 @@ image: /catalogo/og/catalogo.jpg
   <div class="ehsalao"><div><b>É salão ou profissional?</b><span>Faça seu cadastro e, depois de aprovado, receba os preços profissionais para montar seus orçamentos.</span></div><a class="pill sm" href="/cadastro/">Fazer cadastro</a></div>
   <p class="pdfs-gerais">Catálogo completo em PDF: <a href="/catalogo/pdf/catalogo-celular.pdf" download>celular</a> <a href="/catalogo/pdf/catalogo-impressao.pdf" download>impressão (A4)</a></p>
 </div></section>
+<section class="res"><div class="wrap"><details class="indice" id="indice"><summary>Índice: todos os produtos por categoria e linha</summary><div id="indice-lista"></div></details></div></section>
 <div class="busca"><div class="wrap">
   <input id="q" type="search" placeholder="Buscar produto, linha ou necessidade" aria-label="Buscar produto" autocomplete="off">
   <div class="chips" id="chips" role="group" aria-label="Categorias"></div>
@@ -46,6 +47,8 @@ image: /catalogo/og/catalogo.jpg
     g.innerHTML=r.length?r.map(card).join(''):'<p class="vazio">Nada encontrado. Tente outra palavra ou fale com a gente no WhatsApp.</p>';
     ct.textContent=r.length+(r.length===1?' produto':' produtos');
   }
+  (function(){var o={},ord=[];P.forEach(function(p){if(!o[p.cat]){o[p.cat]={};ord.push(p.cat)}(o[p.cat][p.l]=o[p.cat][p.l]||[]).push(p)});
+    document.getElementById('indice-lista').innerHTML=ord.map(function(k){return '<div class="ix-cat"><h3>'+esc(C.cat[k])+'</h3>'+Object.keys(o[k]).map(function(l){return '<div class="ix-lin"><b>'+esc(l)+'</b><ul>'+o[k][l].map(function(p){return '<li><a href="/catalogo/p/'+p.c+'/">'+esc(p.n)+'</a> <span>'+p.pf+'</span></li>'}).join('')+'</ul></div>'}).join('')+'</div>'}).join('');})();
   var h=new URLSearchParams(location.search).get('q');if(h)q.value=h;
   q.addEventListener('input',draw);draw();
 })();
