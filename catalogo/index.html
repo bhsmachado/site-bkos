@@ -7,7 +7,7 @@ image: /catalogo/og/catalogo.jpg
 <link rel="stylesheet" href="/catalogo/catalogo.css">
 <main>
 <section class="cat-ab"><div class="wrap">
-  <div class="cat-tt"><p class="eye">Catálogo BKOS · Franqueada Grandha</p><h1>Cuidados Grandha para usar em casa</h1></div>
+  <div class="cat-tt"><p class="eye">Catálogo BKOS · Franqueada Grandha</p><h1>Cuidados Grandha para usar em casa</h1><button class="pro-btn" type="button" data-pro id="pro-entrar">Sou profissional</button></div>
   <div class="bnr cat-bnr">
     <div class="bnr-trilho">
       <a class="bnr-sl" href="#produtos" data-foco style="--c:#9A7633"><div class="bnr-tx"><span class="tag">Encontre o seu cuidado</span><h2>O que você procura hoje?</h2><p>Pesquise o produto ideal para o seu cabelo, couro cabeludo, pele ou bem-estar.</p><span class="bnr-bt">Pesquisar</span></div><div class="bnr-im"><img src="/img/catalogo/bn-busca.jpg" alt="Produtos Grandha"></div></a>
@@ -40,20 +40,23 @@ image: /catalogo/og/catalogo.jpg
 </div></section>
 <section class="res vit-extra"><div class="wrap">
   <details class="indice" id="indice"><summary>Ver todas as famílias e o preço da família completa</summary><div id="indice-lista"></div></details>
-  <div class="ehsalao"><div><b>É salão ou profissional?</b><span>Faça seu cadastro e, depois de aprovado, receba os preços profissionais para montar seus orçamentos.</span></div><a class="pill sm" href="/cadastro/">Fazer cadastro</a></div>
+  <div class="ehsalao"><div><b>É salão ou profissional?</b><span>Faça seu cadastro e, depois de aprovado, receba os preços profissionais para montar seus orçamentos.</span></div><span style="display:flex;gap:8px;flex-wrap:wrap"><a class="pill sm" href="/cadastro/">Fazer cadastro</a><button class="pill ghost sm" type="button" data-pro>Já sou aprovado: entrar</button></span></div>
   <p class="aviso">Aqui estão os cuidados para usar em casa. Vários deles continuam um tratamento feito no salão pelo seu profissional.</p>
   <p class="pdfs-gerais">Catálogo completo em PDF: <a href="/catalogo/pdf/catalogo-celular.pdf" download>celular</a> <a href="/catalogo/pdf/catalogo-impressao.pdf" download>impressão (A4)</a></p>
   <p class="fine">Preços da tabela Grandha de outubro de 2026, sugeridos ao público; podem mudar em campanhas. Fontes oficiais Grandha.</p>
 </div></section>
 </main>
 <script src="/catalogo/produtos.js"></script>
+<script src="/catalogo/pro.js"></script>
 <script src="/catalogo/carrinho.js"></script>
 <script src="/assets/bnr.js"></script>
 <script>
 (function(){
   var C=window.CATALOGO,P=C.produtos,g=document.getElementById('grade'),q=document.getElementById('q'),ch=document.getElementById('chips'),ct=document.getElementById('conta'),cat='';
   var ORD=['couro','cabelo','masculino','ov','oe','fitozon','corpo','bem-estar','suplemento'];
+  var PRO=window.BKOSPRO;if(PRO)ORD.unshift('pro');
   Object.keys(C.cat).forEach(function(k){if(ORD.indexOf(k)<0)ORD.push(k)});
+  if(PRO){document.getElementById('pro-entrar').hidden=true;document.querySelector('.cat-tt h1').textContent='Catálogo profissional Grandha';var es=document.querySelector('.ehsalao');if(es)es.hidden=true;document.querySelector('.vit-extra .fine').textContent='Preço de compra da tabela profissional BKOS e preço sugerido de venda da tabela Grandha de outubro de 2026. Fontes oficiais Grandha.'}
   var LEIA={
     couro:[{u:'/2026/12/couro-cabeludo-tambem-e-pele.html',i:'/img/blog/capa-couro-cabeludo-tambem-e-pele.jpg',t:'Blog',b:'Couro cabeludo também é pele'},{u:'/noticias.html',i:'/img/blog/nt-verao-couro.jpg',t:'Notícia',b:'No verão, o couro cabeludo também pega sol e abafa'}],
     cabelo:[{u:'/2026/11/lavar-o-cabelo-todo-dia-faz-mal.html',i:'/img/blog/capa-lavar-o-cabelo-todo-dia-faz-mal.jpg',t:'Blog',b:'Lavar o cabelo todo dia faz mal?'},{u:'/noticias.html',i:'/img/blog/nt-ferias.jpg',t:'Notícia',b:'Sol, sal e cloro: o que o verão faz com os fios'}],
@@ -68,11 +71,13 @@ image: /catalogo/og/catalogo.jpg
   chip('','Todos');ORD.forEach(function(k){chip(k,C.cat[k])});marca();
   function topo(){var y=document.getElementById('produtos').getBoundingClientRect().top+scrollY-(parseInt(getComputedStyle(document.documentElement).getPropertyValue('--hh'))||0);if(scrollY>y+4||scrollY<y-400)scrollTo({top:y,behavior:'smooth'})}
   function card(p){
-    var u='/catalogo/p/'+p.c+'/';
+    var u=p.pub===''?'':'/catalogo/p/'+p.c+'/';
     var ft=p.img?'<img loading="lazy" src="'+p.img+'" alt="'+esc(p.n)+'" width="800" height="800">':'<div class="semfoto"><img src="/img/simbolo.png" alt=""><span>Foto em breve</span></div>';
-    return '<article class="card"><a class="ft" href="'+u+'" aria-label="'+esc(p.n)+'">'+ft+(p.salao?'<span class="sl">Também no salão</span>':'')+'</a><div class="bd"><span class="ln">'+esc(p.l)+'</span><h3><a href="'+u+'">'+esc(p.n)+'</a></h3>'+
+    var A=u?'a href="'+u+'"':'span',Z=u?'a':'span';
+    var preco=PRO?'<div><div class="pr"><small>Compra</small>'+p.pf+'</div><div class="pv">'+(p.so?'Uso profissional':'Venda sugerida '+(p.pv?BKOSCART.brl(p.pv):''))+'</div></div>':'<div class="pr">'+p.pf+'</div>';
+    return '<article class="card"><'+A+' class="ft" aria-label="'+esc(p.n)+'">'+ft+(p.salao?'<span class="sl">Também no salão</span>':'')+(p.so?'<span class="so">Profissional</span>':'')+'</'+Z+'><div class="bd"><span class="ln">'+esc(p.l)+'</span><h3><'+A+'>'+esc(p.n)+'</'+Z+'></h3>'+
       '<p class="rs">'+esc(p.r)+'</p>'+
-      '<div class="pe"><div class="pr">'+p.pf+'</div><button type="button" class="ad" data-add="'+p.c+'">Adicionar</button></div></div></article>';
+      '<div class="pe">'+preco+'<button type="button" class="ad" data-add="'+p.c+'">Adicionar</button></div></div></article>';
   }
   function leia(k){var L=LEIA[k];if(!L)return '';return '<div class="leia"><span class="lt">Leia também</span>'+L.map(function(x){return '<a href="'+x.u+'"><img src="'+x.i+'" alt="" loading="lazy"><span><small>'+x.t+'</small>'+esc(x.b)+'</span></a>'}).join('')+'</div>'}
   function draw(){
