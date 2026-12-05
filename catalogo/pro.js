@@ -42,23 +42,23 @@
 
   var m=document.createElement('div');m.className='pro-m';m.hidden=true;m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-labelledby','pro-h');
   m.innerHTML='<div class="pro-c"><button class="pro-x" type="button" aria-label="Fechar">×</button><h2 id="pro-h">Área do profissional</h2>'+
-    '<div id="pro-1"><p>Para salão e profissional com cadastro aprovado: veja o preço de compra, os itens profissionais e faça seu pedido.</p>'+
-    '<label for="pro-doc">CNPJ ou MEI do cadastro</label><input id="pro-doc" inputmode="numeric" autocomplete="off" placeholder="00.000.000/0000-00">'+
+    '<div id="pro-1"><p>Para quem tem acesso profissional liberado pela nossa equipe: veja o preço de compra, os itens profissionais e faça seu pedido.</p>'+
+    '<label for="pro-doc">CNPJ, MEI ou CPF do cadastro</label><input id="pro-doc" inputmode="numeric" autocomplete="off" placeholder="Digite só os números">'+
     '<button class="pill" type="button" id="pro-env">Receber código no e-mail</button></div>'+
     '<div id="pro-2" hidden><p id="pro-msg"></p><label for="pro-cod">Código de 6 números</label><input id="pro-cod" inputmode="numeric" autocomplete="one-time-code" maxlength="6">'+
     '<button class="pill" type="button" id="pro-ent">Entrar</button><p style="margin-top:10px;font-size:.85rem"><a href="#" id="pro-novo" style="color:var(--sage)">Pedir outro código</a></p></div>'+
     '<p class="pro-e" id="pro-e" aria-live="polite"></p></div>';
   document.body.appendChild(m);
   var $=function(id){return document.getElementById(id)},doc=$('pro-doc');
-  doc.addEventListener('input',function(){var d=doc.value.replace(/\D/g,'').slice(0,14),o='',f='##.###.###/####-##',k=0;for(var x=0;x<f.length&&k<d.length;x++)o+=f[x]==='#'?d[k++]:f[x];doc.value=o});
-  var ERR={cnpj:'Confira o CNPJ: são 14 números.',sem_cadastro:'Para entrar, faça primeiro o seu cadastro com o CNPJ. <a href="/cadastro/">Fazer cadastro</a>',
-    aguardando:'Seu cadastro está em conferência pela nossa equipe. Assim que for aprovado, você entra aqui com o mesmo CNPJ.',
+  doc.addEventListener('input',function(){var d=doc.value.replace(/\D/g,'').slice(0,14),o='',f=d.length>11?'##.###.###/####-##':'###.###.###-##',k=0;for(var x=0;x<f.length&&k<d.length;x++)o+=f[x]==='#'?d[k++]:f[x];doc.value=o});
+  var ERR={cnpj:'Confira os números: CNPJ tem 14 e CPF tem 11.',sem_cadastro:'Para entrar, faça primeiro o seu cadastro. <a href="/cadastro/">Fazer cadastro</a>',
+    aguardando:'Seu acesso profissional está em conferência pela nossa equipe. Assim que for liberado, você recebe um e-mail e entra aqui com o mesmo número.',
     espera:'Já mandamos vários códigos. Use o último que chegou ou tente de novo daqui a 1 hora.',codigo:'Esse código é diferente do que enviamos. Confira o e-mail.',
     expirou:'O código venceu. Toque em "Pedir outro código".'};
   function erro(j){$('pro-e').innerHTML=ERR[j&&j.erro]||'A internet oscilou. Tente de novo em instantes.'}
   function abre(){m.hidden=false;$('pro-e').textContent='';setTimeout(function(){doc.focus()},50)}
   function fecha(){m.hidden=true}
-  function pede(){var d=doc.value.replace(/\D/g,'');if(d.length!==14){erro({erro:'cnpj'});return}
+  function pede(){var d=doc.value.replace(/\D/g,'');if(d.length!==14&&d.length!==11){erro({erro:'cnpj'});return}
     var b=$('pro-env');b.disabled=true;b.textContent='Enviando...';$('pro-e').textContent='';
     post({form:'pro_codigo',doc:d}).then(function(j){b.disabled=false;b.textContent='Receber código no e-mail';
       if(!j.ok){erro(j);return}
