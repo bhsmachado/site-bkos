@@ -19,11 +19,11 @@ layout: default
 </div></div>
 
 <section class="bnr-sec" aria-label="Novidades"><div class="wrap">
-  <div class="bnr" id="bnr">
+  <div class="bnr">
     <div class="bnr-trilho">
-      <a class="bnr-sl" href="/catalogo/" style="--bd:url(/img/blog/banner-catalogo.jpg);--bm:url(/img/blog/capa-catalogo.jpg)"><div class="bnr-tx"><span class="tag">Catálogo</span><h2>Cuidado Grandha para usar em casa</h2><p>Escolha, adicione e receba no local que você escolher.</p><span class="pill sm">Ver o catálogo</span></div></a>
-      {% for post in site.posts limit:4 %}{% if post.banner %}
-      <a class="bnr-sl" href="{{ post.url }}" style="--bd:url({{ post.banner }});--bm:url({{ post.image }})"><div class="bnr-tx"><span class="tag">{{ post.tag }}</span><h2>{{ post.title }}</h2><p>{{ post.description | truncate: 110 }}</p><span class="pill sm ghost">Ler o texto</span></div></a>
+      <a class="bnr-sl" href="/catalogo/" style="--c:#5E7F70"><div class="bnr-tx"><span class="tag">Catálogo</span><h2>Cuidados Grandha para usar em casa</h2><p>Escolha, adicione e receba no local que você escolher.</p><span class="bnr-bt">Ver o catálogo</span></div><div class="bnr-im"><img src="/img/catalogo/bn-entrega.jpg" alt="" loading="lazy"></div></a>
+      {% for post in site.posts limit:4 %}{% if post.image %}
+      <a class="bnr-sl" href="{{ post.url }}" style="--c:{% cycle '#3F5E50', '#2F4F73', '#7A5C8E', '#8A6A2E' %}"><div class="bnr-tx"><span class="tag">Blog · {{ post.tag }}</span><h2>{{ post.title }}</h2><p>{{ post.description | truncate: 110 }}</p><span class="bnr-bt">Ler o texto</span></div><div class="bnr-im"><img src="{{ post.image }}" alt="" loading="lazy"></div></a>
       {% endif %}{% endfor %}
     </div>
     <div class="bnr-dots" role="tablist" aria-label="Escolher banner"></div>
@@ -103,14 +103,4 @@ layout: default
   <div class="contacts"><a class="icon-link big" href="https://wa.me/5577988129822?text=Ol%C3%A1%2C%20Bruno!%20Vim%20pelo%20site%20da%20BKOS." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 8.4 18.6z"/><path d="M9.2 8.6c.2-.5.6-.6 1-.5l.6 1.4c.1.3 0 .6-.2.8l-.4.4c.5 1 1.3 1.8 2.3 2.3l.4-.4c.2-.2.5-.3.8-.2l1.4.6c.1.4 0 .8-.5 1-1.9.9-5.9-2.6-5.4-5.4z"/></svg><span>(77) 98812-9822</span></a><a class="icon-link big" href="mailto:atendimento@bkos.com.br"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></svg><span>atendimento@bkos.com.br</span></a></div>
 </div></section>
 </main>
-<script>
-(function(){var b=document.getElementById('bnr');if(!b)return;var t=b.querySelector('.bnr-trilho'),sl=t.children,d=b.querySelector('.bnr-dots'),i=0,tm;
-for(var k=0;k<sl.length;k++){(function(k){var x=document.createElement('button');x.type='button';x.setAttribute('aria-label','Banner '+(k+1));x.onclick=function(){vai(k);para()};d.appendChild(x)})(k)}
-function marca(){[].forEach.call(d.children,function(x,k){x.setAttribute('aria-current',k===i)})}
-function vai(k){i=(k+sl.length)%sl.length;t.scrollTo({left:sl[i].offsetLeft-t.offsetLeft,behavior:'smooth'});marca()}
-t.addEventListener('scroll',function(){var k=Math.round(t.scrollLeft/t.clientWidth);if(k!==i){i=k;marca()}},{passive:true});
-function anda(){if(!matchMedia('(prefers-reduced-motion: reduce)').matches)tm=setInterval(function(){vai(i+1)},6000)}
-function para(){clearInterval(tm)}
-b.addEventListener('mouseenter',para);b.addEventListener('mouseleave',function(){para();anda()});t.addEventListener('touchstart',para,{passive:true});
-marca();anda();})();
-</script>
+<script src="/assets/bnr.js"></script>
