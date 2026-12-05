@@ -106,7 +106,9 @@ footer .icon-link{min-height:36px;font-weight:400}
   .grid,.grid.two,.steps{grid-template-columns:1fr}
   footer .wrap{grid-template-columns:1fr}
 }
-@media (max-width:520px){nav{order:3;width:100%;justify-content:space-between}}
+.hd-acoes{display:flex;align-items:center;gap:14px}
+.pill.loja{padding:8px 18px;min-height:40px;box-shadow:0 4px 14px color-mix(in srgb,var(--sage) 28%,transparent)}
+@media (max-width:520px){nav{order:3;width:100%;justify-content:space-between}.hd-acoes{gap:10px}.hd-acoes .icon-link span{display:none}}
 
 /* Página de texto do blog */
 .post{max-width:720px;margin:0 auto;padding-block:44px 30px}
@@ -133,3 +135,23 @@ footer .icon-link{min-height:36px;font-weight:400}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px}.chip{font:inherit;font-size:.92rem;font-weight:500;border-radius:999px;border:1px solid var(--sage);background:transparent;color:var(--sage);padding:8px 16px;min-height:42px;cursor:pointer}.chip[aria-pressed="true"]{background:var(--sage);color:var(--card)}.card[hidden]{display:none}
 .post .cover{width:100%;border-radius:22px;margin:0 0 26px;display:block}
 .card .thumb{width:calc(100% + 44px);margin:-22px -22px 6px;aspect-ratio:16/9;object-fit:cover;border-radius:22px 22px 0 0;display:block}
+
+.surge{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}.surge.vis{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.surge{opacity:1;transform:none;transition:none}}
+
+/* banner rotativo da home (05/12) */
+.bnr-sec{padding-block:28px 8px}
+.bnr{position:relative}
+.bnr-trilho{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:24px;scrollbar-width:none;box-shadow:var(--shadow)}
+.bnr-trilho::-webkit-scrollbar{display:none}
+.bnr-sl{flex:0 0 100%;scroll-snap-align:start;min-height:340px;background-image:var(--bd);background-size:cover;background-position:right center;display:flex;align-items:center;text-decoration:none;color:var(--ink);position:relative}
+.bnr-tx{max-width:46%;padding:32px 40px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.bnr-tx .tag{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--sage)}
+.bnr-tx h2{font-size:clamp(1.6rem,3.6vw,2.5rem);margin:0;line-height:1.1}
+.bnr-tx p{margin:0;color:var(--muted);font-size:.98rem}
+.bnr-sl .pill{margin-top:6px;transition:transform .25s}.bnr-sl:hover .pill{transform:translateX(4px)}
+.bnr-dots{display:flex;gap:8px;justify-content:center;margin-top:12px}
+.bnr-dots button{width:9px;height:9px;border-radius:99px;border:0;background:var(--line);padding:0;cursor:pointer;transition:width .3s,background .3s}
+.bnr-dots button[aria-current="true"]{width:26px;background:var(--sage)}
+.blog .card .thumb,.grid .card .thumb{transition:transform .4s ease}.blog .card{overflow:hidden;transition:transform .25s,box-shadow .25s}.blog .card:hover{transform:translateY(-4px)}.blog .card:hover .thumb{transform:scale(1.03)}
+@media (max-width:720px){.bnr-sl{min-height:480px;align-items:flex-start;background-image:var(--bm);background-size:100% auto;background-position:center bottom;background-repeat:no-repeat;background-color:var(--bg)}.bnr-tx{max-width:100%;padding:22px 20px}.bnr-tx p{font-size:.9rem}}

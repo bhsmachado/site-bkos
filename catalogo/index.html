@@ -1,28 +1,40 @@
 ---
 layout: default
 title: "Catálogo de produtos"
-description: "Produtos Grandha com preço sugerido ao público, para que serve, como usar e quanto custa cada uso. BKOS, Franqueada Grandha no Sudoeste Baiano."
+description: "Produtos Grandha com preço sugerido ao público, para que serve e como usar. BKOS, Franqueada Grandha no Sudoeste Baiano."
 image: /catalogo/og/catalogo.jpg
 ---
 <link rel="stylesheet" href="/catalogo/catalogo.css">
 <main>
-<section class="cat-top"><div class="wrap">
+<section class="vit-hero"><div class="wrap">
   <p class="eye">BKOS · Franqueada Grandha</p>
-  <h1>Catálogo de produtos</h1>
-  <p class="lead">Digite o nome ou o que você procura (cachos, frizz, lavanda...). Cada produto mostra o preço sugerido ao público, para que serve, como usar e quanto custa cada uso. Toque em <b>Adicionar</b> nos produtos que quiser e depois em <b>Comprar</b>. O Bruno recebe seu pedido na hora, combina pagamento e entrega com você e entrega no local que você escolher.</p>
-  <p class="aviso">Aqui estão os cuidados para usar em casa. E tem mais: alguns tratamentos são feitos no salão, pelo seu profissional. Pergunte a ele.</p>
-  <div class="ehsalao"><div><b>É salão ou profissional?</b><span>Faça seu cadastro e, depois de aprovado, receba os preços profissionais para montar seus orçamentos.</span></div><a class="pill sm" href="/cadastro/">Fazer cadastro</a></div>
-  <p class="pdfs-gerais">Catálogo completo em PDF: <a href="/catalogo/pdf/catalogo-celular.pdf" download>celular</a> <a href="/catalogo/pdf/catalogo-impressao.pdf" download>impressão (A4)</a></p>
+  <h1>Cuidado Grandha para você usar em casa</h1>
+  <p class="lead">Escolha os produtos, toque em <b>Adicionar</b> e depois em <b>Comprar</b>. O Bruno recebe seu pedido na hora e entrega no local que você escolher.</p>
+  <div class="vit-busca"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input id="q" type="search" placeholder="Buscar: cachos, lavanda, barba..." aria-label="Buscar produto" autocomplete="off"></div>
+  <div class="vit-nec" role="group" aria-label="Busca por necessidade"><span>Comece por:</span><button type="button" data-q="hidrata">Hidratação</button><button type="button" data-q="cacho">Cachos</button><button type="button" data-q="frizz">Frizz</button><button type="button" data-q="oleosidade">Oleosidade</button><button type="button" data-q="fortalec">Fortalecimento</button><button type="button" data-q="relax">Relaxar</button><button type="button" data-q="barba">Barba</button></div>
+  <ul class="vit-sel">
+    <li><b>Entrega no local que você escolher</b><span>Somos uma loja virtual e levamos até você.</span></li>
+    <li><b>Atendimento do Bruno</b><span>Terapeuta capilar que acompanha seu cuidado.</span></li>
+    <li><b>Material para cuidar em casa</b><span>Cada produto com explicação e modo de usar.</span></li>
+  </ul>
 </div></section>
-<section class="res"><div class="wrap"><details class="indice" id="indice"><summary>Índice e famílias: preço da família completa e de cada item</summary><div id="indice-lista"></div></details></div></section>
 <div class="busca"><div class="wrap">
-  <input id="q" type="search" placeholder="Buscar produto, linha ou necessidade" aria-label="Buscar produto" autocomplete="off">
   <div class="chips" id="chips" role="group" aria-label="Categorias"></div>
 </div></div>
 <section class="res"><div class="wrap">
   <p class="conta" id="conta" aria-live="polite"></p>
   <div class="grade" id="grade"></div>
-  <p class="fine">Preços da tabela Grandha de outubro de 2026, sugeridos ao público; podem mudar em campanhas. Custo por uso: Tabela de referência Grandha. Dependendo da sua metodologia de uso, você pode alcançar mais aplicações. Fontes oficiais Grandha.</p>
+</div></section>
+<section class="res vit-blog"><div class="wrap">
+  <div class="vb-h"><h2>Do blog do Bruno</h2><a href="/blog/">Ver todos os textos</a></div>
+  <div class="vb-g">{% for post in site.posts limit:3 %}<a class="vb-c" data-surge href="{{ post.url }}">{% if post.image %}<img src="{{ post.image }}" alt="" loading="lazy">{% endif %}<span class="tag">{{ post.tag }}</span><b>{{ post.title }}</b></a>{% endfor %}</div>
+</div></section>
+<section class="res vit-extra"><div class="wrap">
+  <details class="indice" id="indice"><summary>Ver todas as famílias e o preço da família completa</summary><div id="indice-lista"></div></details>
+  <div class="ehsalao"><div><b>É salão ou profissional?</b><span>Faça seu cadastro e, depois de aprovado, receba os preços profissionais para montar seus orçamentos.</span></div><a class="pill sm" href="/cadastro/">Fazer cadastro</a></div>
+  <p class="aviso">Aqui estão os cuidados para usar em casa. Vários deles continuam um tratamento feito no salão pelo seu profissional.</p>
+  <p class="pdfs-gerais">Catálogo completo em PDF: <a href="/catalogo/pdf/catalogo-celular.pdf" download>celular</a> <a href="/catalogo/pdf/catalogo-impressao.pdf" download>impressão (A4)</a></p>
+  <p class="fine">Preços da tabela Grandha de outubro de 2026, sugeridos ao público; podem mudar em campanhas. Fontes oficiais Grandha.</p>
 </div></section>
 </main>
 <script src="/catalogo/produtos.js"></script>
@@ -37,20 +49,20 @@ image: /catalogo/og/catalogo.jpg
   chip('','Todos');Object.keys(C.cat).forEach(function(k){chip(k,C.cat[k])});
   function card(p){
     var u='/catalogo/p/'+p.c+'/';
-    var ft=p.img?'<img loading="lazy" src="'+p.img+'" alt="'+esc(p.n)+'">':'<div class="semfoto"><img src="/img/simbolo.png" alt=""><span>Foto em breve</span></div>';
-    return '<article class="card"><a class="ft" href="'+u+'">'+ft+'</a><div class="bd"><span class="ln">'+esc(p.l)+'</span><h3><a href="'+u+'" style="text-decoration:none">'+esc(p.n)+'</a></h3>'+
-      '<div class="pr">'+p.pf+'<span>preço sugerido ao público</span></div>'+(p.cuf?'<div class="cu"><b>'+p.cuf+'</b> por uso (~'+p.apl+' usos)</div>':'')+
-      '<p class="rs">'+esc(p.r)+'</p>'+(p.salao?'<span class="sl">Também tem tratamento no salão</span>':'')+
-      '<div class="ac"><a href="'+u+'">Ver</a><button type="button" class="ad" data-add="'+p.c+'" style="flex:1">Adicionar</button></div></div></article>';
+    var ft=p.img?'<img loading="lazy" src="'+p.img+'" alt="'+esc(p.n)+'" width="800" height="800">':'<div class="semfoto"><img src="/img/simbolo.png" alt=""><span>Foto em breve</span></div>';
+    return '<article class="card"><a class="ft" href="'+u+'" aria-label="'+esc(p.n)+'">'+ft+(p.salao?'<span class="sl">Também no salão</span>':'')+'</a><div class="bd"><span class="ln">'+esc(p.l)+'</span><h3><a href="'+u+'">'+esc(p.n)+'</a></h3>'+
+      '<p class="rs">'+esc(p.r)+'</p>'+
+      '<div class="pe"><div class="pr">'+p.pf+'</div><button type="button" class="ad" data-add="'+p.c+'">Adicionar</button></div></div></article>';
   }
   function draw(){
     var t=n(q.value).split(/\s+/).filter(Boolean),r=P.filter(function(p){return (!cat||p.cat===cat)&&t.every(function(w){return p._s.indexOf(w)>=0})});
-    g.innerHTML=r.length?r.map(card).join(''):'<p class="vazio">Nada encontrado. Tente outra palavra ou fale com a gente no WhatsApp.</p>';
-    ct.textContent=r.length+(r.length===1?' produto':' produtos');if(window.BKOSCART)BKOSCART.atualiza();
+    g.innerHTML=r.length?r.map(card).join(''):'<p class="vazio">Tente outra palavra ou escolha uma categoria acima.</p>';
+    ct.textContent=r.length+(r.length===1?' produto':' produtos');if(window.surge)surge(g.querySelectorAll('.card'));if(window.BKOSCART)BKOSCART.atualiza();
   }
   (function(){var o={},ord=[];P.forEach(function(p){if(!o[p.cat]){o[p.cat]={};ord.push(p.cat)}(o[p.cat][p.l]=o[p.cat][p.l]||[]).push(p)});
     document.getElementById('indice-lista').innerHTML=ord.map(function(k){return '<div class="ix-cat"><h3>'+esc(C.cat[k])+'</h3>'+Object.keys(o[k]).map(function(l){var ps=o[k][l],tot=ps.reduce(function(s,p){return s+p.p},0);return '<div class="ix-lin"><b>'+esc(l)+'</b><ul>'+ps.map(function(p){return '<li><a href="/catalogo/p/'+p.c+'/">'+esc(p.n)+'</a> <span>'+p.pf+' <button type="button" class="ad" data-add="'+p.c+'" aria-label="Adicionar '+esc(p.n)+'">+</button></span></li>'}).join('')+'</ul>'+(ps.length>1?'<div class="ix-fam"><span>Família completa ('+ps.length+' itens): <b>'+window.BKOSCART.brl(tot)+'</b></span><button type="button" class="ad" data-add="'+ps.map(function(p){return p.c}).join(',')+'">Adicionar família</button></div>':'')+'</div>'}).join('')+'</div>'}).join('');})();
   var h=new URLSearchParams(location.search).get('q');if(h)q.value=h;
+  [].forEach.call(document.querySelectorAll('.vit-nec button'),function(b){b.onclick=function(){q.value=b.getAttribute('data-q')===q.value?'':b.getAttribute('data-q');[].forEach.call(b.parentNode.querySelectorAll('button'),function(x){x.classList.toggle('on',x.getAttribute('data-q')===q.value)});draw();document.getElementById('chips').scrollIntoView({behavior:'smooth'})}});
   q.addEventListener('input',draw);draw();
 })();
 </script>
