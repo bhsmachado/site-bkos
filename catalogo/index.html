@@ -9,12 +9,12 @@ image: /catalogo/og/catalogo.jpg
 <section class="cat-top"><div class="wrap">
   <p class="eye">BKOS · Franqueada Grandha</p>
   <h1>Catálogo de produtos</h1>
-  <p class="lead">Digite o nome ou o que você procura (cachos, frizz, lavanda...). Cada produto mostra o preço sugerido ao público, para que serve, como usar e quanto custa cada uso.</p>
+  <p class="lead">Digite o nome ou o que você procura (cachos, frizz, lavanda...). Cada produto mostra o preço sugerido ao público, para que serve, como usar e quanto custa cada uso. Toque em <b>Adicionar</b>, monte seu pedido e envie: o Bruno chama você no WhatsApp. Nenhum pagamento é feito no site.</p>
   <p class="aviso">Alguns tratamentos só existem no salão, feitos por profissional. Aqui estão os cuidados para usar em casa. Pergunte ao seu profissional.</p>
   <div class="ehsalao"><div><b>É salão ou profissional?</b><span>Faça seu cadastro e, depois de aprovado, receba os preços profissionais para montar seus orçamentos.</span></div><a class="pill sm" href="/cadastro/">Fazer cadastro</a></div>
   <p class="pdfs-gerais">Catálogo completo em PDF: <a href="/catalogo/pdf/catalogo-celular.pdf" download>celular</a> <a href="/catalogo/pdf/catalogo-impressao.pdf" download>impressão (A4)</a></p>
 </div></section>
-<section class="res"><div class="wrap"><details class="indice" id="indice"><summary>Índice: todos os produtos por categoria e linha</summary><div id="indice-lista"></div></details></div></section>
+<section class="res"><div class="wrap"><details class="indice" id="indice"><summary>Índice e famílias: preço da família completa e de cada item</summary><div id="indice-lista"></div></details></div></section>
 <div class="busca"><div class="wrap">
   <input id="q" type="search" placeholder="Buscar produto, linha ou necessidade" aria-label="Buscar produto" autocomplete="off">
   <div class="chips" id="chips" role="group" aria-label="Categorias"></div>
@@ -26,6 +26,7 @@ image: /catalogo/og/catalogo.jpg
 </div></section>
 </main>
 <script src="/catalogo/produtos.js"></script>
+<script src="/catalogo/carrinho.js"></script>
 <script>
 (function(){
   var C=window.CATALOGO,P=C.produtos,g=document.getElementById('grade'),q=document.getElementById('q'),ch=document.getElementById('chips'),ct=document.getElementById('conta'),cat='';
@@ -40,15 +41,15 @@ image: /catalogo/og/catalogo.jpg
     return '<article class="card"><a class="ft" href="'+u+'">'+ft+'</a><div class="bd"><span class="ln">'+esc(p.l)+'</span><h3><a href="'+u+'" style="text-decoration:none">'+esc(p.n)+'</a></h3>'+
       '<div class="pr">'+p.pf+'<span>preço sugerido ao público</span></div>'+(p.cuf?'<div class="cu"><b>'+p.cuf+'</b> por uso (~'+p.apl+' usos)</div>':'')+
       '<p class="rs">'+esc(p.r)+'</p>'+(p.salao?'<span class="sl">Também tem tratamento no salão</span>':'')+
-      '<div class="ac"><a href="'+u+'">Ver</a><a class="on" href="'+wa+'" target="_blank" rel="noopener">Pedir</a></div></div></article>';
+      '<div class="ac"><a href="'+u+'">Ver</a><button type="button" class="ad" data-add="'+p.c+'" style="flex:1">Adicionar</button></div></div></article>';
   }
   function draw(){
     var t=n(q.value).split(/\s+/).filter(Boolean),r=P.filter(function(p){return (!cat||p.cat===cat)&&t.every(function(w){return p._s.indexOf(w)>=0})});
     g.innerHTML=r.length?r.map(card).join(''):'<p class="vazio">Nada encontrado. Tente outra palavra ou fale com a gente no WhatsApp.</p>';
-    ct.textContent=r.length+(r.length===1?' produto':' produtos');
+    ct.textContent=r.length+(r.length===1?' produto':' produtos');if(window.BKOSCART)BKOSCART.atualiza();
   }
   (function(){var o={},ord=[];P.forEach(function(p){if(!o[p.cat]){o[p.cat]={};ord.push(p.cat)}(o[p.cat][p.l]=o[p.cat][p.l]||[]).push(p)});
-    document.getElementById('indice-lista').innerHTML=ord.map(function(k){return '<div class="ix-cat"><h3>'+esc(C.cat[k])+'</h3>'+Object.keys(o[k]).map(function(l){return '<div class="ix-lin"><b>'+esc(l)+'</b><ul>'+o[k][l].map(function(p){return '<li><a href="/catalogo/p/'+p.c+'/">'+esc(p.n)+'</a> <span>'+p.pf+'</span></li>'}).join('')+'</ul></div>'}).join('')+'</div>'}).join('');})();
+    document.getElementById('indice-lista').innerHTML=ord.map(function(k){return '<div class="ix-cat"><h3>'+esc(C.cat[k])+'</h3>'+Object.keys(o[k]).map(function(l){var ps=o[k][l],tot=ps.reduce(function(s,p){return s+p.p},0);return '<div class="ix-lin"><b>'+esc(l)+'</b><ul>'+ps.map(function(p){return '<li><a href="/catalogo/p/'+p.c+'/">'+esc(p.n)+'</a> <span>'+p.pf+' <button type="button" class="ad" data-add="'+p.c+'" aria-label="Adicionar '+esc(p.n)+'">+</button></span></li>'}).join('')+'</ul>'+(ps.length>1?'<div class="ix-fam"><span>Família completa ('+ps.length+' itens): <b>'+window.BKOSCART.brl(tot)+'</b></span><button type="button" class="ad" data-add="'+ps.map(function(p){return p.c}).join(',')+'">Adicionar família</button></div>':'')+'</div>'}).join('')+'</div>'}).join('');})();
   var h=new URLSearchParams(location.search).get('q');if(h)q.value=h;
   q.addEventListener('input',draw);draw();
 })();
