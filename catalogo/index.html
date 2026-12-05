@@ -9,7 +9,7 @@ image: /catalogo/og/catalogo.jpg
 <section class="cat-top"><div class="wrap">
   <p class="eye">BKOS · Franqueada Grandha</p>
   <h1>Catálogo de produtos</h1>
-  <p class="lead">Digite o nome ou o que você procura (cachos, frizz, lavanda...). Cada produto mostra o preço sugerido ao público, para que serve, como usar e quanto custa cada uso. Toque em <b>Adicionar</b>, monte seu pedido e envie: o Bruno chama você no WhatsApp. Nenhum pagamento é feito no site.</p>
+  <p class="lead">Digite o nome ou o que você procura (cachos, frizz, lavanda...). Cada produto mostra o preço sugerido ao público, para que serve, como usar e quanto custa cada uso. Toque em <b>Adicionar</b> nos produtos que quiser e depois em <b>Comprar</b>. Nenhum pagamento é feito no site: o Bruno recebe seu pedido e combina pagamento e entrega com você.</p>
   <p class="aviso">Alguns tratamentos só existem no salão, feitos por profissional. Aqui estão os cuidados para usar em casa. Pergunte ao seu profissional.</p>
   <div class="ehsalao"><div><b>É salão ou profissional?</b><span>Faça seu cadastro e, depois de aprovado, receba os preços profissionais para montar seus orçamentos.</span></div><a class="pill sm" href="/cadastro/">Fazer cadastro</a></div>
   <p class="pdfs-gerais">Catálogo completo em PDF: <a href="/catalogo/pdf/catalogo-celular.pdf" download>celular</a> <a href="/catalogo/pdf/catalogo-impressao.pdf" download>impressão (A4)</a></p>
@@ -36,7 +36,7 @@ image: /catalogo/og/catalogo.jpg
   function chip(k,t){var b=document.createElement('button');b.className='chip';b.type='button';b.textContent=t;b.setAttribute('aria-pressed',k===cat);b.onclick=function(){cat=k;[].forEach.call(ch.children,function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');draw()};ch.appendChild(b)}
   chip('','Todos');Object.keys(C.cat).forEach(function(k){chip(k,C.cat[k])});
   function card(p){
-    var u='/catalogo/p/'+p.c+'/',wa='https://wa.me/5577988129822?text='+encodeURIComponent('Olá, Bruno! Vi no catálogo da BKOS e quero o '+p.n+' (cód. '+p.c+').');
+    var u='/catalogo/p/'+p.c+'/';
     var ft=p.img?'<img loading="lazy" src="'+p.img+'" alt="'+esc(p.n)+'">':'<div class="semfoto"><img src="/img/simbolo.png" alt=""><span>Foto em breve</span></div>';
     return '<article class="card"><a class="ft" href="'+u+'">'+ft+'</a><div class="bd"><span class="ln">'+esc(p.l)+'</span><h3><a href="'+u+'" style="text-decoration:none">'+esc(p.n)+'</a></h3>'+
       '<div class="pr">'+p.pf+'<span>preço sugerido ao público</span></div>'+(p.cuf?'<div class="cu"><b>'+p.cuf+'</b> por uso (~'+p.apl+' usos)</div>':'')+

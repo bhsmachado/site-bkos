@@ -50,12 +50,17 @@ image: /img/og-cadastro.jpg
 #cad pre{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px;white-space:pre-wrap;font-family:var(--body);font-size:.92rem;line-height:1.55;margin:0}
 #cad .fimwa{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
 #cad .links{display:flex;flex-wrap:wrap;gap:10px}
+#cad .ped{background:var(--card);border:1px solid var(--gold);border-radius:16px;padding:14px 18px;margin:0 0 16px}
+#cad .ped-h{display:flex;justify-content:space-between;gap:10px;font-size:1.05rem}#cad .ped-h span{font-weight:600;color:var(--sage)}
+#cad .ped ul{list-style:none;margin:8px 0;padding:0;font-size:.9rem;color:var(--muted)}#cad .ped li{display:flex;justify-content:space-between;gap:10px;padding:2px 0}#cad .ped li span{white-space:nowrap}
+#cad .ped-n{font-size:.85rem;margin:6px 0 0;color:var(--muted)}#cad .ped-n a{color:var(--sage)}
 #cad .tempo{font-size:.85rem;color:var(--muted);display:flex;gap:6px;align-items:center}
 @media (max-width:560px){#cad .row,#cad .row3{grid-template-columns:1fr}#cad h1{font-size:2rem}#cad h2{font-size:1.6rem}}
 @media (prefers-reduced-motion:reduce){#cad .step{animation:none}#cad .bar i{transition:none}}
 </style>
 
 <main><div class="wrap"><div id="cad">
+<div class="ped" id="ped" hidden><div class="ped-h"><b>Seu pedido</b><span id="ped-t"></span></div><ul id="ped-l"></ul><p class="ped-n">Confirme seus dados uma vez só e o pedido chega na hora para o Bruno. Nenhum pagamento é feito no site. <a href="/catalogo/">Voltar ao catálogo</a> (nada se perde).</p></div>
 <div class="prog" id="prog" hidden><span id="pt"></span><div class="bar"><i id="pb" style="width:0%"></i></div><span id="pn"></span></div>
 
 <form id="f" novalidate>
@@ -195,6 +200,8 @@ image: /img/og-cadastro.jpg
 </section>
 </div></div></main>
 
+<script src="/catalogo/produtos.js"></script>
+<script src="/catalogo/carrinho.js"></script>
 <script>
 (function(){
 // Endereço do motor (Google Apps Script). Vazio = o cadastro vai pronto pelo WhatsApp, sem gravar na planilha.
@@ -224,6 +231,17 @@ function ativos(){return steps.filter(vale)}
 
 function areas(){var box=$('areas'),lista=AREAS[perfil()]||[],atual=val('area');box.innerHTML=lista.map(function(a){return '<label class="op"><input type="radio" name="area" value="'+a+'"'+(a===atual?' checked':'')+'><span>'+a+'</span></label>'}).join('')}
 
+var CART=window.BKOSCART,PED=CART&&CART.itens().length?CART.itens():null,RASC='bkos_cad_rascunho';
+if(PED){
+  $('ped').hidden=false;$('ped-t').textContent=CART.brl(CART.total());
+  $('ped-l').innerHTML=PED.map(function(i){var e=document.createElement('span');e.textContent=i.q+'x '+i.p.n;return '<li>'+e.innerHTML+'<span>'+CART.brl(i.p.p*i.q)+'</span></li>'}).join('');
+  document.querySelector('#cad h1').textContent='Falta pouco para finalizar o seu pedido';
+  document.querySelector('#cad .lead').textContent='Só preciso dos seus dados para a nota e a entrega, uma vez só. Nas próximas compras, basta o CPF ou CNPJ. O CEP e o CNPJ preenchem o resto sozinhos.';
+}
+// rascunho: se a pessoa sair e voltar, nada se perde
+try{var r=JSON.parse(localStorage.getItem(RASC)||'{}');Object.keys(r).forEach(function(k){var el=f.elements[k];if(!el||k==='site_web')return;if(el instanceof RadioNodeList){[].forEach.call(el,function(x){x.checked=x.value===r[k]})}else if(el.type==='checkbox'){el.checked=!!r[k]}else{el.value=r[k]}})}catch(e){}
+f.addEventListener('input',function(){try{var r={};[].forEach.call(f.elements,function(el){if(!el.name||el.name==='site_web')return;if(el.type==='radio'){if(el.checked)r[el.name]=el.value}else if(el.type==='checkbox'){r[el.name]=el.checked}else r[el.name]=el.value});localStorage.setItem(RASC,JSON.stringify(r))}catch(e){}});
+f.addEventListener('change',function(){f.dispatchEvent(new Event('input'))});
 function show(){
   var a=ativos(),s=a[i];steps.forEach(function(x){x.hidden=x!==s});
   var nome=primeiro();
@@ -238,7 +256,7 @@ function show(){
   if(s.querySelector('#areas'))areas();
   if(s.querySelector('#resumo'))$('resumo').textContent=resumo(dados());
   $('back').hidden=i===0;
-  $('next').textContent=i===0?'Começar':(i===a.length-1?'Enviar cadastro':'Continuar');
+  $('next').textContent=i===0?'Começar':(i===a.length-1?(PED?'Finalizar pedido':'Enviar cadastro'):'Continuar');
   var p=$('prog');p.hidden=i===0;$('pt').textContent=s.dataset.t;$('pn').textContent=i+'/'+(a.length-1);$('pb').style.width=Math.round(i/(a.length-1)*100)+'%';
   window.scrollTo({top:0,behavior:'smooth'});
   var foco=s.querySelector('input[type=text],input[type=email],input[type=tel]');if(foco&&i>0&&!foco.value)setTimeout(function(){foco.focus({preventScroll:true})},350);
@@ -311,6 +329,7 @@ function dados(){
     cep:val('cep'),rua:val('rua'),num:val('num'),compl:val('compl'),bairro:val('bairro'),cidade:val('cidade'),uf:val('uf'),ref:val('ref'),ibge:val('ibge'),
     entrega_mesma:val('mesma')==='nao'?'Não':'Sim',lgpd:$('lgpd').checked?'Sim':'Não',novidades:$('novidades').checked?'Sim':'Não',site_web:val('site_web')
   };
+  if(PED)d.pedido={itens:PED.map(function(i){return {c:i.p.c,n:i.p.n,q:i.q,p:i.p.p}}),total:Math.round(CART.total()*100)/100,obs:CART.obs()};
   if(val('mesma')==='nao')['cep','rua','num','compl','bairro','cidade','uf','ref'].forEach(function(k){d['e_'+k]=val('e_'+k)});
   return d;
 }
@@ -322,9 +341,11 @@ function resumo(d){
     'Endereço: '+end('')+'\n'+L('Referência',d.ref)+
     (d.entrega_mesma==='Sim'?'Entrega: no mesmo endereço':'Entrega: '+end('e_')+(d.e_ref?'\nReferência da entrega: '+d.e_ref:''));
 }
-function fim(d){
+function fim(d,j){
+  try{localStorage.removeItem(RASC)}catch(e){}
+  if(PED&&j&&j.pedido){CART.limpa();$('ped').hidden=true;$('h-fim').textContent='Pedido e cadastro recebidos!';$('fim-ok').textContent='Pedido '+j.pedido+'. O Bruno já recebeu o seu pedido e os seus dados, e vai chamar você no WhatsApp para combinar pagamento e entrega. Mandei uma cópia para o seu e-mail.'}
   f.hidden=true;$('prog').hidden=true;$('fim').hidden=false;
-  var nome=primeiro();if(nome)$('h-fim').textContent='Obrigado, '+nome+'!';
+  var nome=primeiro();if(nome)$('h-fim').textContent=(PED&&j&&j.pedido?'Pedido recebido, obrigado, ':'Obrigado, ')+nome+'!';
   if(!SCRIPT_URL){$('fim-ok').hidden=true;$('fim-wa').hidden=false;$('wa-envio').href='https://wa.me/'+WA+'?text='+encodeURIComponent('*CADASTRO DE CLIENTE BKOS*\n'+resumo(d)+'\nAutorizo o uso dos dados (LGPD): sim\nQuer receber novidades: '+d.novidades)}
   window.scrollTo({top:0});
 }
@@ -335,8 +356,8 @@ function avancar(){
   if(!SCRIPT_URL){fim(d);return}
   var b=$('next');b.disabled=true;b.textContent='Enviando...';$('e-geral').textContent='';
   fetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)})
-    .then(function(r){return r.json()}).then(function(j){if(!j.ok)throw new Error(j.erro);fim(d)})
-    .catch(function(){b.disabled=false;b.textContent='Enviar cadastro';$('e-geral').textContent='Não consegui enviar agora. Confira a internet e toque em Enviar de novo. Se continuar, me chame no WhatsApp (77) 98812-9822.'});
+    .then(function(r){return r.json()}).then(function(j){if(!j.ok)throw new Error(j.erro);fim(d,j)})
+    .catch(function(){b.disabled=false;b.textContent=PED?'Finalizar pedido':'Enviar cadastro';$('e-geral').textContent='Não consegui enviar agora. Confira a internet e toque em Enviar de novo. Se continuar, me chame no WhatsApp (77) 98812-9822.'});
 }
 f.addEventListener('submit',function(e){e.preventDefault();avancar()});
 $('nome').addEventListener('blur',function(){var low=['da','de','do','das','dos','e'];this.value=this.value.trim().replace(/\s+/g,' ').toLowerCase().split(' ').map(function(w,k){return k&&low.indexOf(w)>=0?w:w.charAt(0).toUpperCase()+w.slice(1)}).join(' ')});
