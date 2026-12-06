@@ -173,3 +173,4 @@ section.res{padding-block:0 8px}
 .pd-d p,.pd-d small{display:block;padding:0 18px;margin:12px 0}
 .pd-d .inci{font-size:.86rem;line-height:1.6;color:var(--muted)}
 .pd-d small{font-size:.8rem;color:var(--muted);margin-bottom:14px}
+.preco .pix{margin-top:4px;color:var(--sage);font-weight:500}
