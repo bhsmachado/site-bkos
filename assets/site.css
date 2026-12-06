@@ -14,7 +14,7 @@ html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:1.0625rem;line-height:1.6;margin:0}
 a{color:inherit}
 a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1280px;margin:0 auto;padding-left:max(clamp(16px,3.2vw,48px),env(safe-area-inset-left,0px));padding-right:max(clamp(16px,3.2vw,48px),env(safe-area-inset-right,0px))}
 .note{background:var(--sage-soft);font-size:.88rem;color:var(--ink);padding-block:10px;padding-top:calc(10px + env(safe-area-inset-top,0px))}
 .note .wrap{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
 .theme{font:inherit;font-size:.88rem;font-weight:500;border:1px solid var(--sage);color:var(--sage);background:transparent;border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
