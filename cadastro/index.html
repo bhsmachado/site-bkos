@@ -75,45 +75,20 @@ image: /img/og-cadastro.jpg
   <div class="found" id="achou" aria-live="polite"></div>
 </section>
 
-<section class="step" data-t="Empresa" data-if="pj" hidden>
-  <h2>Confira os dados da empresa</h2>
-  <p class="lead" id="l-cnpj">Buscamos os dados públicos do CNPJ para você só conferir.</p>
-  <input type="hidden" id="cnpj" name="cnpj">
-  <div class="q"><label for="area">Sua área</label><select id="area" name="area"><option value="">Escolha</option><option>Cabeleireiro(a)</option><option>Terapeuta capilar</option><option>Barbearia</option><option>Esteticista</option><option>Clínica</option><option>Biomédico(a)</option><option>Farmacêutico(a)</option><option>Médico(a)</option><option>Outra</option></select><span class="err" id="e-area"></span></div>
-  <div class="q" id="q-area-outra" hidden><label for="area_outra">Qual?</label><input type="text" id="area_outra" name="area_outra"></div>
-  <div class="q"><label for="razao">Razão social <span class="opt">(o nome que está no CNPJ)</span></label><input type="text" id="razao" name="razao"><span class="err" id="e-razao"></span></div>
-  <div class="q"><label for="fantasia">Nome do salão ou espaço <span class="opt">(nome fantasia)</span></label><input type="text" id="fantasia" name="fantasia" autocomplete="organization"><span class="err" id="e-fantasia"></span></div>
-  <div class="q"><label for="ie">Inscrição Estadual <span class="opt">(se não souber, pode deixar em branco)</span></label><input type="text" id="ie" name="ie" inputmode="numeric">
-    <div class="ops"><label class="op"><input type="checkbox" id="ie_isento" name="ie_isento" value="Isento"><span>Não tenho ou sou isento(a)</span></label></div></div>
-</section>
-
 <section class="step" data-t="Sobre você" hidden>
-  <h2 id="h-voce">E você, como se chama?</h2>
+  <h2 id="h-voce">Qual é o seu nome completo?</h2>
   <div class="q"><label for="nome">Nome completo</label><input type="text" id="nome" name="nome" autocomplete="name" autocapitalize="words"><span class="err" id="e-nome"></span></div>
   <div class="row">
     <div class="q" id="q-cpf"><label for="cpf">CPF <span class="opt" id="o-cpf"></span></label><input type="text" id="cpf" name="cpf" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00"><span class="err" id="e-cpf"></span></div>
     <div class="q"><label for="nasc">Aniversário <span class="opt">(opcional)</span></label><input type="date" id="nasc" name="nasc" autocomplete="bday"></div>
   </div>
   <p class="hint" id="h-cpf"></p>
-</section>
-
-<section class="step" data-t="Seu espaço" data-if="pj" hidden>
-  <h2 id="h-espaco">Conta um pouco do seu espaço</h2>
-  <div class="q"><label for="insta">Instagram profissional <span class="opt" id="o-insta"></span></label><input type="text" id="insta" name="insta" placeholder="@seuespaco" autocapitalize="off" spellcheck="false"><span class="hint" id="h-insta">É por ele que eu conheço o seu trabalho.</span><span class="err" id="e-insta"></span>
-    <div class="ops" id="sem-insta"><label class="op"><input type="checkbox" id="insta_nao" name="insta_nao" value="sim"><span>Não tenho Instagram profissional</span></label></div></div>
-  <div class="q"><label for="compras">Quem faz os pedidos ou recebe a entrega, se for outra pessoa <span class="opt">(opcional)</span></label><input type="text" id="compras" name="compras" placeholder="Ex.: Ana, da recepção"></div>
-</section>
-
-<section class="step" data-t="Contato" hidden>
-  <h2 id="h-contato">Como eu falo com você?</h2>
-  <div class="q"><label for="whats">WhatsApp</label><input type="tel" id="whats" name="whats" autocomplete="tel" inputmode="tel" placeholder="(77) 9 0000-0000"><span class="err" id="e-whats"></span></div>
-  <div class="q"><label for="email">E-mail <span class="opt">(é para onde vão a nota e o boleto)</span></label><input type="email" id="email" name="email" autocomplete="email" autocapitalize="off" spellcheck="false"><span class="err" id="e-email"></span></div>
-  <div class="q"><label for="tel2">Outro telefone <span class="opt">(se tiver)</span></label><input type="tel" id="tel2" name="tel2" inputmode="tel"><span class="err" id="e-tel2"></span></div>
+  <div class="q"><label for="insta_pessoal">Seu Instagram pessoal <span class="opt">(opcional)</span></label><input type="text" id="insta_pessoal" name="insta_pessoal" placeholder="@seuperfil" autocapitalize="off" spellcheck="false"><span class="hint">Para a nossa equipe conhecer você. O nosso também está aberto: @bkos.oficial.</span><span class="err" id="e-insta_pessoal"></span></div>
 </section>
 
 <section class="step" data-t="Endereço" hidden>
   <h2>Qual é o endereço?</h2>
-  <p class="lead" id="l-end">Digite o CEP e eu completo o resto.</p>
+  <p class="lead" id="l-end">Digite o CEP e completamos o resto.</p>
   <div class="q"><label for="cep">CEP</label><input type="text" id="cep" name="cep" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000"><span class="err" id="e-cep"></span><a class="hint" href="https://buscacepinter.correios.com.br/" target="_blank" rel="noopener">Não sei o meu CEP</a></div>
   <div class="row3">
     <div class="q"><label for="rua">Rua ou avenida</label><input type="text" id="rua" name="rua" autocomplete="address-line1"><span class="err" id="e-rua"></span></div>
@@ -130,6 +105,33 @@ image: /img/og-cadastro.jpg
   <div class="q"><label for="ref">Ponto de referência <span class="opt">(ajuda na entrega)</span></label><input type="text" id="ref" name="ref"></div>
   <input type="hidden" id="ibge" name="ibge">
 </section>
+
+<section class="step" data-t="Empresa" data-if="pj" hidden>
+  <h2>Confira os dados da empresa</h2>
+  <p class="lead" id="l-cnpj">Buscamos os dados públicos do CNPJ para você só conferir.</p>
+  <input type="hidden" id="cnpj" name="cnpj">
+  <div class="q"><label for="area">Sua área</label><select id="area" name="area"><option value="">Escolha</option><option>Cabeleireiro(a)</option><option>Terapeuta capilar</option><option>Barbearia</option><option>Esteticista</option><option>Clínica</option><option>Biomédico(a)</option><option>Farmacêutico(a)</option><option>Médico(a)</option><option>Outra</option></select><span class="err" id="e-area"></span></div>
+  <div class="q" id="q-area-outra" hidden><label for="area_outra">Qual?</label><input type="text" id="area_outra" name="area_outra"></div>
+  <div class="q"><label for="razao">Razão social <span class="opt">(o nome que está no CNPJ)</span></label><input type="text" id="razao" name="razao"><span class="err" id="e-razao"></span></div>
+  <div class="q"><label for="fantasia">Nome do salão ou espaço <span class="opt">(nome fantasia)</span></label><input type="text" id="fantasia" name="fantasia" autocomplete="organization"><span class="err" id="e-fantasia"></span></div>
+  <div class="q"><label for="ie">Inscrição Estadual <span class="opt">(se não souber, pode deixar em branco)</span></label><input type="text" id="ie" name="ie" inputmode="numeric">
+    <div class="ops"><label class="op"><input type="checkbox" id="ie_isento" name="ie_isento" value="Isento"><span>Não tenho ou sou isento(a)</span></label></div></div>
+</section>
+
+<section class="step" data-t="Seu espaço" data-if="pj" hidden>
+  <h2 id="h-espaco">Conta um pouco do seu espaço</h2>
+  <div class="q"><label for="insta">Instagram profissional <span class="opt" id="o-insta"></span></label><input type="text" id="insta" name="insta" placeholder="@seuespaco" autocapitalize="off" spellcheck="false"><span class="hint" id="h-insta">É por ele que a nossa equipe conhece o seu trabalho.</span><span class="err" id="e-insta"></span>
+    <div class="ops" id="sem-insta"><label class="op"><input type="checkbox" id="insta_nao" name="insta_nao" value="sim"><span>Não tenho Instagram profissional</span></label></div></div>
+  <div class="q"><label for="compras">Quem faz os pedidos ou recebe a entrega, se for outra pessoa <span class="opt">(opcional)</span></label><input type="text" id="compras" name="compras" placeholder="Ex.: Ana, da recepção"></div>
+</section>
+
+<section class="step" data-t="Contato" hidden>
+  <h2 id="h-contato">Como falamos com você?</h2>
+  <div class="q"><label for="whats">WhatsApp</label><input type="tel" id="whats" name="whats" autocomplete="tel" inputmode="tel" placeholder="(77) 9 0000-0000"><span class="err" id="e-whats"></span></div>
+  <div class="q"><label for="email">E-mail <span class="opt">(é para onde vão a nota e o boleto)</span></label><input type="email" id="email" name="email" autocomplete="email" autocapitalize="off" spellcheck="false"><span class="err" id="e-email"></span></div>
+  <div class="q"><label for="tel2">Outro telefone <span class="opt">(se tiver)</span></label><input type="tel" id="tel2" name="tel2" inputmode="tel"><span class="err" id="e-tel2"></span></div>
+</section>
+
 
 <section class="step" data-t="Entrega" hidden>
   <h2>A entrega é nesse mesmo endereço?</h2>
@@ -170,9 +172,9 @@ image: /img/og-cadastro.jpg
 
 <section class="step" id="fim" hidden>
   <h2 id="h-fim">Cadastro recebido. Obrigado!</h2>
-  <p id="fim-ok">Mandei uma confirmação para o seu e-mail. Agora eu confiro os dados, deixo tudo pronto no sistema e te aviso. Se faltar alguma coisa, falo com você pelo WhatsApp.</p>
+  <p id="fim-ok">Enviamos uma confirmação para o seu e-mail. Agora a nossa equipe confere os dados, deixa tudo pronto no sistema e avisa você. Se faltar alguma coisa, falamos com você pelo WhatsApp.</p>
   <div id="fim-wa" class="fimwa" hidden>
-    <p style="margin:0">Falta só um toque: envie o cadastro para mim pelo WhatsApp. A mensagem já vai pronta.</p>
+    <p style="margin:0">Falta só um toque: envie o cadastro para nós pelo WhatsApp. A mensagem já vai pronta.</p>
     <a class="pill" id="wa-envio" href="#" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
   </div>
   <p style="margin:0">Enquanto isso, conheça o jeito BKOS de trabalhar:</p>
@@ -225,12 +227,12 @@ f.addEventListener('change',function(){f.dispatchEvent(new Event('input'))});
 function show(){
   var a=ativos(),s=a[i];steps.forEach(function(x){x.hidden=x!==s});
   var nome=primeiro();
-  if(nome){$('h-contato').textContent='Prazer, '+nome+'! Como eu falo com você?';$('h-conf').textContent='Quase lá, '+nome+'. Tudo certo?'}
+  if(nome){$('h-contato').textContent='Prazer, '+nome+'! Como falamos com você?';$('h-conf').textContent='Quase lá, '+nome+'. Tudo certo?'}
   $('o-insta').textContent=perfil()==='beleza'?'':'(se tiver)';$('sem-insta').hidden=perfil()!=='beleza';$('insta').disabled=$('insta_nao').checked;
   $('h-espaco').textContent=perfil()==='saude'?'Conta um pouco do seu espaço de atendimento':'Conta um pouco do seu espaço';
   $('q-cpf').hidden=!pro();$('o-cpf').textContent='(opcional)';
   $('h-cpf').textContent=pro()?'Como a nota sai no CNPJ, o seu CPF é opcional.':'';
-  $('l-end').textContent=(tipo()==='PJ'?'O endereço da empresa, como está no CNPJ. ':'')+'Digite o CEP e eu completo o resto.';
+  $('l-end').textContent=(tipo()==='PJ'?'O endereço da empresa, como está no CNPJ. ':'')+'Digite o CEP e completamos o resto.';
   $('ent').hidden=val('mesma')!=='nao';
   if(s.querySelector('#resumo'))$('resumo').textContent=resumo(dados());
   $('back').hidden=i===0;
@@ -273,12 +275,12 @@ $('doc').addEventListener('input',function(){var d=dig(this.value);$('achou').te
   if(!okCNPJ(d)){setErr('doc','Esse CNPJ não confere. Dê uma olhada nos números.');return}
   setErr('doc','');$('achou').textContent='Buscando os dados da empresa...';
   fetch('https://brasilapi.com.br/api/cnpj/v1/'+d).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
-    $('achou').textContent='Achei! Confira se está tudo certo.'+(j.descricao_situacao_cadastral&&j.descricao_situacao_cadastral!=='ATIVA'?' Atenção: o CNPJ aparece como '+j.descricao_situacao_cadastral.toLowerCase()+' na Receita.':'');
+    $('achou').textContent='Encontramos! Confira se está tudo certo.'+(j.descricao_situacao_cadastral&&j.descricao_situacao_cadastral!=='ATIVA'?' Atenção: o CNPJ aparece como '+j.descricao_situacao_cadastral.toLowerCase()+' na Receita.':'');
     if(j.razao_social)$('razao').value=j.razao_social;
     if(j.nome_fantasia&&!$('fantasia').value)$('fantasia').value=j.nome_fantasia;
     if(j.cep&&!$('cep').value){$('cep').value=String(j.cep).replace(/^(\d{5})(\d{3})$/,'$1-$2');
       $('rua').value=[j.descricao_tipo_de_logradouro,j.logradouro].filter(Boolean).join(' ');$('num').value=j.numero||'';$('compl').value=j.complemento||'';$('bairro').value=j.bairro||'';$('cidade').value=j.municipio||'';$('uf').value=j.uf||'BA';$('ibge').value=j.codigo_municipio_ibge||''}
-  }).catch(function(){$('achou').textContent='Não consegui buscar agora. Preencha à mão, sem problema.'});
+  }).catch(function(){$('achou').textContent='A busca demorou a responder. Preencha à mão, sem problema.'});
 });
 
 function valida(s){
@@ -290,6 +292,7 @@ function valida(s){
   if(tem('#nome')){req('nome','Digite o nome e o sobrenome.',function(v){return v.split(/\s+/).length>=2});
     if(!pro())$('cpf').value=val('doc');else if(val('cpf'))req('cpf','Esse CPF não confere.',okCPF);else setErr('cpf','')}
   if(tem('#insta')&&perfil()==='beleza'&&!$('insta_nao').checked)req('insta','Digite o @ do Instagram, ou marque que não tem.',function(v){return /^@?[A-Za-z0-9._]{2,30}$/.test(v)});else if(tem('#insta'))setErr('insta','');
+  if(tem('#insta_pessoal')){if(val('insta_pessoal'))req('insta_pessoal','Digite só o @ do Instagram.',function(v){return /^@?[A-Za-z0-9._]{2,30}$/.test(v)});else setErr('insta_pessoal','')}
   if(tem('#whats')){req('whats','Digite o WhatsApp com DDD.',okTel);req('email','Digite um e-mail válido.',function(v){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)});if(val('tel2'))req('tel2','Confira o telefone com DDD.',okTel);else setErr('tel2','')}
   if(tem('#cep')){req('cep','Digite o CEP com 8 números.',function(v){return dig(v).length===8});req('rua','Digite a rua.');req('num','Digite o número (ou s/n).');req('bairro','Digite o bairro.');req('cidade','Digite a cidade.')}
   if(tem('[name=mesma]')){if(!val('mesma')){$('e-mesma').textContent='Escolha uma opção.';ok=false}else{$('e-mesma').textContent='';if(val('mesma')==='nao'){req('e_cep','Digite o CEP da entrega.',function(v){return dig(v).length===8});req('e_rua','Digite a rua.');req('e_num','Digite o número.');req('e_bairro','Digite o bairro.');req('e_cidade','Digite a cidade.')}}}
@@ -303,7 +306,7 @@ function dados(){
   var pj=tipo()==='PJ',area=val('area')==='Outra'?val('area_outra'):val('area'),d={
     perfil:PERFIS[perfil()]||'',area:pro()?area:'',tipo:pj?'Pessoa jurídica':'Pessoa física',
     cnpj:pj?val('doc'):'',razao:pj?val('razao'):'',ie:pj?(val('ie_isento')?'Isento':val('ie')):'',
-    fantasia:pj?val('fantasia'):'',insta:pro()?($('insta_nao').checked?'Não tem':val('insta')):'',compras:pro()?val('compras'):'',
+    fantasia:pj?val('fantasia'):'',insta:pro()?($('insta_nao').checked?'Não tem':val('insta')):'',compras:pro()?val('compras'):'',insta_pessoal:val('insta_pessoal'),
     nome:val('nome'),cpf:pj?val('cpf'):val('doc'),nasc:val('nasc'),
     whats:val('whats'),tel2:val('tel2'),email:val('email').toLowerCase(),
     cep:val('cep'),rua:val('rua'),num:val('num'),compl:val('compl'),bairro:val('bairro'),cidade:val('cidade'),uf:val('uf'),ref:val('ref'),ibge:val('ibge'),
@@ -316,7 +319,7 @@ function dados(){
 function resumo(d){
   var L=function(r,v){return v?r+': '+v+'\n':''},end=function(p){return [d[p+'rua'],d[p+'num'],d[p+'compl'],d[p+'bairro'],d[p+'cidade']+'/'+d[p+'uf'],'CEP '+d[p+'cep']].filter(Boolean).join(', ')};
   return L('Perfil',d.perfil)+L('Área',d.area)+L('Nota em nome de',d.tipo)+L('CNPJ',d.cnpj)+L('Razão social',d.razao)+L('Inscrição Estadual',d.ie)+L('Salão ou espaço',d.fantasia)+
-    L('Nome',d.nome)+L('CPF',d.cpf)+L('Aniversário',d.nasc?d.nasc.split('-').reverse().join('/'):'')+L('Instagram',d.insta)+L('Pedidos ou entrega',d.compras)+
+    L('Nome',d.nome)+L('CPF',d.cpf)+L('Aniversário',d.nasc?d.nasc.split('-').reverse().join('/'):'')+L('Instagram pessoal',d.insta_pessoal)+L('Instagram profissional',d.insta)+L('Pedidos ou entrega',d.compras)+
     L('WhatsApp',d.whats)+L('E-mail',d.email)+L('Outro telefone',d.tel2)+
     'Endereço: '+end('')+'\n'+L('Referência',d.ref)+
     (d.entrega_mesma==='Sim'?'Entrega: no mesmo endereço':'Entrega: '+end('e_')+(d.e_ref?'\nReferência da entrega: '+d.e_ref:''));
@@ -337,7 +340,7 @@ function avancar(){
   var b=$('next');b.disabled=true;b.textContent='Enviando...';$('e-geral').textContent='';
   fetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)})
     .then(function(r){return r.json()}).then(function(j){if(!j.ok)throw new Error(j.erro);fim(d,j)})
-    .catch(function(){b.disabled=false;b.textContent=PED?'Finalizar pedido':'Enviar cadastro';$('e-geral').textContent='Não consegui enviar agora. Confira a internet e toque em Enviar de novo. Se continuar, me chame no WhatsApp (77) 98812-9822.'});
+    .catch(function(){b.disabled=false;b.textContent=PED?'Finalizar pedido':'Enviar cadastro';$('e-geral').textContent='A internet oscilou. Confira a conexão e toque em Enviar de novo. Se continuar, me chame no WhatsApp (77) 98812-9822.'});
 }
 f.addEventListener('submit',function(e){e.preventDefault();avancar()});
 $('nome').addEventListener('blur',function(){var low=['da','de','do','das','dos','e'];this.value=this.value.trim().replace(/\s+/g,' ').toLowerCase().split(' ').map(function(w,k){return k&&low.indexOf(w)>=0?w:w.charAt(0).toUpperCase()+w.slice(1)}).join(' ')});
