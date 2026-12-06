@@ -23,7 +23,10 @@ header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
 .brand img{width:34px;height:34px}
-.word{font-family:var(--display);font-weight:600;letter-spacing:.32em;font-size:1.45rem;color:var(--sage)}
+.brand .sym-d{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .brand .sym-l{display:none}:root:not([data-theme="light"]) .brand .sym-d{display:block}}
+:root[data-theme="dark"] .brand .sym-l{display:none}:root[data-theme="dark"] .brand .sym-d{display:block}
+.word{font-family:var(--display);font-weight:600;letter-spacing:.2em;font-size:1.45rem;color:var(--ink)}
 nav{display:flex;gap:18px;font-size:.98rem;flex-wrap:wrap}
 nav a{text-decoration:none;padding-block:8px;color:var(--muted)}
 nav a:hover{color:var(--ink)}
