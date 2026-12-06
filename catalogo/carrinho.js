@@ -56,7 +56,7 @@
     var it=itens(),E=ent();
     var lista=it.length?it.map(function(i){return '<div class="cx-i"><img src="'+(i.p.img||'/img/simbolo.png')+'" alt=""><div><div class="n">'+esc(i.p.n)+'</div><div class="v">'+i.p.pf+' cada</div></div>'+
       '<div class="cx-q"><button type="button" data-m="'+i.p.c+'" aria-label="Menos">−</button><span>'+i.q+'</span><button type="button" data-p="'+i.p.c+'" aria-label="Mais">+</button></div></div>'}).join(''):'<p class="cx-vazio">Escolha seus produtos: toque em "Adicionar" ou em "Adicionar família".</p>';
-    var form=it.length?'<div class="cx-t"><span>Total</span><span>'+brl(total())+'</span></div><small>Preço sugerido ao público (tabela Grandha). É profissional? Nossa equipe prepara seu orçamento com o preço profissional.</small>'+
+    var form=it.length?'<div class="cx-t"><span>Total</span><span>'+brl(total())+'</span></div><small>'+(window.BKOSPRO?'Preço profissional de compra (tabela BKOS), pedido em nome de '+esc(window.BKOSPRO.nome)+'.':'Preço sugerido ao público (tabela Grandha). É profissional? Nossa equipe prepara seu orçamento com o preço profissional.')+'</small>'+
       '<h3 class="cx-sub">Entrega</h3><p class="cx-nota">Somos uma loja virtual: entregamos direto para você, no endereço do seu cadastro ou no local que você escolher.</p>'+
       '<label for="cx-onde">Onde entregar</label><select id="cx-onde"><option value="cad">No endereço do meu cadastro</option><option value="outro"'+(E.onde==='outro'?' selected':'')+'>Em outro local</option></select>'+
       '<div id="cx-lw"'+(E.onde==='outro'?'':' hidden')+'><label for="cx-local">Endereço de entrega</label><textarea id="cx-local" rows="2" placeholder="Rua, número, bairro, cidade e um ponto de referência">'+esc(E.local||'')+'</textarea></div>'+
@@ -82,9 +82,11 @@
   function envia(){
     var err=document.getElementById('cx-err'),d={form:'pedido',doc:v('cx-doc'),whats:v('cx-wa'),obs:(guardaObs(),obs()),site_web:v('cx-site'),
       itens:itens().map(function(i){return {c:i.p.c,n:i.p.n,q:i.q,p:i.p.p}}),total:Math.round(total()*100)/100,pagina:location.href};
+    var PRO=window.BKOSPRO;
+    if(PRO){d.doc=PRO.doc;d.whats=PRO.whats;d.pro=PRO.token}else{
     var nd=d.doc.replace(/\D/g,'');if(nd.length!==11&&nd.length!==14){err.textContent='Escreva o CPF (11 números) ou o CNPJ (14 números) do seu cadastro.';return}
     if(d.whats.replace(/\D/g,'').length<10){err.textContent='Escreva o WhatsApp com DDD.';return}
-    try{localStorage.setItem(K+'_dados',JSON.stringify({doc:d.doc,wa:d.whats}))}catch(e){}
+    try{localStorage.setItem(K+'_dados',JSON.stringify({doc:d.doc,wa:d.whats}))}catch(e){}}
     if(d.site_web)return;
     var b=document.getElementById('cx-env');b.disabled=true;b.textContent='Enviando...';err.textContent='';
     var ctl=window.AbortController?new AbortController():null;var t=setTimeout(function(){if(ctl)ctl.abort()},25000);
@@ -94,6 +96,7 @@
           cart={};salva();try{localStorage.removeItem(K+'_ent')}catch(e){}atualiza();
           box.querySelector('.cx-b').innerHTML='<div class="cx-ok"><h3>Pedido recebido!</h3><p>Pedido <b>'+esc(j.pedido)+'</b>'+(j.nome?' em nome de '+esc(j.nome):'')+'. Nossa equipe já recebeu e vai chamar você no WhatsApp '+esc(d.whats)+' para combinar pagamento e entrega.</p><p><a class="pill ghost" href="/catalogo/">Voltar ao catálogo</a></p></div>';
           ['cx-f1','cx-f2','cx-f3'].forEach(function(id){var x=document.getElementById(id);if(x)x.remove()});
+        }else if(j&&j.erro==='sessao'&&PRO){PRO.sai();
         }else if(j&&j.erro==='cadastro'){
           b.disabled=false;b.textContent='Finalizar pedido';
           err.innerHTML='Vamos confirmar seus dados rapidinho? <a href="/cadastro/?pedido=1" style="color:inherit">Toque aqui</a>: seu pedido fica guardado e segue junto.';
@@ -109,7 +112,7 @@
     if(m){var c=m.getAttribute('data-m');cart[c]--;if(cart[c]<1)delete cart[c];salva();atualiza();return}
     if(p){var c2=p.getAttribute('data-p');cart[c2]=Math.min(99,cart[c2]+1);salva();atualiza();return}
     if(ev.target.closest('#cx-env'))envia();
-    if(ev.target.closest('#cx-comprar')){document.getElementById('cx-f1').hidden=true;document.getElementById('cx-f2').hidden=false;guardaObs();return}
+    if(ev.target.closest('#cx-comprar')){document.getElementById('cx-f1').hidden=true;document.getElementById(window.BKOSPRO?'cx-f3':'cx-f2').hidden=false;guardaObs();return}
     if(ev.target.closest('#cx-novo')){guardaObs();return}
     if(ev.target.closest('#cx-tenho')){document.getElementById('cx-f2').hidden=true;document.getElementById('cx-f3').hidden=false;document.getElementById('cx-ja').hidden=false;document.getElementById('cx-doc').focus();return}
   });
