@@ -312,7 +312,7 @@ function dados(){
     cep:val('cep'),rua:val('rua'),num:val('num'),compl:val('compl'),bairro:val('bairro'),cidade:val('cidade'),uf:val('uf'),ref:val('ref'),ibge:val('ibge'),
     entrega_mesma:val('mesma')==='nao'?'Não':'Sim',lgpd:$('lgpd').checked?'Sim':'Não',novidades:$('novidades').checked?'Sim':'Não',site_web:val('site_web')
   };
-  if(PED)d.pedido={itens:PED.map(function(i){return {c:i.p.c,n:i.p.n,q:i.q,p:i.p.p}}),total:Math.round(CART.total()*100)/100,obs:CART.obs()};
+  if(PED)d.pedido={itens:PED.map(function(i){return {c:i.p.c,n:i.p.n,q:i.q,p:i.p.p}}),total:Math.round(CART.total()*100)/100,obs:CART.obs(),pag:CART.pag?CART.pag():'pix'};
   if(val('mesma')==='nao')['cep','rua','num','compl','bairro','cidade','uf','ref'].forEach(function(k){d['e_'+k]=val('e_'+k)});
   return d;
 }

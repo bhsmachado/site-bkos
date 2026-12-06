@@ -24,6 +24,7 @@
   '.cx-i img{width:52px;height:52px;object-fit:contain;background:#fff;border-radius:8px}.cx-i .n{font-size:.92rem;line-height:1.3}.cx-i .v{font-size:.85rem;color:var(--muted)}'+
   '.cx-q{display:flex;align-items:center;gap:4px}.cx-q button{width:34px;height:34px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer}.cx-q span{min-width:22px;text-align:center}'+
   '.cx-t{display:flex;justify-content:space-between;font-weight:600;font-size:1.1rem;margin:14px 0 2px}.cx-t+small{color:var(--muted);font-size:.8rem}'+
+  '.cx-bn+small{color:var(--muted);font-size:.8rem}.cx-bn{margin-top:8px}.cx-l{display:flex;justify-content:space-between;font-size:.92rem;color:var(--sage);margin-top:8px}.cx-tf{margin-top:6px;font-size:1.2rem}.cx-cb{background:var(--sage-soft);border-radius:12px;padding:10px 12px;font-size:.88rem;margin:8px 0 4px}'+
   '.cx-sub{font-family:var(--body);font-size:.95rem;font-weight:600;margin:18px 0 4px}.cx-nota{font-size:.85rem;color:var(--muted);margin:0}.cx-chk{display:flex!important;gap:10px;align-items:center;color:var(--ink)!important;font-size:.92rem!important;margin-top:12px!important}.cx-chk input{width:20px!important;height:20px;accent-color:var(--sage)}'+
   '.cx-aviso{background:var(--sage-soft);border-radius:12px;padding:10px 12px;font-size:.88rem;margin:14px 0}'+
   '.cx label{display:block;font-size:.85rem;color:var(--muted);margin:10px 0 4px}.cx input,.cx select,.cx textarea{width:100%;font:inherit;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}'+
@@ -56,7 +57,12 @@
     var it=itens(),E=ent();
     var lista=it.length?it.map(function(i){return '<div class="cx-i"><img src="'+(i.p.img||'/img/simbolo.png')+'" alt=""><div><div class="n">'+esc(i.p.n)+'</div><div class="v">'+i.p.pf+' cada</div></div>'+
       '<div class="cx-q"><button type="button" data-m="'+i.p.c+'" aria-label="Menos">−</button><span>'+i.q+'</span><button type="button" data-p="'+i.p.c+'" aria-label="Mais">+</button></div></div>'}).join(''):'<p class="cx-vazio">Escolha seus produtos: toque em "Adicionar" ou em "Adicionar família".</p>';
-    var form=it.length?'<div class="cx-t"><span>Total</span><span>'+brl(total())+'</span></div><small>'+(window.BKOSPRO?'Preço profissional de compra (tabela BKOS), pedido em nome de '+esc(window.BKOSPRO.nome)+'.':'Preço sugerido ao público (tabela Grandha). É profissional? Nossa equipe prepara seu orçamento com o preço profissional.')+'</small>'+
+    var K2=contas(),PRO0=window.BKOSPRO;
+    var benef=PRO0?'':'<div class="cx-bn"><label for="cx-pag">Como prefere pagar?</label><select id="cx-pag"><option value="pix">Pix ou boleto: 4% de desconto</option><option value="cartao"'+(pag()==='cartao'?' selected':'')+'>Cartão de crédito</option></select>'+
+      (K2.d?'<div class="cx-l"><span>Desconto de 4% no Pix ou boleto</span><span>− '+brl(K2.d)+'</span></div>':'')+
+      '<div class="cx-t cx-tf"><span>Você paga</span><span>'+brl(K2.f)+'</span></div>'+
+      '<div class="cx-cb"><b>Super Cashback 2%:</b> '+brl(K2.cb)+' de crédito para a sua próxima compra.</div></div>';
+    var form=it.length?'<div class="cx-t"><span>'+(PRO0?'Total':'Subtotal')+'</span><span>'+brl(total())+'</span></div>'+benef+'<small>'+(window.BKOSPRO?'Preço profissional de compra (tabela BKOS), pedido em nome de '+esc(window.BKOSPRO.nome)+'.':'Preço sugerido ao público (tabela Grandha). É profissional? Nossa equipe prepara seu orçamento com o preço profissional.')+'</small>'+
       '<h3 class="cx-sub">Entrega</h3><p class="cx-nota">Somos uma loja virtual: entregamos direto para você, no endereço do seu cadastro ou no local que você escolher.</p>'+
       '<label for="cx-onde">Onde entregar</label><select id="cx-onde"><option value="cad">No endereço do meu cadastro</option><option value="outro"'+(E.onde==='outro'?' selected':'')+'>Em outro local</option></select>'+
       '<div id="cx-lw"'+(E.onde==='outro'?'':' hidden')+'><label for="cx-local">Endereço de entrega</label><textarea id="cx-local" rows="2" placeholder="Rua, número, bairro, cidade e um ponto de referência">'+esc(E.local||'')+'</textarea></div>'+
@@ -73,15 +79,17 @@
         '<div class="cx-f" id="cx-f3" hidden><button class="pill" type="button" id="cx-env">Finalizar pedido</button></div>':'');
     try{var s=JSON.parse(localStorage.getItem(K+'_dados')||'{}');['doc','wa'].forEach(function(k){var e=document.getElementById('cx-'+k);if(e&&s[k])e.value=s[k]})}catch(e){}
   }
+  function pag(){return ent().pag==='cartao'?'cartao':'pix'}
+  function contas(){var t=total(),pix=pag()==='pix',d=pix?Math.round(t*4)/100:0,f=t-d;return {t:t,d:d,f:f,cb:Math.round(f*2)/100}}
   function ent(){try{return JSON.parse(localStorage.getItem(K+'_ent')||'{}')||{}}catch(e){return {}}}
-  function obs(){var E=ent();return ['Entrega: '+(E.onde==='outro'?'em outro local: '+(E.local||'(endereço a combinar)'):'no endereço do cadastro'),E.urg?'URGENTE (combinar frete de motoboy)':'',E.obs?'Obs.: '+E.obs:''].filter(String).join(' | ')}
+  function obs(){var E=ent();return ['Entrega: '+(E.onde==='outro'?'em outro local: '+(E.local||'(endereço a combinar)'):'no endereço do cadastro'),E.urg?'URGENTE (combinar frete de motoboy)':'',E.obs?'Obs.: '+E.obs:'',window.BKOSPRO?'':'Pagamento: '+(pag()==='pix'?'Pix ou boleto (4% de desconto)':'cartão de crédito')].filter(String).join(' | ')}
   function abre(){desenha();bg.hidden=box.hidden=false;document.body.style.overflow='hidden'}
   function fecha(){bg.hidden=box.hidden=true;document.body.style.overflow=''}
-  function guardaObs(){var u=document.getElementById('cx-urg');if(!document.getElementById('cx-onde'))return;try{localStorage.setItem(K+'_ent',JSON.stringify({onde:v('cx-onde'),local:v('cx-local'),urg:!!(u&&u.checked),obs:v('cx-obs')}))}catch(e){}var lw=document.getElementById('cx-lw');if(lw)lw.hidden=v('cx-onde')!=='outro'}
+  function guardaObs(){var u=document.getElementById('cx-urg');if(!document.getElementById('cx-onde'))return;try{localStorage.setItem(K+'_ent',JSON.stringify({onde:v('cx-onde'),local:v('cx-local'),urg:!!(u&&u.checked),obs:v('cx-obs'),pag:v('cx-pag')||ent().pag||'pix'}))}catch(e){}var lw=document.getElementById('cx-lw');if(lw)lw.hidden=v('cx-onde')!=='outro'}
   function v(id){var e=document.getElementById(id);return e?e.value.trim():''}
   function envia(){
     var err=document.getElementById('cx-err'),d={form:'pedido',doc:v('cx-doc'),whats:v('cx-wa'),obs:(guardaObs(),obs()),site_web:v('cx-site'),
-      itens:itens().map(function(i){return {c:i.p.c,n:i.p.n,q:i.q,p:i.p.p}}),total:Math.round(total()*100)/100,pagina:location.href};
+      itens:itens().map(function(i){return {c:i.p.c,n:i.p.n,q:i.q,p:i.p.p}}),total:Math.round(total()*100)/100,pag:pag(),pagina:location.href};
     var PRO=window.BKOSPRO;
     if(PRO){d.doc=PRO.doc;d.whats=PRO.whats;d.pro=PRO.token}else{
     var nd=d.doc.replace(/\D/g,'');if(nd.length!==11&&nd.length!==14){err.textContent='Escreva o CPF (11 números) ou o CNPJ (14 números) do seu cadastro.';return}
@@ -117,8 +125,9 @@
     if(ev.target.closest('#cx-tenho')){document.getElementById('cx-f2').hidden=true;document.getElementById('cx-f3').hidden=false;document.getElementById('cx-ja').hidden=false;document.getElementById('cx-doc').focus();return}
   });
   document.addEventListener('input',function(e){if(e.target&&/^cx-(obs|local|onde|urg)$/.test(e.target.id))guardaObs()});
+  document.addEventListener('change',function(e){if(e.target&&e.target.id==='cx-pag'){guardaObs();desenha()}});
   document.addEventListener('change',function(e){if(e.target&&/^cx-(onde|urg)$/.test(e.target.id))guardaObs()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!box.hidden)fecha()});
-  window.BKOSCART={add:add,abre:abre,atualiza:atualiza,brl:brl,itens:itens,total:total,obs:obs,limpa:function(){cart={};salva();try{localStorage.removeItem(K+'_ent')}catch(e){}atualiza()}};
+  window.BKOSCART={add:add,abre:abre,atualiza:atualiza,brl:brl,itens:itens,total:total,obs:obs,pag:pag,contas:contas,limpa:function(){cart={};salva();try{localStorage.removeItem(K+'_ent')}catch(e){}atualiza()}};
   atualiza();
 })();
