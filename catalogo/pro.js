@@ -37,6 +37,11 @@
   '.pro-c #pro-cod{letter-spacing:8px;text-align:center;font-size:1.5rem}.pro-c .pill{width:100%;margin-top:14px}.pro-c .pro-x{position:absolute;top:8px;right:10px;font-size:1.4rem;background:none;border:0;cursor:pointer;color:var(--ink);min-width:44px;min-height:44px}'+
   '.pro-c .pro-e{color:#b3261e;font-size:.9rem;margin-top:10px}.pro-c .pro-e a{color:inherit}.pro-c .pro-ok{color:var(--sage)}'+
   '.card .pe .pr{white-space:nowrap}.card .pv{font-size:.78rem;color:var(--muted);margin-top:2px}.card .pr small{display:block;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500}'+
+  '.pro-bar .tabs{display:flex;gap:6px;flex-wrap:wrap}.pro-bar .tabs button{margin:0;border-color:rgba(255,255,255,.35)}.pro-bar .tabs button.on{background:#fff;color:#2E3438;border-color:#fff}.pro-bar .pro-sai{margin-left:auto}'+
+  '.pro-t .pro-c{max-width:560px;max-height:88vh;overflow:auto}.pro-t ul{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}'+
+  '.pro-t li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}.pro-t li b{display:block;font-weight:500;margin-bottom:8px}'+
+  '.pro-t li div{display:flex;gap:8px;flex-wrap:wrap}.pro-t li button{font:inherit;font-size:.85rem;border-radius:99px;padding:7px 14px;cursor:pointer;border:1px solid var(--sage);background:var(--sage);color:#fff;min-height:40px}'+
+  '.pro-t li button.sec{background:transparent;color:var(--sage)}.pro-t li button:disabled{opacity:.6;cursor:wait}'+
   '.card .ft .so{position:absolute;top:10px;right:10px;font-size:.7rem;background:#2E3438;color:#fff;padding:2px 9px;border-radius:99px}';
   document.head.appendChild(css);
 
@@ -78,11 +83,41 @@
   function barra(){
     if(!S)return;var main=document.querySelector('main');if(!main)return;
     var b=document.createElement('div');b.className='pro-bar';
-    b.innerHTML='<div class="wrap"><b>Área do profissional</b><span>'+esc(S.nome)+' · preços de compra e sugerido de venda</span><button type="button">Sair</button></div>';
-    b.querySelector('button').onclick=sai;main.insertBefore(b,main.firstChild);
+    b.innerHTML='<div class="wrap"><b>Área do profissional</b><span>'+esc(S.nome)+'</span><div class="tabs"><button type="button" class="on" data-tab="cat">Catálogo e pedido</button><button type="button" data-tab="tec">Informações técnicas</button></div><button type="button" class="pro-sai">Sair</button></div>';
+    b.querySelector('.pro-sai').onclick=sai;b.querySelector('[data-tab=tec]').onclick=tecnica;
+    b.querySelector('[data-tab=cat]').onclick=function(){if(!/\/catalogo\/$/.test(location.pathname))location.href='/catalogo/';else window.scrollTo({top:0,behavior:'smooth'})};
+    main.insertBefore(b,main.firstChild);
     var mc=location.pathname.match(/\/catalogo\/p\/(\d+)\//),pr=document.querySelector('.preco');
     if(mc&&pr){var t=S.tabela.filter(function(x){return String(x.c)===mc[1]})[0];
       if(t)pr.innerHTML='<span>Preço profissional de compra</span><b>'+brl(t.compra)+'</b>'+(t.venda?'<span style="margin-top:4px">Venda sugerida '+brl(t.venda)+'</span>':'')}
+  }
+  // Informações técnicas (06/12/2026): materiais de cada família em PDF, guardados no Drive privado da BKOS.
+  // A lista e os arquivos só chegam com a sessão profissional válida; nada fica no site.
+  var T=null;
+  function tecnica(){
+    if(!T){T=document.createElement('div');T.className='pro-m pro-t';T.setAttribute('role','dialog');T.setAttribute('aria-modal','true');T.setAttribute('aria-labelledby','tec-h');document.body.appendChild(T);
+      T.addEventListener('click',function(e){if(e.target===T||e.target.closest('.pro-x'))T.hidden=true;var bt=e.target.closest('[data-id]');if(bt)abrePdf(bt)});
+      T.addEventListener('keydown',function(e){if(e.key==='Escape')T.hidden=true})}
+    T.innerHTML='<div class="pro-c"><button class="pro-x" type="button" aria-label="Fechar">×</button><h2 id="tec-h">Informações técnicas</h2>'+
+      '<p>Materiais de cada família para estudar, treinar a equipe e vender com segurança: ativos, protocolos, custo por aplicação e frases prontas para a cliente.</p><ul id="tec-l"><li>Carregando os materiais...</li></ul><p class="pro-e" id="tec-e" aria-live="polite"></p></div>';
+    T.hidden=false;
+    post({form:'pro_materiais',token:S.token}).then(function(j){
+      if(!j.ok){if(j.erro==='sessao'){sai();return}throw 0}
+      document.getElementById('tec-l').innerHTML=j.lista.map(function(x){
+        return '<li><b>'+esc(x.t)+'</b><div>'+(x.cel?'<button type="button" data-id="'+esc(x.cel.id)+'">Ler no celular</button>':'')+
+          (x.imp?'<button type="button" class="sec" data-id="'+esc(x.imp.id)+'">Versão para imprimir</button>':'')+'</div></li>'}).join('');
+    }).catch(function(){document.getElementById('tec-l').innerHTML='';document.getElementById('tec-e').textContent='A internet oscilou. Feche e abra de novo em instantes.'});
+  }
+  function abrePdf(bt){
+    var w=window.open('','_blank'),txt=bt.textContent;if(w)w.document.write('<p style="font:16px sans-serif;padding:24px">Abrindo o material...</p>');
+    bt.disabled=true;bt.textContent='Abrindo...';document.getElementById('tec-e').textContent='';
+    post({form:'pro_material',token:S.token,id:bt.dataset.id}).then(function(j){
+      bt.disabled=false;bt.textContent=txt;
+      if(!j.ok){if(w)w.close();if(j.erro==='sessao'){sai();return}throw 0}
+      var bin=atob(j.b64),u=new Uint8Array(bin.length);for(var k=0;k<bin.length;k++)u[k]=bin.charCodeAt(k);
+      var url=URL.createObjectURL(new Blob([u],{type:'application/pdf'}));
+      if(w)w.location.href=url;else{var a=document.createElement('a');a.href=url;a.download=j.nome;document.body.appendChild(a);a.click();a.remove()}
+    }).catch(function(){if(w)w.close();bt.disabled=false;bt.textContent=txt;document.getElementById('tec-e').textContent='A internet oscilou. Toque de novo em instantes.'});
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',barra);else barra();
 })();
