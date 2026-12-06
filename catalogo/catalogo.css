@@ -159,3 +159,7 @@ section.res{padding-block:0 8px}
 .cat-bnr .bnr-im{position:relative}.cat-bnr .bnr-im img{position:absolute;inset:0}
 @media (max-width:720px){.cat-bnr .bnr-sl{grid-template-columns:1fr}}
 .cat-bnr .bnr-im{background:#F2F1EE}.cat-bnr .bnr-im img{object-fit:contain}
+
+/* busca inteligente */
+.card .cmp{font-size:.8rem;color:var(--muted);margin:6px 0 0;line-height:1.35}.card .cmp b{color:var(--sage);font-weight:600}
+.bnota{font-size:.88rem;color:var(--muted);margin:-4px 0 14px;max-width:760px}
