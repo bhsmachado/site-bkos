@@ -27,8 +27,8 @@ image: /catalogo/og/catalogo.jpg
   </div>
 </div></section>
 <div class="busca" id="produtos"><div class="wrap"><div class="bx">
-  <label class="mini"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input id="q" type="search" placeholder="Precisa de quê hoje?" aria-label="Que produto deseja hoje? Ex.: cachos, lavanda, barba" autocomplete="off"></label>
-  <div class="fx"><div class="chips" id="chips" role="group" aria-label="Categorias"></div><span class="sep" aria-hidden="true"></span><div class="vit-nec" role="group" aria-label="Busca por necessidade"><button type="button" data-q="hidrata">Hidratação</button><button type="button" data-q="cacho">Cachos</button><button type="button" data-q="frizz">Frizz</button><button type="button" data-q="oleosidade">Oleosidade</button><button type="button" data-q="fortalec">Fortalecimento</button><button type="button" data-q="relax">Relaxar</button><button type="button" data-q="barba">Barba</button></div></div>
+  <label class="mini"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input id="q" type="search" placeholder="Precisa de quê hoje?" aria-label="Que produto deseja hoje? Ex.: queda, cachos, frizz ou um ingrediente, como lavanda" autocomplete="off"></label>
+  <div class="fx"><div class="chips" id="chips" role="group" aria-label="Categorias"></div><span class="sep" aria-hidden="true"></span><div class="vit-nec" role="group" aria-label="Busca por necessidade"><button type="button" data-q="hidratação">Hidratação</button><button type="button" data-q="cachos">Cachos</button><button type="button" data-q="queda">Queda</button><button type="button" data-q="oleosidade">Oleosidade</button><button type="button" data-q="caspa">Caspa</button><button type="button" data-q="relaxar">Relaxar</button><button type="button" data-q="barba">Barba</button></div></div>
 </div><span class="conta" id="conta" aria-live="polite" hidden></span></div></div>
 </div></div>
 <section class="res"><div class="wrap">
@@ -47,6 +47,7 @@ image: /catalogo/og/catalogo.jpg
 </div></section>
 </main>
 <script src="/catalogo/produtos.js"></script>
+<script src="/catalogo/busca.js"></script>
 <script src="/catalogo/pro.js"></script>
 <script src="/catalogo/carrinho.js"></script>
 <script src="/assets/bnr.js"></script>
@@ -64,31 +65,62 @@ image: /catalogo/og/catalogo.jpg
     'bem-estar':[{u:'/2026/11/produto-regularizado-na-anvisa.html',i:'/img/blog/capa-produto-regularizado-na-anvisa.jpg',t:'Blog',b:'Como saber se o produto está regularizado'}]
   };
   function n(s){return (s||'').toString().normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase()}
-  P.forEach(function(p){p._s=n([p.n,p.l,p.r,p.c,p.tags,C.cat[p.cat]].join(' '))});
+  var B=window.BUSCA||{nec:[],ing:{},ext:{},pend:[],alias:{}};
+  P.forEach(function(p){p._s=n([p.n,p.l,p.r,p.c,p.tags,C.cat[p.cat]].join(' '));p._i=n(B.ing[p.c]||'');p._e=B.ext[p.c]||''});
+  var STOP=' a o as os de da do das dos para pra pro com e em no na nos nas ao aos meu minha meus minhas um uma tenho tem ter quero estou esta muito cabelo cabelos fio fios produto produtos que pelo pela algo coisa sou me couro cabeludo ';
+  var ALER=/(^|\s)(alergia|alergica|alergico|alergicos|alergicas|alergias|sem|contem|contendo|ingrediente|ingredientes|composicao|ativo|ativos)(\s|$)/;
+  function acha(t,x){if(x.length>=6)return t.indexOf(x)>=0;return (' '+t).replace(/[^a-z0-9]/g,' ').indexOf(' '+x)>=0}
+  function tem(p,w,soComp){var a=B.alias[w]||[w];return a.some(function(x){return acha(p._i,x)||acha(p._e,x)||(!soComp&&acha(p._s,x))})}
+  function trecho(p,w){var a=B.alias[w]||[w],it=(B.ing[p.c]||'').split(/[,;]/);for(var i=0;i<it.length;i++){var t=n(it[i]);if(a.some(function(x){return acha(t,x.trim())})){var o=it[i].replace(/^[\s.:"(]+|[\s."…)]+$/g,'');return o.length>60?o.slice(0,58)+'…':o}}return ''}
+  var LS=[],EMN={};B.nec.forEach(function(x){x.c.forEach(function(c){EMN[c]=1});x.s.forEach(function(sy){LS.push({s:sy,x:x})})});LS.sort(function(a,b){return b.s.length-a.s.length});
+  var PEND={};(B.pend||[]).forEach(function(c){PEND[c]=1});
+  function busca(v){
+    var qn=n(v).replace(/[^a-z0-9 \-]/g,' ').replace(/\s+/g,' ').trim();if(!qn)return null;
+    var inv=/(^| )(sem|livre de|livres de|free)( |$)/.test(qn),al=inv||ALER.test(qn),nec=null,resto=' '+qn+' ',ws=qn.split(' ');
+    if(!al)LS.some(function(o){var sy=o.s;
+      if(resto.indexOf(' '+sy+' ')>=0||(sy.indexOf(' ')<0&&ws.some(function(w){return w.length>=5&&sy.indexOf(w)===0}))){nec=o.x;return true}});
+    if(nec)nec.s.forEach(function(sy){resto=resto.split(' '+sy+' ').join(' ');ws.forEach(function(w){if(w.length>=5&&sy.indexOf(w)===0)resto=resto.split(' '+w+' ').join(' ')})});
+    Object.keys(B.alias).forEach(function(k){if(k.indexOf(' ')>0)resto=resto.split(' '+k+' ').join(' '+k.replace(/ /g,'_')+' ')});
+    var rs=resto.replace(/ livres? de /g,' ').split(' ').filter(function(w){return w.length>1&&STOP.indexOf(' '+w+' ')<0&&!ALER.test(w)&&w!=='livre'&&w!=='free'}).map(function(w){return w.replace(/_/g,' ')});
+    var r=P.filter(function(p){if(cat&&p.cat!==cat)return false;
+      if(nec&&!(nec.c.indexOf(p.c)>=0||(!EMN[p.c]&&nec.s.some(function(sy){return sy.length>=5&&p._s.indexOf(sy)>=0}))))return false;
+      if(inv)return rs.length&&!PEND[p.c]&&p._i&&rs.every(function(w){return !tem(p,w,true)});
+      return rs.every(function(w){return tem(p,w,false)})});
+    if(nec)r=r.map(function(p,i){var k=nec.c.indexOf(p.c);return {p:p,k:k<0?999+i:k}}).sort(function(a,b){return a.k-b.k}).map(function(o){return o.p});
+    var cmp={},GEN=' oleo oleos extrato extratos acido agua ',wl=rs.slice().sort(function(a,b){return (GEN.indexOf(' '+a+' ')>=0)-(GEN.indexOf(' '+b+' ')>=0)||b.length-a.length});
+    if(rs.length&&!inv)r.forEach(function(p){for(var i=0;i<wl.length;i++){var w=wl[i];if(i&&GEN.indexOf(' '+w+' ')>=0)break;if(al||p._s.indexOf(w)<0){var t=trecho(p,w);if(t){cmp[p.c]=t;break}}}});
+    var orig=rs.some(function(w){return w.indexOf(' ')>0})?rs.join(' '):v.trim().split(/\s+/).filter(function(o){return rs.indexOf(n(o).replace(/[^a-z0-9\-]/g,''))>=0}).join(' ');
+    return {r:r,nec:nec,al:al,inv:inv,rs:rs,orig:orig||rs.join(' '),cmp:cmp,comp:Object.keys(cmp).length>0};
+  }
   function esc(s){return (s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function marca(){[].forEach.call(ch.children,function(x){x.setAttribute('aria-pressed',x.getAttribute('data-k')===cat)})}
   function chip(k,t){var b=document.createElement('button');b.className='chip';b.type='button';b.textContent=t;b.setAttribute('data-k',k);b.onclick=function(){cat=k;marca();draw();topo()};ch.appendChild(b)}
   chip('','Todos');ORD.forEach(function(k){chip(k,C.cat[k])});marca();
   function topo(){var y=document.getElementById('produtos').getBoundingClientRect().top+scrollY-(parseInt(getComputedStyle(document.documentElement).getPropertyValue('--hh'))||0);if(scrollY>y+4||scrollY<y-400)scrollTo({top:y,behavior:'smooth'})}
-  function card(p){
+  function card(p,cm){
     var u=p.pub===''?'':'/catalogo/p/'+p.c+'/';
     var ft=p.img?'<img loading="lazy" src="'+p.img+'" alt="'+esc(p.n)+'" width="800" height="800">':'<div class="semfoto"><img src="/img/simbolo.png" alt=""><span>Foto em breve</span></div>';
     var A=u?'a href="'+u+'"':'span',Z=u?'a':'span';
     var preco=PRO?'<div><div class="pr"><small>Compra</small>'+p.pf+'</div><div class="pv">'+(p.so?'Uso profissional':'Venda sugerida '+(p.pv?BKOSCART.brl(p.pv):''))+'</div></div>':'<div class="pr">'+p.pf+'</div>';
     return '<article class="card"><'+A+' class="ft" aria-label="'+esc(p.n)+'">'+ft+(p.salao?'<span class="sl">Também no salão</span>':'')+(p.so?'<span class="so">Profissional</span>':'')+'</'+Z+'><div class="bd"><span class="ln">'+esc(p.l)+'</span><h3><'+A+'>'+esc(p.n)+'</'+Z+'></h3>'+
-      '<p class="rs">'+esc(p.r)+'</p>'+
+      '<p class="rs">'+esc(p.r)+'</p>'+(cm?'<p class="cmp">Na composição: <b>'+esc(cm)+'</b></p>':'')+
       '<div class="pe">'+preco+'<button type="button" class="ad" data-add="'+p.c+'">Adicionar</button></div></div></article>';
   }
   function leia(k){var L=LEIA[k];if(!L)return '';return '<div class="leia"><span class="lt">Leia também</span>'+L.map(function(x){return '<a href="'+x.u+'"><img src="'+x.i+'" alt="" loading="lazy"><span><small>'+x.t+'</small>'+esc(x.b)+'</span></a>'}).join('')+'</div>'}
   function draw(){
-    var t=n(q.value).split(/\s+/).filter(Boolean),r=P.filter(function(p){return (!cat||p.cat===cat)&&t.every(function(w){return p._s.indexOf(w)>=0})});
+    var B2=busca(q.value),t=B2?1:0,r=B2?B2.r:P.filter(function(p){return !cat||p.cat===cat});
     var h='';
-    if(!r.length){h='<p class="vazio">Tente outra palavra ou escolha uma categoria acima.</p>'}
-    else if(!t.length){
+    if(!r.length){h=B2&&B2.al&&!B2.inv&&B2.rs.length?'<div class="gr-h fil"><h2>Boa notícia sobre “'+esc(B2.orig)+'”</h2><button type="button" data-limpa>Limpar busca</button></div><p class="bnota">Esse ingrediente fica fora da composição publicada dos nossos produtos. Como alguns estão com a composição completa em atualização, em caso de alergia confira sempre o rótulo da embalagem.</p>':'<p class="vazio">Tente outra palavra, um sinal (como queda ou frizz) ou um ingrediente (como lavanda).</p>'}
+    else if(!t){
       ORD.forEach(function(k){var ps=r.filter(function(p){return p.cat===k});if(!ps.length)return;
-        h+='<section class="gr" id="g-'+k+'"><div class="gr-h"><h2>'+esc(C.cat[k])+'</h2><span>'+ps.length+(ps.length===1?' produto':' produtos')+'</span>'+(cat?'':'<button type="button" data-so="'+k+'">Ver só esta</button>')+'</div><div class="grade">'+ps.map(card).join('')+'</div>'+leia(k)+'</section>'});
+        h+='<section class="gr" id="g-'+k+'"><div class="gr-h"><h2>'+esc(C.cat[k])+'</h2><span>'+ps.length+(ps.length===1?' produto':' produtos')+'</span>'+(cat?'':'<button type="button" data-so="'+k+'">Ver só esta</button>')+'</div><div class="grade">'+ps.map(function(p){return card(p)}).join('')+'</div>'+leia(k)+'</section>'});
     } else {
-      h='<div class="gr-h fil"><h2>'+r.length+(r.length===1?' produto':' produtos')+' para “'+esc(q.value.trim())+'”</h2><button type="button" data-limpa>Limpar busca</button></div><div class="grade">'+r.map(card).join('')+'</div>';
+      var qt=r.length+(r.length===1?' produto':' produtos'),tt,nt='';
+      if(B2.inv){tt='Sem “'+esc(B2.orig)+'” na composição';nt='Produtos com a composição completa publicada nas fontes oficiais Grandha. Em caso de alergia ou sensibilidade, confira sempre o rótulo da embalagem.'}
+      else if(B2.nec){tt=esc(B2.nec.t)+(B2.rs.length?' · “'+esc(B2.orig)+'”':'');nt='Cuidados para usar em casa, escolhidos pela nossa equipe para esta necessidade. No atendimento, ajudamos você a montar a rotina ideal.'}
+      else if(B2.al||B2.comp){tt='Com “'+esc(B2.orig)+'” na composição';nt='Composição conforme as fontes oficiais Grandha. Em caso de alergia ou sensibilidade, confira sempre o rótulo da embalagem; alguns produtos estão com a composição completa em atualização.'}
+      else tt='Para “'+esc(q.value.trim())+'”';
+      h='<div class="gr-h fil"><h2>'+tt+'</h2><span>'+qt+'</span><button type="button" data-limpa>Limpar busca</button></div>'+(nt?'<p class="bnota">'+nt+'</p>':'')+'<div class="grade">'+r.map(function(p){return card(p,B2.cmp[p.c])}).join('')+'</div>';
     }
     g.innerHTML=h;
     ct.textContent=r.length+(r.length===1?' produto':' produtos');
