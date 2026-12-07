@@ -1,0 +1,48 @@
+<!-- Inscrição só nas novidades (blog e notícias), separada do cadastro. Pedido do Bruno, 07/12/2026. -->
+<style>
+.nl{max-width:720px;margin:40px auto 0;background:var(--sage-soft);border-radius:16px;padding:24px 22px;display:flex;flex-direction:column;gap:12px}
+.nl h2{font-family:var(--display);font-weight:500;font-size:1.7rem;line-height:1.15;margin:0}
+.nl p{margin:0;color:var(--muted)}
+.nl form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.nl input[type=text],.nl input[type=email],.nl input[type=tel]{width:100%;font:inherit;font-size:1rem;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 14px;min-height:46px}
+.nl input:focus{outline:2px solid var(--gold);outline-offset:2px}
+.nl .cs{grid-column:1/-1;display:flex;gap:10px;align-items:flex-start;font-size:.88rem;color:var(--muted)}
+.nl .cs input{margin-top:3px;width:18px;height:18px;accent-color:var(--sage);flex:none}
+.nl .pill{grid-column:1/-1;justify-self:start}
+.nl .pill[disabled]{opacity:.6;cursor:wait}
+.nl .msg{grid-column:1/-1;font-size:.9rem;margin:0}.nl .msg:empty{display:none}.nl .msg.er{color:#b4462f}
+.nl .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+@media (max-width:560px){.nl form{grid-template-columns:1fr}}
+</style>
+<section class="nl" id="novidades" aria-labelledby="nl-t">
+  <h2 id="nl-t">Receba as novidades da BKOS</h2>
+  <p>Textos do blog, notícias da beleza e da terapia capilar e lançamentos Grandha, direto no seu e-mail. Sem cadastro: só o nome e o e-mail.</p>
+  <form id="nl-f" novalidate>
+    <input class="hp" type="text" name="site_web" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <input type="text" name="nome" placeholder="Seu nome" autocomplete="name" aria-label="Seu nome">
+    <input type="email" name="email" placeholder="Seu e-mail" autocomplete="email" autocapitalize="off" spellcheck="false" aria-label="Seu e-mail">
+    <input type="tel" name="whats" placeholder="WhatsApp (opcional)" autocomplete="tel" inputmode="tel" aria-label="WhatsApp, opcional">
+    <input type="text" name="cidade" placeholder="Cidade (opcional)" autocomplete="address-level2" aria-label="Cidade, opcional">
+    <label class="cs"><input type="checkbox" name="lgpd"><span>Autorizo a BKOS a me enviar as novidades por e-mail. Saio quando quiser, respondendo SAIR. <a href="/privacidade/" target="_blank" rel="noopener">Privacidade</a>.</span></label>
+    <button type="submit" class="pill">Quero receber</button>
+    <p class="msg" role="status"></p>
+  </form>
+</section>
+<script>
+(function(){
+var f=document.getElementById('nl-f');if(!f)return;var m=f.querySelector('.msg'),b=f.querySelector('button'),E=f.elements;
+var URL='https://script.google.com/macros/s/AKfycbzD7rZcSSmKH3MBd-gjvV1Dg6F3xd753_DT6oD0l8nA5PwquNi-kUkK3ngD_Zx8tEZF/exec';
+var diz=function(t,er){m.textContent=t;m.className='msg'+(er?' er':'')};
+f.addEventListener('submit',function(e){
+  e.preventDefault();if(E.site_web.value)return;
+  var nome=E.nome.value.trim(),email=E.email.value.trim().toLowerCase();
+  if(nome.length<2){diz('Digite o seu nome.',1);E.nome.focus();return}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){diz('Confira o e-mail.',1);E.email.focus();return}
+  if(!E.lgpd.checked){diz('Para receber, marque a autorização.',1);return}
+  b.disabled=true;b.textContent='Enviando...';diz('');
+  fetch(URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({form:'newsletter',nome:nome,email:email,whats:E.whats.value.trim(),cidade:E.cidade.value.trim(),perfil:'Leitor do site',lgpd:'Sim',origem:'site '+location.pathname})})
+    .then(function(r){return r.json()}).then(function(j){if(!j.ok)throw 0;f.querySelectorAll('input,button').forEach(function(x){x.disabled=true});b.textContent='Inscrição feita';diz(j.repetido?'Você já estava na lista. Seguimos juntos!':'Pronto! Mandamos uma boas-vindas para o seu e-mail.')})
+    .catch(function(){b.disabled=false;b.textContent='Quero receber';diz('A internet oscilou. Toque em Quero receber de novo.',1)});
+});
+})();
+</script>

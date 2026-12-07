@@ -1,0 +1,124 @@
+---
+layout: default
+title: Vamos conversar
+description: Deixe seu contato e a nossa equipe combina com você uma visita, uma conversa ou uma apresentação dos produtos Grandha.
+noindex: true
+---
+<style>
+#lead [hidden]{display:none!important}
+#lead{max-width:600px;margin:0 auto;padding-block:28px 72px}
+#lead .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px 22px;display:flex;flex-direction:column;gap:18px;box-shadow:var(--shadow)}
+#lead h1,#lead h2{font-family:var(--display);font-weight:500;line-height:1.12;margin:0;text-wrap:balance}
+#lead h1{font-size:2.3rem}#lead h2{font-size:1.85rem}
+#lead .lead{color:var(--muted);margin:-6px 0 0}
+#lead .q{display:flex;flex-direction:column;gap:6px;min-width:0}
+#lead .q>label,#lead .q>.lb{font-weight:500}
+#lead .opt{font-weight:400;color:var(--muted);font-size:.85rem}
+#lead .hint{font-size:.85rem;color:var(--muted)}
+#lead input[type=text],#lead input[type=email],#lead input[type=tel],#lead textarea{width:100%;font:inherit;font-size:1.05rem;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:48px}
+#lead textarea{min-height:84px;resize:vertical}
+#lead input:focus,#lead textarea:focus{outline:2px solid var(--gold);outline-offset:2px}
+#lead input[aria-invalid=true]{border-color:#b4462f}
+#lead .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#lead .ops{display:flex;flex-wrap:wrap;gap:8px}
+#lead .op input{position:absolute;opacity:0;pointer-events:none}
+#lead .op span{display:inline-block;padding:9px 16px;border:1px solid var(--line);border-radius:999px;cursor:pointer;background:var(--bg)}
+#lead .op input:checked+span{background:var(--sage);border-color:var(--sage);color:var(--card)}
+#lead .op input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+#lead .err{color:#b4462f;font-size:.86rem}
+#lead .err:empty{display:none}
+#lead .consent{display:flex;gap:12px;align-items:flex-start;background:var(--sage-soft);border-radius:10px;padding:14px;font-size:.95rem}
+#lead .consent.leve{background:transparent;border:1px solid var(--line)}
+#lead .consent input{margin-top:4px;width:20px;height:20px;accent-color:var(--sage);flex:none}
+#lead .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+#lead .pill[disabled]{opacity:.6;cursor:wait}
+#lead .tempo{font-size:.85rem;color:var(--muted)}
+#lead .links{display:flex;flex-wrap:wrap;gap:10px}
+@media (max-width:560px){#lead .row{grid-template-columns:1fr}#lead h1{font-size:2rem}}
+</style>
+
+<main><div class="wrap"><div id="lead">
+<form id="f" class="box" novalidate>
+  <input class="hp" type="text" name="site_web" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <h1>Vamos conversar?</h1>
+  <p class="lead">Deixe o seu contato e a nossa equipe combina com você o melhor jeito de nos conhecermos: uma visita ao seu espaço, uma conversa ou uma apresentação dos produtos Grandha.</p>
+  <span class="tempo">Leva menos de 1 minuto.</span>
+
+  <div class="q"><label for="nome">Seu nome completo</label><input type="text" id="nome" name="nome" autocomplete="name" autocapitalize="words"><span class="err" id="e-nome"></span></div>
+  <div class="q"><label for="whats">WhatsApp</label><input type="tel" id="whats" name="whats" autocomplete="tel" inputmode="tel" placeholder="(77) 9 0000-0000"><span class="err" id="e-whats"></span></div>
+  <div class="q"><label for="espaco">Nome do seu espaço <span class="opt">(barbearia, salão, clínica ou consultório)</span></label><input type="text" id="espaco" name="espaco" autocomplete="organization"><span class="err" id="e-espaco"></span></div>
+  <div class="row">
+    <div class="q"><label for="cidade">Cidade</label><input type="text" id="cidade" name="cidade" autocomplete="address-level2" value="Vitória da Conquista"><span class="err" id="e-cidade"></span></div>
+    <div class="q"><label for="email">E-mail <span class="opt">(opcional)</span></label><input type="email" id="email" name="email" autocomplete="email" autocapitalize="off" spellcheck="false"><span class="hint">Para enviarmos a apresentação, se você quiser.</span><span class="err" id="e-email"></span></div>
+  </div>
+  <div class="q"><span class="lb" id="l-pref">Como você prefere? <span class="opt">(pode marcar mais de um)</span></span>
+    <div class="ops" role="group" aria-labelledby="l-pref">
+      <label class="op"><input type="checkbox" name="pref" value="Visita no meu espaço" checked><span>Visita no meu espaço</span></label>
+      <label class="op"><input type="checkbox" name="pref" value="Conversa pelo WhatsApp"><span>Conversa pelo WhatsApp</span></label>
+      <label class="op"><input type="checkbox" name="pref" value="Apresentação dos produtos"><span>Apresentação dos produtos</span></label>
+    </div></div>
+  <div class="q"><label for="horario">Melhor dia ou horário <span class="opt">(opcional)</span></label><input type="text" id="horario" name="horario" placeholder="Ex.: terça à tarde"></div>
+  <div class="q"><label for="recado">Quer contar algo para a nossa equipe? <span class="opt">(opcional)</span></label><textarea id="recado" name="recado" placeholder="Ex.: abri a minha barbearia agora e atendo público masculino"></textarea></div>
+
+  <label class="consent" for="lgpd"><input type="checkbox" id="lgpd" name="lgpd"><span>Autorizo a BKOS a usar estes dados para combinar a conversa comigo. Eles ficam só com a nossa equipe, e posso pedir para corrigir ou apagar quando quiser (LGPD). <a href="/privacidade/" target="_blank" rel="noopener">Como cuidamos dos seus dados</a>.</span></label>
+  <span class="err" id="e-lgpd"></span>
+  <label class="consent leve" for="novidades"><input type="checkbox" id="novidades" name="novidades" value="Sim"><span>Quero receber as novidades da BKOS por e-mail. <span class="opt">(opcional, saio quando quiser)</span></span></label>
+
+  <button type="submit" class="pill" id="enviar">Quero conversar</button>
+  <p class="err" id="e-geral" role="alert"></p>
+</form>
+
+<section class="box" id="fim" hidden>
+  <h2 id="h-fim">Recebemos o seu contato!</h2>
+  <p id="fim-ok" style="margin:0">Em breve a nossa equipe chama você no WhatsApp para combinar o dia e o jeito que ficar melhor para você.</p>
+  <p id="fim-wa" style="margin:0" hidden>Falta só um toque: envie a mensagem para nós pelo WhatsApp. Ela já vai pronta. <a class="pill" id="wa-envio" href="#" target="_blank" rel="noopener" style="margin-top:12px">Enviar pelo WhatsApp</a></p>
+  <p style="margin:0">Enquanto isso, conheça o jeito BKOS de trabalhar:</p>
+  <div class="links"><a class="pill ghost sm" href="/#historia">Nossa história</a><a class="pill ghost sm" href="/familias/">Famílias de produtos</a><a class="pill ghost sm" href="/blog/">Blog</a></div>
+</section>
+</div></div></main>
+
+<script>
+(function(){
+// Mesmo motor do cadastro. Lead de conversa NÃO pede CPF, CNPJ nem endereço: isso só entra no cadastro, quando fechar o primeiro pedido.
+var SCRIPT_URL='https://script.google.com/macros/s/AKfycbzD7rZcSSmKH3MBd-gjvV1Dg6F3xd753_DT6oD0l8nA5PwquNi-kUkK3ngD_Zx8tEZF/exec';
+var WA='5577988129822';
+var f=document.getElementById('f'),$=function(id){return document.getElementById(id)};
+var dig=function(s){return String(s||'').replace(/\D/g,'')};
+var val=function(id){return String(($(id)||{}).value||'').trim()};
+$('whats').addEventListener('input',function(){var d=dig(this.value).slice(0,11),m=d.length>10?'(##) # ####-####':'(##) ####-####',o='',k=0;for(var x=0;x<m.length&&k<d.length;x++)o+=m[x]==='#'?d[k++]:m[x];this.value=o});
+$('nome').addEventListener('blur',function(){var low=['da','de','do','das','dos','e'];this.value=this.value.trim().replace(/\s+/g,' ').toLowerCase().split(' ').map(function(w,k){return k&&low.indexOf(w)>=0?w:w.charAt(0).toUpperCase()+w.slice(1)}).join(' ')});
+function setErr(id,msg){$('e-'+id).textContent=msg||'';var el=$(id);if(el&&el.tagName==='INPUT'&&el.type!=='checkbox')el.setAttribute('aria-invalid',msg?'true':'false')}
+function valida(){
+  var ok=true,first=null,req=function(id,msg,bad){setErr(id,bad?msg:'');if(bad){ok=false;first=first||$(id)}};
+  req('nome','Digite o nome e o sobrenome.',val('nome').split(/\s+/).length<2);
+  var w=dig(val('whats'));req('whats','Digite o WhatsApp com DDD.',w.length!==10&&w.length!==11);
+  req('espaco','Digite o nome do seu espaço.',val('espaco').length<2);
+  req('cidade','Digite a cidade.',val('cidade').length<2);
+  req('email','Confira o e-mail.',!!val('email')&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val('email')));
+  $('e-lgpd').textContent=$('lgpd').checked?'':'Para enviar, marque a autorização acima.';if(!$('lgpd').checked)ok=false;
+  if(first)first.focus();return ok;
+}
+function dados(){
+  return {form:'lead_visita',nome:val('nome'),whats:val('whats'),espaco:val('espaco'),cidade:val('cidade'),email:val('email').toLowerCase(),
+    pref:[].slice.call(f.querySelectorAll('[name=pref]:checked')).map(function(x){return x.value}).join(', '),
+    horario:val('horario'),recado:val('recado'),lgpd:'Sim',novidades:$('novidades').checked?'Sim':'Não',site_web:f.elements.site_web.value};
+}
+function texto(d){return '*QUERO CONVERSAR COM A BKOS*\nNome: '+d.nome+'\nWhatsApp: '+d.whats+'\nEspaço: '+d.espaco+'\nCidade: '+d.cidade+(d.email?'\nE-mail: '+d.email:'')+(d.pref?'\nPrefere: '+d.pref:'')+(d.horario?'\nMelhor horário: '+d.horario:'')+(d.recado?'\nRecado: '+d.recado:'')}
+function post(o){return fetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(function(r){return r.json()})}
+function fim(wa,d){
+  f.hidden=true;$('fim').hidden=false;var n=(d.nome.split(' ')[0]||'');if(n)$('h-fim').textContent='Obrigado, '+n+'! Recebemos o seu contato.';
+  if(wa){$('fim-ok').hidden=true;$('fim-wa').hidden=false;$('wa-envio').href='https://wa.me/'+WA+'?text='+encodeURIComponent(texto(d))}
+  window.scrollTo({top:0});
+}
+f.addEventListener('submit',function(e){
+  e.preventDefault();if(!valida())return;var d=dados();if(d.site_web)return;
+  var b=$('enviar');b.disabled=true;b.textContent='Enviando...';$('e-geral').textContent='';
+  post(d).then(function(j){
+    if(j.ok)return j;
+    // Motor ainda sem a rota nova: grava como lead do catálogo, com tudo no campo "Versão", para nada se perder.
+    return post({form:'lead_catalogo',nome:d.nome,whats:d.whats,cidade:d.cidade,email:d.email,lgpd:'Sim',novidades:d.novidades,
+      versao:'CONVERSA/VISITA · Espaço: '+d.espaco+(d.pref?' · Prefere: '+d.pref:'')+(d.horario?' · Horário: '+d.horario:'')+(d.recado?' · Recado: '+d.recado:'')});
+  }).then(function(j){if(!j.ok)throw 0;fim(false,d)}).catch(function(){fim(true,d)});
+});
+})();
+</script>
