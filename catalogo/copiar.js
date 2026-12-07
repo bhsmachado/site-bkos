@@ -8,3 +8,12 @@
     else prompt('Copie o link:',url);
   });
 })();
+/* Voltar para a página de onde a pessoa veio (Bruno 07/12: da Aromaterapia, volta à Aromaterapia). */
+(function(){
+  var a=document.querySelector('.voltar a');if(!a||!document.referrer)return;
+  try{var r=new URL(document.referrer)}catch(e){return}
+  if(r.origin!==location.origin||r.pathname===location.pathname||/^\/catalogo\/(p\/|$)/.test(r.pathname))return;
+  var N={'/aromaterapia/':'Aromaterapia','/familias/':'Famílias','/':'página inicial','/blog/':'Blog','/noticias.html':'Notícias'};
+  a.href=r.pathname+r.search+r.hash;a.textContent='← Voltar para '+(N[r.pathname]||'a página anterior');
+  a.addEventListener('click',function(e){if(history.length>1){e.preventDefault();history.back()}});
+})();

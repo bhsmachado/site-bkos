@@ -242,3 +242,8 @@ section.res{padding-block:0 8px}
 }
 .cf-c .fam-h{padding:10px 16px;align-items:center;border-radius:14px}.cf-c .fam-tx h2{font-size:1.3rem;margin:0}.cf-c .fam-a{flex-direction:row;align-items:center;gap:12px}.cf-c .fam-a a{padding:5px 12px;font-size:.8rem}
 @media (max-width:900px){.cf-c .fam-h{flex-direction:row;align-items:center}}
+/* Botões da página do produto mais delicados (Bruno 07/12) */
+.acoes{gap:8px;margin-top:18px}
+.acoes .pill{font-size:.88rem;padding:7px 16px;min-height:38px;font-weight:500}
+.acoes .pill.ghost{border-color:var(--line);color:var(--ink)}
+.acoes .pill.ghost:hover{border-color:var(--sage);color:var(--sage)}
