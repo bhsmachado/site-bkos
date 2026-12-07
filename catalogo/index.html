@@ -28,12 +28,17 @@ image: /catalogo/og/catalogo.jpg
   </div>
 </div></section>
 <div class="busca" id="produtos"><div class="wrap"><div class="bx">
-  <label class="mini"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input id="q" type="search" placeholder="Precisa de quê hoje?" aria-label="Que produto deseja hoje? Ex.: queda, cachos, frizz ou um ingrediente, como lavanda" autocomplete="off"></label>
-  <div class="fx"><div class="chips" id="chips" role="group" aria-label="Categorias"></div><span class="sep" aria-hidden="true"></span><div class="vit-nec" role="group" aria-label="Busca por necessidade"><button type="button" data-q="hidratação">Hidratação</button><button type="button" data-q="cachos">Cachos</button><button type="button" data-q="queda">Queda</button><button type="button" data-q="oleosidade">Oleosidade</button><button type="button" data-q="caspa">Caspa</button><button type="button" data-q="relaxar">Relaxar</button><button type="button" data-q="barba">Barba</button></div></div>
+  <label class="mini"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input id="q" type="search" placeholder="Família, problema ou produto" aria-label="Que produto deseja hoje? Ex.: queda, cachos, frizz ou um ingrediente, como lavanda" autocomplete="off"></label>
+  <div class="fx"><div class="vit-nec" role="group" aria-label="Atalhos por problema"><button type="button" data-q="queda">Queda</button><button type="button" data-q="oleosidade">Couro oleoso</button><button type="button" data-q="caspa">Caspa</button><button type="button" data-q="coceira">Coceira</button><button type="button" data-q="ressecado">Ressecamento</button><button type="button" data-q="quebra">Quebra</button><button type="button" data-q="cachos">Cachos</button><button type="button" data-q="detox">Detox</button><button type="button" data-q="barba">Barba</button></div></div></div>
 </div><span class="conta" id="conta" aria-live="polite" hidden></span></div></div>
 </div></div>
-<section class="res"><div class="wrap">
-  <div id="grade"></div>
+<section class="res"><div class="wrap fm-lay cat-lay">
+  <aside class="fm-side cat-side" id="cat-side" aria-label="Escolha da família, do problema ou do tipo de produto">
+    <details class="fm-dd" open><summary>Famílias</summary><nav class="fm-menu" id="m-fam"></nav></details>
+    <details class="fm-dd" open><summary>Por problema</summary><nav class="fm-nec" id="m-nec"></nav></details>
+    <label class="cat-tipo"><span>Tipo de produto</span><select id="tipo" aria-label="Filtrar por tipo de produto"></select></label>
+  </aside>
+  <div class="fm-main"><div id="grade"></div></div>
 </div></section>
 <section class="res vit-blog"><div class="wrap">
   <div class="vb-h"><h2>Do blog do Bruno</h2><a href="/blog/">Ver todos os textos</a></div>
@@ -48,6 +53,7 @@ image: /catalogo/og/catalogo.jpg
 </div></section>
 </main>
 <script src="/catalogo/produtos.js"></script>
+<script src="/catalogo/familias.js"></script>
 <script src="/catalogo/busca.js"></script>
 <script src="/catalogo/pro.js"></script>
 <script src="/catalogo/carrinho.js"></script>
@@ -56,7 +62,7 @@ image: /catalogo/og/catalogo.jpg
 <script src="/assets/bnr.js"></script>
 <script>
 (function(){
-  var C=window.CATALOGO,P=C.produtos,g=document.getElementById('grade'),q=document.getElementById('q'),ch=document.getElementById('chips'),ct=document.getElementById('conta'),cat='';
+  var C=window.CATALOGO,P=C.produtos,g=document.getElementById('grade'),q=document.getElementById('q'),tp=document.getElementById('tipo'),side=document.getElementById('cat-side'),ct=document.getElementById('conta'),cat='';
   var ORD=['couro','cabelo','masculino','ov','oe','fitozon','corpo','bem-estar','suplemento'];
   var PRO=window.BKOSPRO;if(PRO)ORD.unshift('pro');
   Object.keys(C.cat).forEach(function(k){if(ORD.indexOf(k)<0)ORD.push(k)});
@@ -67,6 +73,10 @@ image: /catalogo/og/catalogo.jpg
     oe:[{u:'/2026/11/ela-pediu-uma-lavanda.html',i:'/img/blog/capa-ela-pediu-uma-lavanda.jpg',t:'Blog',b:'Ela pediu uma lavanda. Levou um ritual.'},{u:'/noticias.html',i:'/img/blog/nt-aroma.jpg',t:'Notícia',b:'O aroma age melhor quando combina com a pessoa'}],
     'bem-estar':[{u:'/2026/11/produto-regularizado-na-anvisa.html',i:'/img/blog/capa-produto-regularizado-na-anvisa.jpg',t:'Blog',b:'Como saber se o produto está regularizado'}]
   };
+  var FAM=window.FAMILIAS||[],LEIAF={'urbano-spa-black':'couro','fito-capillus':'couro','mix-oil':'cabelo','flores-e-vegetais':'cabelo','alkymia':'oe','fitozon':'bem-estar'};
+  function famDe(p){for(var i=0;i<FAM.length;i++){var k=FAM[i].k;if(p.l===k||p.l.indexOf(k+' · ')===0)return i}return -1}
+  P.forEach(function(p){p._f=famDe(p);p._sub=p.l.indexOf(' · ')>0?p.l.split(' · ').slice(1).join(' · '):''});
+  function esc(s){return (s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function n(s){return (s||'').toString().normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase()}
   var B=window.BUSCA||{nec:[],ing:{},ext:{},pend:[],alias:{}};
   P.forEach(function(p){p._s=n([p.n,p.l,p.r,p.c,p.tags,C.cat[p.cat]].join(' '));p._i=n(B.ing[p.c]||'');p._e=B.ext[p.c]||''});
@@ -95,11 +105,11 @@ image: /catalogo/og/catalogo.jpg
     var orig=rs.some(function(w){return w.indexOf(' ')>0})?rs.join(' '):v.trim().split(/\s+/).filter(function(o){return rs.indexOf(n(o).replace(/[^a-z0-9\-]/g,''))>=0}).join(' ');
     return {r:r,nec:nec,al:al,inv:inv,rs:rs,orig:orig||rs.join(' '),cmp:cmp,comp:Object.keys(cmp).length>0};
   }
-  function esc(s){return (s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-  function marca(){[].forEach.call(ch.children,function(x){x.setAttribute('aria-pressed',x.getAttribute('data-k')===cat)})}
-  function chip(k,t){var b=document.createElement('button');b.className='chip';b.type='button';b.textContent=t;b.setAttribute('data-k',k);b.onclick=function(){cat=k;marca();draw();topo()};ch.appendChild(b)}
-  chip('','Todos');ORD.forEach(function(k){chip(k,C.cat[k])});marca();
-  function topo(){var y=document.getElementById('produtos').getBoundingClientRect().top+scrollY-(parseInt(getComputedStyle(document.documentElement).getPropertyValue('--hh'))||0);if(scrollY>y+4||scrollY<y-400)scrollTo({top:y,behavior:'smooth'})}
+  function marca(){tp.value=cat}
+  tp.innerHTML='<option value="">Tipo: todos</option>'+ORD.map(function(k){var c=P.filter(function(p){return p.cat===k}).length;return c?'<option value="'+k+'">'+esc(C.cat[k])+' ('+c+')</option>':''}).join('');
+  tp.onchange=function(){cat=tp.value;draw();topo()};
+  function hh(){return parseInt(getComputedStyle(document.documentElement).getPropertyValue('--hh'))||0}
+  function topo(){var y=g.getBoundingClientRect().top+scrollY-hh()-document.querySelector('.busca').offsetHeight-8;if(scrollY>y+4||scrollY<y-400)scrollTo({top:y,behavior:'smooth'})}
   function card(p,cm){
     var u=p.pub===''?'':'/catalogo/p/'+p.c+'/';
     var ft=p.img?'<img loading="lazy" src="'+p.img+'" alt="'+esc(p.n)+'" width="800" height="800">':'<div class="semfoto"><img src="/img/simbolo.png" alt=""><span>Foto em breve</span></div>';
@@ -109,35 +119,66 @@ image: /catalogo/og/catalogo.jpg
       '<p class="rs">'+esc(p.r)+'</p>'+(cm?'<p class="cmp">Na composição: <b>'+esc(cm)+'</b></p>':'')+
       '<div class="pe">'+preco+'<button type="button" class="ad" data-add="'+p.c+'">Adicionar</button></div></div></article>';
   }
-  function leia(k){var L=LEIA[k];if(!L)return '';return '<div class="leia"><span class="lt">Leia também</span>'+L.map(function(x){return '<a href="'+x.u+'"><img src="'+x.i+'" alt="" loading="lazy"><span><small>'+x.t+'</small>'+esc(x.b)+'</span></a>'}).join('')+'</div>'}
+  function leia(k){var L=LEIA[LEIAF[k]];if(!L)return '';return '<div class="leia"><span class="lt">Leia também</span>'+L.map(function(x){return '<a href="'+x.u+'"><img src="'+x.i+'" alt="" loading="lazy"><span><small>'+x.t+'</small>'+esc(x.b)+'</span></a>'}).join('')+'</div>'}
+  function familias(r,porOrdem){
+    var gs={},ord=[];r.forEach(function(p){var f=p._f;if(!gs[f]){gs[f]=[];ord.push(f)}gs[f].push(p)});
+    if(!porOrdem)ord.sort(function(a,b){return (a<0?999:a)-(b<0?999:b)});
+    return ord.map(function(f){return {f:FAM[f]||{t:'Outros produtos',c:'#5E7F70',tx:'',s:'outros'},ps:gs[f],i:f}});
+  }
+  function bloco(o,cm,cheio){
+    var F=o.f,ps=o.ps,subs={},so=[];ps.forEach(function(p){if(!subs[p._sub]){subs[p._sub]=[];so.push(p._sub)}subs[p._sub].push(p)});
+    var qt=ps.length+(ps.length===1?' produto':' produtos'),sal=ps.some(function(p){return p.salao});
+    return '<section class="gr cf'+(cheio?'':' cf-c')+'" id="f-'+F.s+'" style="--c:'+F.c+'"><div class="fam-h"><div class="fam-tx">'+(cheio?'<span class="tag">Família Grandha</span>':'')+'<h2>'+esc(F.t)+'</h2>'+(cheio&&F.tx?'<p>'+esc(F.tx)+'</p>':'')+(cheio&&sal?'<p class="fam-nota">Inclui a manutenção em casa de tratamentos feitos no salão.</p>':'')+'</div><div class="fam-a"><span>'+qt+'</span>'+(o.i>=0?'<a href="/familias/#'+F.s+'">Conhecer a família</a>':'')+'</div></div>'+
+      so.map(function(sb){return (sb&&so.length>1||sb&&cheio?'<h3 class="fam-sub">'+esc(sb)+'</h3>':'')+'<div class="grade">'+subs[sb].map(function(p){return card(p,cm&&cm[p.c])}).join('')+'</div>'}).join('')+(cheio?leia(F.s):'')+'</section>';
+  }
   function draw(){
     var B2=busca(q.value),t=B2?1:0,r=B2?B2.r:P.filter(function(p){return !cat||p.cat===cat});
-    var h='';
-    if(!r.length){h=B2&&B2.al&&!B2.inv&&B2.rs.length?'<div class="gr-h fil"><h2>Boa notícia sobre “'+esc(B2.orig)+'”</h2><button type="button" data-limpa>Limpar busca</button></div><p class="bnota">Esse ingrediente fica fora da composição publicada dos nossos produtos. Como alguns estão com a composição completa em atualização, em caso de alergia confira sempre o rótulo da embalagem.</p>':'<p class="vazio">Tente outra palavra, um sinal (como queda ou frizz) ou um ingrediente (como lavanda).</p>'}
-    else if(!t){
-      ORD.forEach(function(k){var ps=r.filter(function(p){return p.cat===k});if(!ps.length)return;
-        h+='<section class="gr" id="g-'+k+'"><div class="gr-h"><h2>'+esc(C.cat[k])+'</h2><span>'+ps.length+(ps.length===1?' produto':' produtos')+'</span>'+(cat?'':'<button type="button" data-so="'+k+'">Ver só esta</button>')+'</div><div class="grade">'+ps.map(function(p){return card(p)}).join('')+'</div>'+leia(k)+'</section>'});
-    } else {
+    var h='',ft=cat?'<div class="gr-h fil"><h2>'+esc(C.cat[cat])+'</h2><span>'+r.length+(r.length===1?' produto':' produtos')+', por família</span><button type="button" data-tipo>Ver todos os tipos</button></div>':'';
+    if(!r.length){h=B2&&B2.al&&!B2.inv&&B2.rs.length?'<div class="gr-h fil"><h2>Boa notícia sobre “'+esc(B2.orig)+'”</h2><button type="button" data-limpa>Limpar busca</button></div><p class="bnota">Esse ingrediente fica fora da composição publicada dos nossos produtos. Como alguns estão com a composição completa em atualização, em caso de alergia confira sempre o rótulo da embalagem.</p>':'<p class="vazio">Tente outra palavra, um problema (como queda ou frizz), uma família (como Fito Capillus) ou um ingrediente (como lavanda).</p>'}
+    else if(!t){h=ft+familias(r).map(function(o){return bloco(o,null,!cat)}).join('')}
+    else {
       var qt=r.length+(r.length===1?' produto':' produtos'),tt,nt='';
       if(B2.inv){tt='Sem “'+esc(B2.orig)+'” na composição';nt='Produtos com a composição completa publicada nas fontes oficiais Grandha. Em caso de alergia ou sensibilidade, confira sempre o rótulo da embalagem.'}
-      else if(B2.nec){tt=esc(B2.nec.t)+(B2.rs.length?' · “'+esc(B2.orig)+'”':'');nt='Cuidados para usar em casa, escolhidos pela nossa equipe para esta necessidade. No atendimento, ajudamos você a montar a rotina ideal.'}
+      else if(B2.nec){tt=esc(B2.nec.t)+(B2.rs.length?' · “'+esc(B2.orig)+'”':'');nt='Cuidados para usar em casa, escolhidos pela nossa equipe para esta necessidade e organizados por família. No atendimento, ajudamos você a montar a rotina ideal.'}
       else if(B2.al||B2.comp){tt='Com “'+esc(B2.orig)+'” na composição';nt='Composição conforme as fontes oficiais Grandha. Em caso de alergia ou sensibilidade, confira sempre o rótulo da embalagem; alguns produtos estão com a composição completa em atualização.'}
       else tt='Para “'+esc(q.value.trim())+'”';
-      h='<div class="gr-h fil"><h2>'+tt+'</h2><span>'+qt+'</span><button type="button" data-limpa>Limpar busca</button></div>'+(nt?'<p class="bnota">'+nt+'</p>':'')+'<div class="grade">'+r.map(function(p){return card(p,B2.cmp[p.c])}).join('')+'</div>';
+      h='<div class="gr-h fil"><h2>'+tt+'</h2><span>'+qt+(cat?' · '+esc(C.cat[cat]):'')+'</span><button type="button" data-limpa>Limpar busca</button></div>'+(nt?'<p class="bnota">'+nt+'</p>':'')+familias(r,!!B2.nec).map(function(o){return bloco(o,B2.cmp,false)}).join('');
     }
     g.innerHTML=h;
     ct.textContent=r.length+(r.length===1?' produto':' produtos');
-    [].forEach.call(g.querySelectorAll('[data-so]'),function(b){b.onclick=function(){cat=b.getAttribute('data-so');marca();draw();topo()}});
+    var tb=g.querySelector('[data-tipo]');if(tb)tb.onclick=function(){cat='';marca();draw();topo()};
+    marcaNec();espia();
     var lp=g.querySelector('[data-limpa]');if(lp)lp.onclick=function(){q.value='';nec();draw();q.focus()};
     if(window.surge)surge(g.querySelectorAll('.card'));if(window.BKOSCART)BKOSCART.atualiza();
   }
-  (function(){var o={},ord=[];P.forEach(function(p){if(!o[p.cat]){o[p.cat]={};ord.push(p.cat)}(o[p.cat][p.l]=o[p.cat][p.l]||[]).push(p)});
-    document.getElementById('indice-lista').innerHTML=ord.map(function(k){return '<div class="ix-cat"><h3>'+esc(C.cat[k])+'</h3>'+Object.keys(o[k]).map(function(l){var ps=o[k][l],tot=ps.reduce(function(s,p){return s+p.p},0);return '<div class="ix-lin"><b>'+esc(l)+'</b><ul>'+ps.map(function(p){return '<li><a href="/catalogo/p/'+p.c+'/">'+esc(p.n)+'</a> <span>'+p.pf+' <button type="button" class="ad" data-add="'+p.c+'" aria-label="Adicionar '+esc(p.n)+'">+</button></span></li>'}).join('')+'</ul>'+(ps.length>1?'<div class="ix-fam"><span>Família completa ('+ps.length+' itens): <b>'+window.BKOSCART.brl(tot)+'</b></span><button type="button" class="ad" data-add="'+ps.map(function(p){return p.c}).join(',')+'">Adicionar família</button></div>':'')+'</div>'}).join('')+'</div>'}).join('');})();
+  (function(){var o={},ord=[];P.forEach(function(p){if(!o[p._f]){o[p._f]={};ord.push(p._f)}(o[p._f][p.l]=o[p._f][p.l]||[]).push(p)});ord.sort(function(a,b){return (a<0?999:a)-(b<0?999:b)});
+    document.getElementById('indice-lista').innerHTML=ord.map(function(k){return '<div class="ix-cat"><h3>'+esc(FAM[k]?FAM[k].t:'Outros produtos')+'</h3>'+Object.keys(o[k]).map(function(l){var ps=o[k][l],tot=ps.reduce(function(s,p){return s+p.p},0);return '<div class="ix-lin"><b>'+esc(l)+'</b><ul>'+ps.map(function(p){return '<li><a href="/catalogo/p/'+p.c+'/">'+esc(p.n)+'</a> <span>'+p.pf+' <button type="button" class="ad" data-add="'+p.c+'" aria-label="Adicionar '+esc(p.n)+'">+</button></span></li>'}).join('')+'</ul>'+(ps.length>1?'<div class="ix-fam"><span>Família completa ('+ps.length+' itens): <b>'+window.BKOSCART.brl(tot)+'</b></span><button type="button" class="ad" data-add="'+ps.map(function(p){return p.c}).join(',')+'">Adicionar família</button></div>':'')+'</div>'}).join('')+'</div>'}).join('');})();
   function nec(){[].forEach.call(document.querySelectorAll('.vit-nec button'),function(x){x.classList.toggle('on',x.getAttribute('data-q')===q.value)})}
+  // Menu lateral (padrão de /familias/): famílias em destaque, problemas e tipo como filtro secundário
+  var mf=document.getElementById('m-fam'),mn=document.getElementById('m-nec'),MQ=matchMedia('(max-width:900px)'),dd=side.querySelectorAll('.fm-dd');
+  mf.innerHTML='<a href="#produtos" data-f="" style="--c:var(--sage)"><i></i>Todas as famílias</a>'+FAM.map(function(F,i){var c=P.filter(function(p){return p._f===i}).length;return c?'<a href="#f-'+F.s+'" data-f="'+F.s+'" style="--c:'+F.c+'"><i></i>'+esc(F.t)+'<small>'+c+'</small></a>':''}).join('');
+  mn.innerHTML=B.nec.map(function(x){return '<a href="?q='+encodeURIComponent(x.s[0])+'#produtos" data-n="'+esc(x.s[0])+'">'+esc(x.t)+'</a>'}).join('');
+  function fecha(){if(MQ.matches)dd.forEach(function(x){x.open=false})}
+  function vaiFam(s){var el=document.getElementById('f-'+s);if(!el)return;var bh=document.querySelector('.busca').offsetHeight;scrollTo({top:el.getBoundingClientRect().top+scrollY-hh()-bh-8,behavior:'smooth'})}
+  function abreFam(s){fecha();var mudou=q.value||cat;q.value='';cat='';marca();nec();if(mudou)draw();if(s)setTimeout(function(){vaiFam(s)},mudou?60:0);else topo();if(history.replaceState)history.replaceState(null,'',s?'#f-'+s:location.pathname)}
+  [].forEach.call(mf.querySelectorAll('a'),function(a){a.onclick=function(e){e.preventDefault();abreFam(a.getAttribute('data-f'))}});
+  [].forEach.call(mn.querySelectorAll('a'),function(a){a.onclick=function(e){e.preventDefault();fecha();var v=a.getAttribute('data-n');q.value=q.value===v?'':v;nec();draw();topo()}});
+  function marcaNec(){var v=n(q.value).trim();[].forEach.call(mn.querySelectorAll('a'),function(a){a.classList.toggle('on',!!v&&n(a.getAttribute('data-n'))===v)})}
+  var obs=null;function espia(){if(obs)obs.disconnect();if(!('IntersectionObserver' in window))return;var bh=document.querySelector('.busca').offsetHeight;
+    obs=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){var id=x.target.id.slice(2);[].forEach.call(mf.querySelectorAll('a'),function(a){a.classList.toggle('on',a.getAttribute('data-f')===id)})}})},{rootMargin:'-'+(hh()+bh+10)+'px 0px -70% 0px'});
+    [].forEach.call(g.querySelectorAll('.cf'),function(s){obs.observe(s)})}
+  // No celular, os menus viram dois botões dentro da barra de busca fixa
+  var casa=side.parentNode,fx=document.querySelector('.busca .wrap');
+  function lugar(){if(MQ.matches){if(side.parentNode!==fx)fx.appendChild(side)}else if(side.parentNode!==casa)casa.insertBefore(side,casa.firstChild);dd.forEach(function(x){x.open=!MQ.matches})}
+  lugar();MQ.addEventListener('change',lugar);
+  dd.forEach(function(x){x.addEventListener('toggle',function(){if(MQ.matches&&x.open)dd.forEach(function(y){if(y!==x)y.open=false})})});
+  document.addEventListener('click',function(ev){if(MQ.matches&&!ev.target.closest('.fm-side'))fecha()});
+  function bh(){document.documentElement.style.setProperty('--bh',document.querySelector('.busca').offsetHeight+'px')}bh();addEventListener('resize',bh);
   var h=new URLSearchParams(location.search).get('q');if(h)q.value=h;
   [].forEach.call(document.querySelectorAll('.vit-nec button'),function(b){b.onclick=function(){q.value=b.getAttribute('data-q')===q.value?'':b.getAttribute('data-q');nec();draw();topo()}});
-  [].forEach.call(document.querySelectorAll('.cat-bnr [data-q]'),function(a){a.onclick=function(e){e.preventDefault();q.value=a.getAttribute('data-q');cat='';marca();nec();draw();topo()}});
+  [].forEach.call(document.querySelectorAll('.cat-bnr [data-q]'),function(a){a.onclick=function(e){e.preventDefault();var dq=n(a.getAttribute('data-q')),F=FAM.filter(function(f){return n(f.t).indexOf(dq)===0})[0];if(F)return abreFam(F.s);q.value=a.getAttribute('data-q');cat='';marca();nec();draw();topo()}});
   [].forEach.call(document.querySelectorAll('[data-foco]'),function(a){a.onclick=function(e){e.preventDefault();topo();setTimeout(function(){q.focus({preventScroll:true})},450)}});
   q.addEventListener('input',function(){nec();draw()});nec();draw();
+  if(/^#f-/.test(location.hash)&&!q.value)setTimeout(function(){vaiFam(location.hash.slice(3))},300);
 })();
 </script>
