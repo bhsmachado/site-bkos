@@ -58,7 +58,13 @@ noindex: true
       <label class="op"><input type="checkbox" name="pref" value="Conversa pelo WhatsApp"><span>Conversa pelo WhatsApp</span></label>
       <label class="op"><input type="checkbox" name="pref" value="Apresentação dos produtos"><span>Apresentação dos produtos</span></label>
     </div></div>
-  <div class="q"><label for="horario">Melhor dia ou horário <span class="opt">(opcional)</span></label><input type="text" id="horario" name="horario" placeholder="Ex.: terça à tarde"></div>
+  <div class="q"><span class="lb" id="l-per">Qual período costuma ser mais tranquilo no seu espaço? <span class="opt">(opcional)</span></span>
+    <div class="ops" role="group" aria-labelledby="l-per">
+      <label class="op"><input type="checkbox" name="periodo" value="Manhã"><span>Manhã</span></label>
+      <label class="op"><input type="checkbox" name="periodo" value="Tarde"><span>Tarde</span></label>
+      <label class="op"><input type="checkbox" name="periodo" value="Noite"><span>Noite</span></label>
+    </div>
+    <span class="hint">A nossa equipe percorre Vitória da Conquista e o Sudoeste Baiano em roteiros. Quando estivermos na sua cidade, chamamos você no WhatsApp para combinar o dia.</span></div>
   <div class="q"><label for="recado">Quer contar algo para a nossa equipe? <span class="opt">(opcional)</span></label><textarea id="recado" name="recado" placeholder="Ex.: abri a minha barbearia agora e atendo público masculino"></textarea></div>
 
   <label class="consent" for="lgpd"><input type="checkbox" id="lgpd" name="lgpd"><span>Autorizo a BKOS a usar estes dados para combinar a conversa comigo. Eles ficam só com a nossa equipe, e posso pedir para corrigir ou apagar quando quiser (LGPD). <a href="/privacidade/" target="_blank" rel="noopener">Como cuidamos dos seus dados</a>.</span></label>
@@ -71,7 +77,7 @@ noindex: true
 
 <section class="box" id="fim" hidden>
   <h2 id="h-fim">Recebemos o seu contato!</h2>
-  <p id="fim-ok" style="margin:0">Em breve a nossa equipe chama você no WhatsApp para combinar o dia e o jeito que ficar melhor para você.</p>
+  <p id="fim-ok" style="margin:0">A nossa equipe chama você no WhatsApp para combinar. Visita presencial: assim que o nosso roteiro passar pela sua cidade. Reunião online: no horário que ficar bom para os dois.</p>
   <p id="fim-wa" style="margin:0" hidden>Falta só um toque: envie a mensagem para nós pelo WhatsApp. Ela já vai pronta. <a class="pill" id="wa-envio" href="#" target="_blank" rel="noopener" style="margin-top:12px">Enviar pelo WhatsApp</a></p>
   <p style="margin:0">Enquanto isso, conheça o jeito BKOS de trabalhar:</p>
   <p id="fim-ag" style="margin:0" hidden>Para a reunião online, escolha agora o horário que fica melhor para você. O link do Google Meet chega no seu e-mail. <a class="pill" id="ag-link" href="#" target="_blank" rel="noopener" style="margin-top:12px">Escolher o horário</a></p>
@@ -105,9 +111,9 @@ function valida(){
 function dados(){
   return {form:'lead_visita',nome:val('nome'),whats:val('whats'),espaco:val('espaco'),cidade:val('cidade'),email:val('email').toLowerCase(),
     pref:[].slice.call(f.querySelectorAll('[name=pref]:checked')).map(function(x){return x.value}).join(', '),
-    horario:val('horario'),recado:val('recado'),lgpd:'Sim',novidades:$('novidades').checked?'Sim':'Não',site_web:f.elements.site_web.value};
+    horario:[].slice.call(f.querySelectorAll('[name=periodo]:checked')).map(function(x){return x.value}).join(', '),recado:val('recado'),lgpd:'Sim',novidades:$('novidades').checked?'Sim':'Não',site_web:f.elements.site_web.value};
 }
-function texto(d){return '*QUERO CONVERSAR COM A BKOS*\nNome: '+d.nome+'\nWhatsApp: '+d.whats+'\nEspaço: '+d.espaco+'\nCidade: '+d.cidade+(d.email?'\nE-mail: '+d.email:'')+(d.pref?'\nPrefere: '+d.pref:'')+(d.horario?'\nMelhor horário: '+d.horario:'')+(d.recado?'\nRecado: '+d.recado:'')}
+function texto(d){return '*QUERO CONVERSAR COM A BKOS*\nNome: '+d.nome+'\nWhatsApp: '+d.whats+'\nEspaço: '+d.espaco+'\nCidade: '+d.cidade+(d.email?'\nE-mail: '+d.email:'')+(d.pref?'\nPrefere: '+d.pref:'')+(d.horario?'\nPeríodo mais tranquilo: '+d.horario:'')+(d.recado?'\nRecado: '+d.recado:'')}
 function post(o){return fetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(function(r){return r.json()})}
 function fim(wa,d){
   f.hidden=true;$('fim').hidden=false;var n=(d.nome.split(' ')[0]||'');if(n)$('h-fim').textContent='Obrigado, '+n+'! Recebemos o seu contato.';
@@ -122,7 +128,7 @@ f.addEventListener('submit',function(e){
     if(j.ok)return j;
     // Motor ainda sem a rota nova: grava como lead do catálogo, com tudo no campo "Versão", para nada se perder.
     return post({form:'lead_catalogo',nome:d.nome,whats:d.whats,cidade:d.cidade,email:d.email,lgpd:'Sim',novidades:d.novidades,
-      versao:'CONVERSA/VISITA · Espaço: '+d.espaco+(d.pref?' · Prefere: '+d.pref:'')+(d.horario?' · Horário: '+d.horario:'')+(d.recado?' · Recado: '+d.recado:'')});
+      versao:'CONVERSA/VISITA · Espaço: '+d.espaco+(d.pref?' · Prefere: '+d.pref:'')+(d.horario?' · Período: '+d.horario:'')+(d.recado?' · Recado: '+d.recado:'')});
   }).then(function(j){if(!j.ok)throw 0;fim(false,d)}).catch(function(){fim(true,d)});
 });
 })();
