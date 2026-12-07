@@ -34,6 +34,14 @@ noindex: true
 #lead .pill[disabled]{opacity:.6;cursor:wait}
 #lead .tempo{font-size:.85rem;color:var(--muted)}
 #lead .links{display:flex;flex-wrap:wrap;gap:10px}
+#lead .aud{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#lead .rec{display:inline-flex;align-items:center;gap:8px;color:#b4462f;font-weight:500}
+#lead .rec i{width:10px;height:10px;border-radius:50%;background:#b4462f;animation:pisca 1s infinite}
+@keyframes pisca{50%{opacity:.25}}
+#lead .aud-ok{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#lead .aud-ok audio{max-width:100%;height:40px}
+#lead .voltar{font:inherit;font-size:.92rem;background:none;border:0;color:var(--muted);cursor:pointer;padding:8px 4px;text-decoration:underline;text-underline-offset:3px}
+#lead .gravando{border-color:#b4462f!important;color:#b4462f!important}
 @media (max-width:560px){#lead .row{grid-template-columns:1fr}#lead h1{font-size:2rem}}
 </style>
 
@@ -65,7 +73,11 @@ noindex: true
       <label class="op"><input type="checkbox" name="periodo" value="Noite"><span>Noite</span></label>
     </div>
     <span class="hint">Quem faz as visitas é o próprio Bruno, que percorre Vitória da Conquista e o Sudoeste Baiano em roteiros. Quando ele estiver na sua cidade, chamamos você no WhatsApp para combinar o dia.</span></div>
-  <div class="q"><label for="recado">Quer contar algo para nós? <span class="opt">(opcional)</span></label><textarea id="recado" name="recado" placeholder="Ex.: abri a minha barbearia agora e atendo público masculino"></textarea></div>
+  <div class="q"><label for="recado">Quer contar algo para nós? <span class="opt">(opcional, por escrito ou por áudio)</span></label>
+    <div class="aud"><button type="button" class="pill ghost sm" id="gravar"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><span id="gravar-t">Gravar um áudio</span></button><span class="rec" id="rec" hidden><i></i><span id="rec-t">0:00</span></span></div>
+    <div class="aud-ok" id="aud-ok" hidden><audio id="aud-play" controls preload="metadata"></audio><button type="button" class="voltar" id="aud-del">Apagar o áudio</button></div>
+    <textarea id="recado" name="recado" placeholder="Ex.: abri a minha barbearia agora e atendo público masculino"></textarea>
+    <span class="hint" id="aud-h">Fale à vontade, até 3 minutos. O texto aparece aqui enquanto você fala, e dá para corrigir. O áudio chega junto.</span></div>
 
   <label class="consent" for="lgpd"><input type="checkbox" id="lgpd" name="lgpd"><span>Autorizo a BKOS a usar estes dados para combinar a conversa comigo. Eles ficam só com a BKOS, e posso pedir para corrigir ou apagar quando quiser (LGPD). <a href="/privacidade/" target="_blank" rel="noopener">Como cuidamos dos seus dados</a>.</span></label>
   <span class="err" id="e-lgpd"></span>
@@ -97,6 +109,31 @@ var dig=function(s){return String(s||'').replace(/\D/g,'')};
 var val=function(id){return String(($(id)||{}).value||'').trim()};
 $('whats').addEventListener('input',function(){var d=dig(this.value).slice(0,11),m=d.length>10?'(##) # ####-####':'(##) ####-####',o='',k=0;for(var x=0;x<m.length&&k<d.length;x++)o+=m[x]==='#'?d[k++]:m[x];this.value=o});
 $('nome').addEventListener('blur',function(){var low=['da','de','do','das','dos','e'];this.value=this.value.trim().replace(/\s+/g,' ').toLowerCase().split(' ').map(function(w,k){return k&&low.indexOf(w)>=0?w:w.charAt(0).toUpperCase()+w.slice(1)}).join(' ')});
+// ---------- recado por áudio (Bruno 07/12/2026): grava, mostra o texto enquanto fala e manda os dois ----------
+var AUD=null,MAXS=180,rec=null,sr=null,t0=0,tick=null,base='';
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!navigator.mediaDevices||!window.MediaRecorder){$('gravar').hidden=true;$('aud-h').hidden=true}
+else if(!SR){$('aud-h').textContent='Fale à vontade, até 3 minutos. O áudio chega para o Bruno ouvir; se quiser, escreva também um resumo.'}
+function para(){if(rec&&rec.state!=='inactive')rec.stop();if(sr)try{sr.stop()}catch(e){};clearInterval(tick)}
+$('gravar').addEventListener('click',function(){
+  if(rec&&rec.state==='recording'){para();return}
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){
+    var tipos=['audio/webm;codecs=opus','audio/mp4','audio/ogg;codecs=opus'],tp=tipos.filter(function(x){return MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(x)})[0]||'';
+    var partes=[];rec=new MediaRecorder(st,tp?{mimeType:tp,audioBitsPerSecond:32000}:undefined);
+    rec.ondataavailable=function(e){if(e.data.size)partes.push(e.data)};
+    rec.onstop=function(){st.getTracks().forEach(function(x){x.stop()});$('rec').hidden=true;$('gravar').classList.remove('gravando');$('gravar-t').textContent='Gravar de novo';
+      var b=new Blob(partes,{type:rec.mimeType||'audio/webm'});if(b.size<2000)return;
+      var fr=new FileReader();fr.onload=function(){AUD={mime:b.type.split(';')[0],b64:String(fr.result).split(',')[1],seg:Math.round((Date.now()-t0)/1000)}};fr.readAsDataURL(b);
+      $('aud-play').src=URL.createObjectURL(b);$('aud-ok').hidden=false};
+    rec.start(1000);t0=Date.now();$('rec').hidden=false;$('gravar').classList.add('gravando');$('gravar-t').textContent='Parar a gravação';
+    tick=setInterval(function(){var s=Math.round((Date.now()-t0)/1000);$('rec-t').textContent=Math.floor(s/60)+':'+('0'+s%60).slice(-2);if(s>=MAXS)para()},500);
+    if(SR){base=val('recado')?val('recado')+' ':'';sr=new SR();sr.lang='pt-BR';sr.continuous=true;sr.interimResults=true;var fixo='';
+      sr.onresult=function(e){var meio='';for(var k=e.resultIndex;k<e.results.length;k++){if(e.results[k].isFinal)fixo+=e.results[k][0].transcript+' ';else meio+=e.results[k][0].transcript}$('recado').value=(base+fixo+meio).replace(/\s+/g,' ').trim()};
+      sr.onend=function(){if(rec&&rec.state==='recording')try{sr.start()}catch(e){}};
+      try{sr.start()}catch(e){}}
+  }).catch(function(){$('aud-h').textContent='Para gravar, permita o uso do microfone no navegador. Se preferir, escreva aqui mesmo.'});
+});
+$('aud-del').addEventListener('click',function(){AUD=null;$('aud-ok').hidden=true;$('aud-play').removeAttribute('src');$('gravar-t').textContent='Gravar um áudio'});
 function setErr(id,msg){$('e-'+id).textContent=msg||'';var el=$(id);if(el&&el.tagName==='INPUT'&&el.type!=='checkbox')el.setAttribute('aria-invalid',msg?'true':'false')}
 function valida(){
   var ok=true,first=null,req=function(id,msg,bad){setErr(id,bad?msg:'');if(bad){ok=false;first=first||$(id)}};
@@ -111,9 +148,9 @@ function valida(){
 function dados(){
   return {form:'lead_visita',nome:val('nome'),whats:val('whats'),espaco:val('espaco'),cidade:val('cidade'),email:val('email').toLowerCase(),
     pref:[].slice.call(f.querySelectorAll('[name=pref]:checked')).map(function(x){return x.value}).join(', '),
-    horario:[].slice.call(f.querySelectorAll('[name=periodo]:checked')).map(function(x){return x.value}).join(', '),recado:val('recado'),lgpd:'Sim',novidades:$('novidades').checked?'Sim':'Não',site_web:f.elements.site_web.value};
+    horario:[].slice.call(f.querySelectorAll('[name=periodo]:checked')).map(function(x){return x.value}).join(', '),recado:val('recado'),lgpd:'Sim',novidades:$('novidades').checked?'Sim':'Não',site_web:f.elements.site_web.value,audio:AUD};
 }
-function texto(d){return '*QUERO CONVERSAR COM A BKOS*\nNome: '+d.nome+'\nWhatsApp: '+d.whats+'\nEspaço: '+d.espaco+'\nCidade: '+d.cidade+(d.email?'\nE-mail: '+d.email:'')+(d.pref?'\nPrefere: '+d.pref:'')+(d.horario?'\nPeríodo mais tranquilo: '+d.horario:'')+(d.recado?'\nRecado: '+d.recado:'')}
+function texto(d){return '*QUERO CONVERSAR COM A BKOS*\nNome: '+d.nome+'\nWhatsApp: '+d.whats+'\nEspaço: '+d.espaco+'\nCidade: '+d.cidade+(d.email?'\nE-mail: '+d.email:'')+(d.pref?'\nPrefere: '+d.pref:'')+(d.horario?'\nPeríodo mais tranquilo: '+d.horario:'')+(d.recado?'\nRecado: '+d.recado:'')+(d.audio?'\n(Gravei um áudio no site; mando aqui também.)':'')}
 function post(o){return fetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(function(r){return r.json()})}
 function fim(wa,d){
   f.hidden=true;$('fim').hidden=false;var n=(d.nome.split(' ')[0]||'');if(n)$('h-fim').textContent='Obrigado, '+n+'! Recebemos o seu contato.';
@@ -122,13 +159,13 @@ function fim(wa,d){
   window.scrollTo({top:0});
 }
 f.addEventListener('submit',function(e){
-  e.preventDefault();if(!valida())return;var d=dados();if(d.site_web)return;
+  e.preventDefault();if(rec&&rec.state==='recording'){para();setTimeout(function(){$('enviar').click()},900);return}if(!valida())return;var d=dados();if(d.site_web)return;
   var b=$('enviar');b.disabled=true;b.textContent='Enviando...';$('e-geral').textContent='';
   post(d).then(function(j){
     if(j.ok)return j;
     // Motor ainda sem a rota nova: grava como lead do catálogo, com tudo no campo "Versão", para nada se perder.
     return post({form:'lead_catalogo',nome:d.nome,whats:d.whats,cidade:d.cidade,email:d.email,lgpd:'Sim',novidades:d.novidades,
-      versao:'CONVERSA/VISITA · Espaço: '+d.espaco+(d.pref?' · Prefere: '+d.pref:'')+(d.horario?' · Período: '+d.horario:'')+(d.recado?' · Recado: '+d.recado:'')});
+      versao:'CONVERSA/VISITA · Espaço: '+d.espaco+(d.pref?' · Prefere: '+d.pref:'')+(d.horario?' · Período: '+d.horario:'')+(d.recado?' · Recado: '+d.recado:'')+(d.audio?' · (tinha áudio: pedir no WhatsApp)':'')});
   }).then(function(j){if(!j.ok)throw 0;fim(false,d)}).catch(function(){fim(true,d)});
 });
 })();
