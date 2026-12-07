@@ -79,9 +79,11 @@
     if(e.target.id==='pro-novo'){e.preventDefault();$('pro-2').hidden=true;$('pro-1').hidden=false;$('pro-cod').value='';pede()}});
   m.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();if(!$('pro-1').hidden)pede();else entra()}if(e.key==='Escape')fecha()});
   document.addEventListener('click',function(e){if(e.target.closest('[data-pro]')){e.preventDefault();abre()}});
+  if(location.hash==='#profissional'&&!S)abre();          // porta "Sou profissional" da home
 
   function barra(){
     if(!S)return;var main=document.querySelector('main');if(!main)return;
+    [].forEach.call(document.querySelectorAll('[data-cons]'),function(x){x.parentNode.removeChild(x)});   // benefícios do consumidor ficam fora da área pro
     var b=document.createElement('div');b.className='pro-bar';
     b.innerHTML='<div class="wrap"><b>Área do profissional</b><span>'+esc(S.nome)+'</span><div class="tabs"><button type="button" class="on" data-tab="cat">Catálogo e pedido</button><button type="button" data-tab="tec">Informações técnicas</button></div><button type="button" class="pro-sai">Sair</button></div>';
     b.querySelector('.pro-sai').onclick=sai;b.querySelector('[data-tab=tec]').onclick=tecnica;

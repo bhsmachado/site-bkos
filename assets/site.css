@@ -165,3 +165,11 @@ footer .icon-link{min-height:36px;font-weight:400}
 .prods a{display:inline-flex;align-items:center;gap:6px;background:var(--sage-soft);color:var(--ink);text-decoration:none;border-radius:999px;padding:3px 10px 3px 3px;font-size:.8rem;line-height:1.2;transition:transform .2s}
 .prods a:hover{transform:translateY(-2px)}.prods img{width:30px;height:30px;border-radius:50%;background:#fff;object-fit:contain}
 .nt-bn{border-radius:22px;overflow:hidden;margin:6px 0 20px;min-height:220px;box-shadow:var(--shadow)}
+
+/* Duas portas da home (06/12/2026) */
+.portas .wrap{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding-block:8px 28px}
+.porta{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;text-decoration:none;color:var(--ink);box-shadow:var(--shadow)}
+.porta .eye{margin:0}.porta b{font-family:var(--display);font-weight:500;font-size:1.7rem;line-height:1.1}.porta span{color:var(--muted)}
+.porta .porta-bt{margin-top:auto;padding-top:10px;color:var(--sage);font-weight:500}.porta .porta-bt::after{content:" →"}
+.porta.pro{background:#2E3438;border-color:#2E3438;color:#fff}.porta.pro span{color:rgba(255,255,255,.82)}.porta.pro .porta-bt{color:#fff}
+@media (max-width:720px){.portas .wrap{grid-template-columns:1fr}}
