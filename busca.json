@@ -1,0 +1,5 @@
+---
+layout: null
+permalink: /busca.json
+---
+{% comment %}Índice da busca do site (assets/busca-site.js). Gerado sozinho a cada publicação: blog, notícias e páginas abertas. Produtos vêm de /catalogo/produtos.js.{% endcomment %}{"docs":[{% for p in site.posts %}{"t":{{ p.title | jsonify }},"u":{{ p.url | jsonify }},"k":"Blog","g":{{ p.tag | jsonify }},"d":{{ p.description | jsonify }},"i":{{ p.image | jsonify }},"x":{{ p.content | strip_html | normalize_whitespace | jsonify }}},{% endfor %}{% for p in site.pages %}{% if p.layout == "default" and p.busca != false %}{% if p.title or p.url == "/" %}{% unless p.url contains "/catalogo/p/" or p.url contains "/area-" %}{"t":{{ p.title | default: "Início · Nossa história" | jsonify }},"u":{{ p.url | remove: "index.html" | jsonify }},"k":{% if p.url contains "noticias" %}"Notícias"{% else %}"Página"{% endif %},"d":{{ p.description | jsonify }},"x":{{ p.content | strip_html | normalize_whitespace | jsonify }}},{% endunless %}{% endif %}{% endif %}{% endfor %}null]}
