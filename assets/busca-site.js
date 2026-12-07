@@ -63,6 +63,12 @@
     ini=ini?txt.lastIndexOf(' ',ini)+1||ini:0;var s=txt.slice(ini,fim);return (ini?'…':'')+destaca(s,T)+(fim<txt.length?'…':'')}
   function destaca(s,T){var low=n(s),mk=[];T.ws.forEach(function(w){variantes(w,T).forEach(function(x){if(x.length<3)return;var p=0;while((p=low.indexOf(x,p))>=0){mk.push([p,p+x.length]);p+=x.length}})});
     if(!mk.length)return esc(s);mk.sort(function(a,b){return a[0]-b[0]});var o='',at=0;mk.forEach(function(m){if(m[0]<at)return;o+=esc(s.slice(at,m[0]))+'<mark>'+esc(s.slice(m[0],m[1]))+'</mark>';at=m[1]});return o+esc(s.slice(at))}
+  /* Atalhos para palavras amplas (Bruno 07/12): leva ao lugar certo antes da lista */
+  var ATALHO=[
+    {w:['oleo','oleos','oleoterapia','aromaterapia','essencial','essenciais'],t:'Óleos e aromaterapia',d:'Óleos essenciais e vegetais, protocolos e como usar em casa',u:'/aromaterapia/'},
+    {w:['couro cabeludo','couro','escalpo'],t:'Couro cabeludo',d:'Cuidados para o couro cabeludo, organizados por família',u:'/catalogo/?q=couro+cabeludo#produtos'},
+    {w:['cabelo','cabelos','fios','fio'],t:'Cabelo',d:'Escolha pela família ou pelo que o seu cabelo precisa',u:'/familias/'}];
+  function atalho(v){var qn=' '+n(v).replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim()+' ';for(var i=0;i<ATALHO.length;i++)if(ATALHO[i].w.some(function(w){return qn.indexOf(' '+w+' ')>=0}))return ATALHO[i];return null}
   function noSite(v){var T=termos(v);if(!T.ws.length)return null;
     var ps=dados.ps.map(function(o){var s=pontua([[o._t,6],[o._l,5],[o._r,3],[o._i,2]],T);if(T.nec&&T.nec.c.indexOf(o.p.c)>=0)s+=8-Math.min(6,T.nec.c.indexOf(o.p.c)/3);return {o:o,s:s}}).filter(function(x){return x.s>0}).sort(function(a,b){return b.s-a.s});
     var aqui=location.pathname.replace(/index\.html$/,'');
@@ -102,6 +108,7 @@
       h=P&&P.r.length?'<ul class="bs-lista">'+P.r.slice(0,30).map(function(x){return '<li><button type="button" data-vai="'+x.i+'"><span>'+trecho(x.t,P.T,150)+'</span></button></li>'}).join('')+'</ul>':'<div class="bs-vz"><p>Nesta página, nada com “'+esc(v)+'”. Veja o que temos no site:</p><button type="button" class="bs-troca" data-aba-ir="site">Ver no site</button></div>';
     } else if(S){
       var T=S.T,tudo=ref==='tudo',lim=tudo?4:60;
+      var AT=!T.nec&&atalho(v);if(AT&&tudo)h+='<a class="bs-nec" href="'+AT.u+'"><small>Comece por aqui</small><b>'+esc(AT.t)+'</b><span>'+esc(AT.d)+'</span></a>';
       if(T.nec&&(tudo||ref==='prod'))h+='<a class="bs-nec" href="/catalogo/?q='+encodeURIComponent(T.nec.s[0])+'#produtos"><small>Para a sua necessidade</small><b>'+esc(T.nec.t)+'</b><span>Ver os '+T.nec.c.length+' cuidados escolhidos pela nossa equipe</span></a>';
       if(S.ps.length&&(tudo||ref==='prod'))h+='<section class="bs-g"><h3>Produtos <span>'+S.ps.length+'</span></h3><ul class="bs-ps">'+S.ps.slice(0,lim).map(function(x){var p=x.o.p;return '<li><a href="/catalogo/p/'+p.c+'/">'+(p.img?'<img src="'+esc(p.img)+'" alt="" loading="lazy" width="56" height="56">':'<i></i>')+'<span><b>'+destaca(p.n,T)+'</b><small>'+esc(x.o.f?x.o.f.t:p.l)+' · '+esc(p.pf)+'</small></span></a></li>'}).join('')+'</ul>'+(tudo&&S.ps.length>lim?'<button type="button" class="bs-mais" data-ref-ir="prod">Ver os '+S.ps.length+' produtos</button>':'')+'</section>';
       if(S.txt.length&&(tudo||ref==='txt'))h+='<section class="bs-g"><h3>Textos e notícias <span>'+S.txt.length+'</span></h3><ul class="bs-lista">'+S.txt.slice(0,lim).map(function(x){var d=x.d;return '<li><a href="'+esc(link(d.u,v))+'"><small>'+esc(d.k)+(d.g?' · '+esc(d.g):'')+'</small><b>'+destaca(d.t,T)+'</b><span>'+trecho(d.x,T,140)+'</span></a></li>'}).join('')+'</ul>'+(tudo&&S.txt.length>lim?'<button type="button" class="bs-mais" data-ref-ir="txt">Ver os '+S.txt.length+' textos</button>':'')+'</section>';
