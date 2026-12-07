@@ -41,7 +41,7 @@ noindex: true
 <form id="f" class="box" novalidate>
   <input class="hp" type="text" name="site_web" tabindex="-1" autocomplete="off" aria-hidden="true">
   <h1>Vamos conversar?</h1>
-  <p class="lead">Deixe o seu contato e a nossa equipe combina com você o melhor jeito de nos conhecermos: uma visita ao seu espaço, uma conversa ou uma apresentação dos produtos Grandha.</p>
+  <p class="lead">Deixe o seu contato e a nossa equipe combina com você o melhor jeito de nos conhecermos: uma visita ao seu espaço, uma reunião online, uma conversa ou uma apresentação dos produtos Grandha.</p>
   <span class="tempo">Leva menos de 1 minuto.</span>
 
   <div class="q"><label for="nome">Seu nome completo</label><input type="text" id="nome" name="nome" autocomplete="name" autocapitalize="words"><span class="err" id="e-nome"></span></div>
@@ -53,7 +53,8 @@ noindex: true
   </div>
   <div class="q"><span class="lb" id="l-pref">Como você prefere? <span class="opt">(pode marcar mais de um)</span></span>
     <div class="ops" role="group" aria-labelledby="l-pref">
-      <label class="op"><input type="checkbox" name="pref" value="Visita no meu espaço" checked><span>Visita no meu espaço</span></label>
+      <label class="op"><input type="checkbox" name="pref" value="Visita presencial no meu espaço" checked><span>Visita presencial no meu espaço</span></label>
+      <label class="op"><input type="checkbox" name="pref" value="Reunião online (Google Meet)"><span>Reunião online (Google Meet)</span></label>
       <label class="op"><input type="checkbox" name="pref" value="Conversa pelo WhatsApp"><span>Conversa pelo WhatsApp</span></label>
       <label class="op"><input type="checkbox" name="pref" value="Apresentação dos produtos"><span>Apresentação dos produtos</span></label>
     </div></div>
@@ -73,6 +74,7 @@ noindex: true
   <p id="fim-ok" style="margin:0">Em breve a nossa equipe chama você no WhatsApp para combinar o dia e o jeito que ficar melhor para você.</p>
   <p id="fim-wa" style="margin:0" hidden>Falta só um toque: envie a mensagem para nós pelo WhatsApp. Ela já vai pronta. <a class="pill" id="wa-envio" href="#" target="_blank" rel="noopener" style="margin-top:12px">Enviar pelo WhatsApp</a></p>
   <p style="margin:0">Enquanto isso, conheça o jeito BKOS de trabalhar:</p>
+  <p id="fim-ag" style="margin:0" hidden>Para a reunião online, escolha agora o horário que fica melhor para você. O link do Google Meet chega no seu e-mail. <a class="pill" id="ag-link" href="#" target="_blank" rel="noopener" style="margin-top:12px">Escolher o horário</a></p>
   <div class="links"><a class="pill ghost sm" href="/#historia">Nossa história</a><a class="pill ghost sm" href="/familias/">Famílias de produtos</a><a class="pill ghost sm" href="/blog/">Blog</a></div>
 </section>
 </div></div></main>
@@ -82,6 +84,8 @@ noindex: true
 // Mesmo motor do cadastro. Lead de conversa NÃO pede CPF, CNPJ nem endereço: isso só entra no cadastro, quando fechar o primeiro pedido.
 var SCRIPT_URL='https://script.google.com/macros/s/AKfycbzD7rZcSSmKH3MBd-gjvV1Dg6F3xd753_DT6oD0l8nA5PwquNi-kUkK3ngD_Zx8tEZF/exec';
 var WA='5577988129822';
+// Página de agendamento do Google Agenda do Bruno (Agenda de horários, com Meet). Vazio = a equipe combina o horário pelo WhatsApp.
+var AGENDA_URL='';
 var f=document.getElementById('f'),$=function(id){return document.getElementById(id)};
 var dig=function(s){return String(s||'').replace(/\D/g,'')};
 var val=function(id){return String(($(id)||{}).value||'').trim()};
@@ -107,6 +111,7 @@ function texto(d){return '*QUERO CONVERSAR COM A BKOS*\nNome: '+d.nome+'\nWhatsA
 function post(o){return fetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(function(r){return r.json()})}
 function fim(wa,d){
   f.hidden=true;$('fim').hidden=false;var n=(d.nome.split(' ')[0]||'');if(n)$('h-fim').textContent='Obrigado, '+n+'! Recebemos o seu contato.';
+  if(AGENDA_URL&&/online/i.test(d.pref)){$('fim-ag').hidden=false;$('ag-link').href=AGENDA_URL}
   if(wa){$('fim-ok').hidden=true;$('fim-wa').hidden=false;$('wa-envio').href='https://wa.me/'+WA+'?text='+encodeURIComponent(texto(d))}
   window.scrollTo({top:0});
 }
