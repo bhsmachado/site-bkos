@@ -168,16 +168,20 @@ footer .ft-legal{font-size:.82rem}footer .ft-lk{color:var(--sage);display:inline
 .nt-bn{border-radius:22px;overflow:hidden;margin:6px 0 20px;min-height:220px;box-shadow:var(--shadow)}
 
 /* Duas portas da home (06/12/2026) */
-.portas .wrap{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding-block:8px 28px}
+.portas .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding-block:8px 28px}
 .porta{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;text-decoration:none;color:var(--ink);box-shadow:var(--shadow)}
 .porta .eye{margin:0}.porta b{font-family:var(--display);font-weight:500;font-size:1.7rem;line-height:1.1}.porta span{color:var(--muted)}
 .porta .porta-bt{margin-top:auto;padding-top:10px;color:var(--sage);font-weight:500}.porta .porta-bt::after{content:" →"}
 .porta.pro{background:#2E3438;border-color:#2E3438;color:#fff}.porta.pro span{color:rgba(255,255,255,.82)}.porta.pro .porta-bt{color:#fff}
+.porta.conv{background:var(--sage-soft);border-color:var(--sage-soft)}
+@media (max-width:1000px){.portas .wrap{grid-template-columns:1fr 1fr}.porta.conv{grid-column:1/-1}}
 @media (max-width:720px){.portas .wrap{grid-template-columns:1fr}}
 /* Busca do site (assets/busca-site.js): lupa no topo + painel limpo */
 .bs-bt{display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:.92rem;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
 .bs-bt:hover{border-color:var(--sage);color:var(--sage)}
 @media (max-width:720px){.bs-bt span{display:none}.bs-bt{padding:8px 10px}}
+.bs-bt.entrar{text-decoration:none}
+@media (max-width:720px){.bs-bt.entrar span{display:inline}.bs-bt.entrar{padding:8px 12px}}
 html.bs-on{overflow:hidden}
 .bs{position:fixed;inset:0;z-index:50;display:flex;justify-content:center;align-items:flex-start;padding:clamp(0px,6vh,70px) 16px 16px}
 .bs[hidden]{display:none}

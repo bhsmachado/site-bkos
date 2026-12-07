@@ -1,0 +1,30 @@
+---
+layout: default
+title: Entrar ou se cadastrar
+description: Entre na área do profissional, faça o seu cadastro de cliente, combine uma conversa com o Bruno ou receba as novidades da BKOS.
+noindex: true
+---
+<style>
+#ent{max-width:900px;margin:0 auto;padding-block:32px 72px}
+#ent h1{font-family:var(--display);font-weight:500;font-size:2.4rem;line-height:1.1;margin:0 0 6px}
+#ent .sub{color:var(--muted);margin:0 0 22px}
+#ent .gr{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#ent a.op{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;text-decoration:none;color:var(--ink);box-shadow:var(--shadow)}
+#ent a.op:hover{border-color:var(--sage)}
+#ent a.op b{font-family:var(--display);font-weight:500;font-size:1.6rem;line-height:1.1}
+#ent a.op span{color:var(--muted)}
+#ent a.op .bt{margin-top:auto;padding-top:8px;color:var(--sage);font-weight:500}#ent a.op .bt::after{content:" →"}
+#ent a.op.pro{background:#2E3438;border-color:#2E3438;color:#fff}#ent a.op.pro span,#ent a.op.pro .bt{color:rgba(255,255,255,.88)}
+#ent a.op.conv{background:var(--sage-soft);border-color:var(--sage-soft)}
+@media (max-width:640px){#ent .gr{grid-template-columns:1fr}#ent h1{font-size:2rem}}
+</style>
+<main><div class="wrap"><div id="ent">
+  <h1>Como podemos ajudar?</h1>
+  <p class="sub">Escolha o caminho que combina com você agora. Dá para voltar e escolher outro quando quiser.</p>
+  <div class="gr">
+    <a class="op pro" href="/catalogo/#profissional"><span class="eye">Já tenho cadastro profissional</span><b>Entrar na área do profissional</b><span>Preço de compra, itens profissionais, pedidos e materiais técnicos. O código de acesso chega no seu e-mail.</span><span class="bt">Entrar</span></a>
+    <a class="op" href="/cadastro/"><span class="eye">Para comprar</span><b>Fazer o meu cadastro</b><span>Uma vez só, para a nota e a entrega. Com CNPJ ou MEI, cadastro de salão ou profissional; com CPF, para usar em casa.</span><span class="bt">Cadastrar</span></a>
+    <a class="op conv" href="/conversa/"><span class="eye">Para nos conhecer</span><b>Vamos conversar?</b><span>Uma visita do Bruno ao seu espaço ou uma reunião online. Fale ou escreva, em menos de 1 minuto.</span><span class="bt">Combinar</span></a>
+    <a class="op" href="/novidades/"><span class="eye">Para acompanhar</span><b>Receber as novidades</b><span>Textos do blog, notícias e lançamentos Grandha no seu e-mail. Só nome e e-mail.</span><span class="bt">Quero receber</span></a>
+  </div>
+</div></div></main>
