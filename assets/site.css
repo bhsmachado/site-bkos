@@ -99,6 +99,7 @@ footer a{text-decoration:none}
 .icon-link.big{font-size:1.1rem}
 .contacts{display:flex;gap:10px 28px;justify-content:center;flex-wrap:wrap}
 footer .icon-link{min-height:36px;font-weight:400}
+footer .ft-legal{font-size:.82rem}footer .ft-lk{color:var(--sage);display:inline-block;min-height:32px;padding-top:6px}footer .ft-selo{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:4px 10px;margin-top:4px}footer .ft-selo svg{color:var(--sage)}
 .wa{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:6;width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--card);color:var(--sage);border:1px solid var(--line);box-shadow:var(--shadow);transition:opacity .3s ease}
 .wa:hover,.wa:active{opacity:.7}
 

@@ -55,7 +55,7 @@
   m.innerHTML='<div class="pro-c"><button class="pro-x" type="button" aria-label="Fechar">×</button><h2 id="pro-h">Área do profissional</h2>'+
     '<div id="pro-1"><p>Para quem tem acesso profissional liberado pela nossa equipe: veja o preço de compra, os itens profissionais e faça seu pedido.</p>'+
     '<label for="pro-doc">CNPJ, MEI ou CPF do cadastro</label><input id="pro-doc" inputmode="numeric" autocomplete="off" placeholder="Digite só os números">'+
-    '<button class="pill" type="button" id="pro-env">Receber código no e-mail</button></div>'+
+    '<button class="pill" type="button" id="pro-env">Receber código no e-mail</button><p style="font-size:.8rem;margin:10px 0 0">Acesso só por código no e-mail do cadastro, em conexão criptografada. <a href="/privacidade/" style="color:var(--sage)">Privacidade</a></p></div>'+
     '<div id="pro-2" hidden><p id="pro-msg"></p><label for="pro-cod">Código de 6 números</label><input id="pro-cod" inputmode="numeric" autocomplete="one-time-code" maxlength="6">'+
     '<button class="pill" type="button" id="pro-ent">Entrar</button><p style="margin-top:10px;font-size:.85rem"><a href="#" id="pro-novo" style="color:var(--sage)">Pedir outro código</a></p></div>'+
     '<p class="pro-e" id="pro-e" aria-live="polite"></p></div>';

@@ -24,7 +24,7 @@
     '<label for="lc-m">E-mail (se quiser)</label><input type="email" id="lc-m" autocomplete="email">'+
     '<input class="lc-hp" type="text" id="lc-hp" tabindex="-1" autocomplete="off" aria-hidden="true">'+
     '<label class="ck"><input type="checkbox" id="lc-nv"> Quero receber as novidades da BKOS por e-mail</label>'+
-    '<label class="ck"><input type="checkbox" id="lc-l" required> Autorizo a BKOS a guardar estes dados para me atender (LGPD)</label>'+
+    '<label class="ck"><input type="checkbox" id="lc-l" required> Autorizo a BKOS a guardar estes dados para me atender (LGPD). <a href="/privacidade/" target="_blank" rel="noopener" style="color:var(--sage)">Privacidade</a></label>'+
     '<div class="lc-e" id="lc-e" role="alert"></div><button class="pill" type="submit">Baixar o catálogo</button></form>';
   document.body.appendChild(m);
   var f=m.querySelector('form'),alvo=null,ult=null;
