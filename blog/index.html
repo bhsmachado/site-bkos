@@ -10,4 +10,5 @@ description: Textos do Bruno Machado sobre mercado, Grandha e terapia capilar.
     <article class="card" data-surge>{% if post.image %}<a href="{{ post.url }}" tabindex="-1" aria-hidden="true"><img class="thumb" src="{{ post.image }}" alt="" loading="lazy"></a>{% endif %}<span class="tag">{{ post.tag }}</span><h3>{{ post.title }}</h3>{% if post.description %}<p>{{ post.description }}</p>{% endif %}<span class="src">{{ post.date | date: "%d/%m/%Y" }}</span><a class="go" href="{{ post.url }}">Ler o texto →</a></article>
     {% endfor %}
   </div>
+  {% include novidades.html %}
 </div></section></main>
