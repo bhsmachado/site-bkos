@@ -3,7 +3,10 @@
 (function(){
   var URL_MOTOR='https://script.google.com/macros/s/AKfycbzD7rZcSSmKH3MBd-gjvV1Dg6F3xd753_DT6oD0l8nA5PwquNi-kUkK3ngD_Zx8tEZF/exec';
   var S=window.BKOSPRO,box=document.getElementById('ar-pro'),lock=document.getElementById('ar-lock');
+  // Educação só para profissional cliente BKOS (Bruno 07/12): fica desligada até o login com Google e a regra de cliente.
+  var ATIVO=false;
   if(!S||!box)return;
+  if(!ATIVO){var a=lock.querySelector('.ar-acoes');if(a)a.innerHTML='<p class="ar-mini">Estamos preparando esta parte para você. Avisamos assim que estiver liberada.</p>';return}
   function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   lock.hidden=true;box.hidden=false;
   box.innerHTML='<div class="arp-top"><h2>Biblioteca técnica de aromaterapia</h2></div><p>Carregando o conteúdo técnico...</p>';
