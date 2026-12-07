@@ -103,7 +103,7 @@ image: /catalogo/og/catalogo.jpg
     var u=p.pub===''?'':'/catalogo/p/'+p.c+'/';
     var ft=p.img?'<img loading="lazy" src="'+p.img+'" alt="'+esc(p.n)+'" width="800" height="800">':'<div class="semfoto"><img src="/img/simbolo.png" alt=""><span>Foto em breve</span></div>';
     var A=u?'a href="'+u+'"':'span',Z=u?'a':'span';
-    var preco=PRO?'<div><div class="pr"><small>Compra</small>'+p.pf+'</div><div class="pv">'+(p.so?'Uso profissional':'Venda sugerida '+(p.pv?BKOSCART.brl(p.pv):''))+'</div></div>':'<div class="pr">'+p.pf+'</div>';
+    var preco=PRO?'<div><div class="pr"><small>Compra</small>'+p.pf+'</div><div class="pv">'+(p.so?'Uso profissional':'Venda sugerida '+(p.pv?BKOSCART.brl(p.pv):''))+'</div>'+(p.apl?'<div class="ca">'+BKOSCART.brl(p.p/p.apl)+' por aplicação</div>':'')+'</div>':'<div class="pr">'+p.pf+'</div>';
     return '<article class="card"><'+A+' class="ft" aria-label="'+esc(p.n)+'">'+ft+(p.salao?'<span class="sl">Também no salão</span>':'')+(p.so?'<span class="so">Profissional</span>':'')+'</'+Z+'><div class="bd"><span class="ln">'+esc(p.l)+'</span><h3><'+A+'>'+esc(p.n)+'</'+Z+'></h3>'+
       '<p class="rs">'+esc(p.r)+'</p>'+(cm?'<p class="cmp">Na composição: <b>'+esc(cm)+'</b></p>':'')+
       '<div class="pe">'+preco+'<button type="button" class="ad" data-add="'+p.c+'">Adicionar</button></div></div></article>';
