@@ -43,6 +43,11 @@
   '.pro-t li div{display:flex;gap:8px;flex-wrap:wrap}.pro-t li button{font:inherit;font-size:.85rem;border-radius:99px;padding:7px 14px;cursor:pointer;border:1px solid var(--sage);background:var(--sage);color:#fff;min-height:40px}'+
   '.pro-t li button.sec{background:transparent;color:var(--sage)}.pro-t li button:disabled{opacity:.6;cursor:wait}'+
   '.preco .pro-ca{display:block;margin-top:8px;color:var(--sage);font-size:.95rem}.preco .pro-ca b{font-size:1.15rem;display:inline}.pro-nt{display:block;font-size:.74rem;color:var(--muted);margin:4px 0 0;line-height:1.35}p.pro-nt{padding-block:8px 0}.card .ca{font-size:.76rem;color:var(--sage);margin-top:2px}'+
+  '.pro-g{background:var(--card);border:1px solid var(--line);border-left:4px solid #2E3438;border-radius:16px;padding:16px 18px;margin:18px 0}.pro-g-t{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}'+
+  '.pd-info .pro-g h2{font-family:var(--display);font-weight:500;font-size:1.4rem;margin:4px 0 6px;letter-spacing:0;text-transform:none;color:var(--ink)}.pro-k li span{white-space:nowrap}.pro-g p{margin:0 0 10px;color:var(--ink)}'+
+  '.pro-k{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}.pro-k small{display:block;color:var(--muted);margin:2px 0 6px}.pro-k ul{list-style:none;margin:0;padding:0;font-size:.9rem}'+
+  '.pro-k li{display:flex;justify-content:space-between;gap:10px;padding:3px 0}.pro-kt{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}'+
+  '.pro-kt .ad,.pro-mt{font:inherit;font-size:.88rem;border-radius:99px;padding:8px 16px;cursor:pointer;border:1px solid #2E3438;background:#2E3438;color:#fff}.pro-mt{background:transparent;color:var(--ink);margin-top:12px}'+
   '.card .ft .so{position:absolute;top:10px;right:10px;font-size:.7rem;background:#2E3438;color:#fff;padding:2px 9px;border-radius:99px}';
   document.head.appendChild(css);
 
@@ -83,6 +88,18 @@
   if(location.hash==='#profissional'&&!S)abre();          // porta "Sou profissional" da home
 
   var NOTA='Tabela de referência Grandha. Dependendo da sua metodologia de uso, você pode alcançar mais aplicações.';
+  // Gancho de venda (07/12/2026): "por que indicar" da família e os kits, do catálogo de preços de salão já aprovado.
+  function gancho(c){
+    var G=S.gancho,k=G.p[c],f=k&&G.f[k];if(!f)return;
+    var N={};S.tabela.forEach(function(t){N[t.c]=t});
+    var kits=G.k.filter(function(x){return x[3].indexOf(c)>=0});
+    var h='<div class="pro-g"><span class="pro-g-t">Para vender · só para você</span><h2>Por que indicar '+esc(f.n)+'</h2><p>'+esc(f.pq)+'</p>'+
+      kits.map(function(x){var tot=0,li=x[3].map(function(cc){var t=N[cc];if(!t)return '';tot+=t.compra;return '<li>'+esc(t.n)+'<span>'+brl(t.compra)+'</span></li>'}).join('');
+        return '<div class="pro-k"><b>Use junto: '+esc(x[1])+'</b><small>'+esc(x[2])+'</small><ul>'+li+'</ul><div class="pro-kt"><span>Compra do kit: <b>'+brl(tot)+'</b></span><button type="button" class="ad" data-add="'+x[3].join(',')+'">Adicionar kit</button></div></div>'}).join('')+
+      '<button type="button" class="pro-mt">Abrir o material técnico da família</button></div>';
+    var ac=document.querySelector('.acoes');if(!ac)return;ac.insertAdjacentHTML('afterend',h);
+    document.querySelector('.pro-mt').onclick=tecnica;
+  }
   function barra(){
     if(!S)return;var main=document.querySelector('main');if(!main)return;
     [].forEach.call(document.querySelectorAll('[data-cons]'),function(x){x.parentNode.removeChild(x)});   // benefícios do consumidor ficam fora da área pro
@@ -95,6 +112,7 @@
     if(mc&&pr){var t=S.tabela.filter(function(x){return String(x.c)===mc[1]})[0];
       if(t)pr.innerHTML='<span>Preço profissional de compra</span><b>'+brl(t.compra)+'</b>'+(t.venda?'<span style="margin-top:4px">Venda sugerida '+brl(t.venda)+'</span>':'')+
         (t.apl?'<span class="pro-ca">Custo por aplicação <b>'+brl(t.compra/t.apl)+'</b> ('+t.apl+' aplicações)</span><small class="pro-nt">'+NOTA+'</small>':'')}
+    if(mc&&S.gancho)gancho(Number(mc[1]));
     else if(!mc&&main.querySelector('#produtos')){var nt=document.createElement('p');nt.className='pro-nt wrap';nt.textContent='Custo por aplicação: '+NOTA;b.parentNode.insertBefore(nt,b.nextSibling)}
   }
   // Informações técnicas (06/12/2026): materiais de cada família em PDF, guardados no Drive privado da BKOS.
