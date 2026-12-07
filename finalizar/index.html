@@ -1,0 +1,165 @@
+---
+layout: default
+title: Finalizar compra
+description: Finalize seu pedido na BKOS: seus dados, a entrega e a forma de pagamento em uma página só.
+noindex: true
+---
+<style>
+#fin [hidden]{display:none!important}
+#fin{padding-block:26px 80px}
+#fin .tp{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+#fin .tp h1{font-family:var(--display);font-weight:500;font-size:2rem;margin:0}
+#fin .tp span{font-size:.9rem;color:var(--muted)}
+#fin .gd{display:grid;grid-template-columns:1.6fr 1fr;gap:22px;align-items:start}
+#fin .bl{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin-bottom:14px}
+#fin .bl h2{font-family:var(--display);font-weight:500;font-size:1.4rem;margin:0 0 4px}
+#fin .sb{font-size:.88rem;color:var(--muted);margin:0 0 12px}
+#fin .nm{display:inline-block;width:26px;height:26px;border-radius:99px;background:var(--sage);color:#fff;text-align:center;line-height:26px;font-size:.85rem;margin-right:8px;vertical-align:middle}
+#fin label.l{display:block;font-size:.84rem;color:var(--muted);margin:10px 0 4px}
+#fin input[type=text],#fin input[type=tel],#fin input:not([type]),#fin textarea{width:100%;font:inherit;font-size:.95rem;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+#fin .ln{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#fin .op{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:8px;font-size:.92rem;cursor:pointer}
+#fin .op input{margin-top:3px;accent-color:var(--sage);width:18px;height:18px;flex:none}
+#fin .op:has(input:checked){border:2px solid var(--sage);padding:11px 13px}
+#fin .op small{display:block;color:var(--muted);margin-top:2px}
+#fin .ck{display:flex;gap:10px;align-items:center;font-size:.92rem;margin-top:12px}
+#fin .ck input{width:20px;height:20px;accent-color:var(--sage)}
+#fin .ok{background:var(--sage-soft);border-radius:12px;padding:10px 14px;font-size:.92rem;margin:0 0 12px}
+#fin .nt{font-size:.84rem;color:var(--muted);margin:10px 0 0}
+#fin .nt a{color:inherit}
+#fin .pill{display:block;width:100%;text-align:center;margin-top:12px}
+#fin .er{color:#b3261e;font-size:.9rem;margin:10px 0 0}
+#fin .er a{color:inherit}
+#fin .ld{position:sticky;top:18px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:var(--shadow)}
+#fin .ld h2{font-family:var(--display);font-weight:500;font-size:1.4rem;margin:0 0 10px}
+#fin .it{display:grid;grid-template-columns:48px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line);font-size:.9rem}
+#fin .it img{width:48px;height:48px;object-fit:contain;background:#fff;border-radius:10px}
+#fin .it small{display:block;color:var(--muted)}
+#fin .tt{display:flex;justify-content:space-between;margin-top:12px;font-size:.92rem}
+#fin .tt.d{color:var(--sage)}
+#fin .tt.f{font-weight:600;font-size:1.1rem;border-top:1px solid var(--line);margin-top:8px;padding-top:10px}
+#fin .cb{background:var(--sage-soft);border-radius:12px;padding:10px 12px;font-size:.86rem;margin-top:12px}
+#fin .alt{background:none;border:0;font:inherit;font-size:.88rem;color:var(--ink);text-decoration:underline;cursor:pointer;margin-top:10px;padding:0}
+#fin .fim{text-align:center;padding:30px 10px}
+#fin .fim h2{font-family:var(--display);font-weight:500;font-size:2rem;margin:0 0 8px}
+@media(max-width:860px){#fin .gd{grid-template-columns:1fr}#fin .ld{position:static;order:-1}#fin .ln{grid-template-columns:1fr}}
+</style>
+<main><div class="wrap" id="fin">
+  <div class="tp"><h1>Finalizar compra</h1><span>Oi! Que bom ver você por aqui.</span></div>
+
+  <div id="vazio" hidden class="bl"><h2>Seu pedido está vazio</h2><p class="sb">Escolha seus produtos no catálogo e volte aqui para finalizar.</p><a class="pill" href="/catalogo/">Ver o catálogo</a></div>
+
+  <div id="fim" hidden class="bl fim"><h2 id="fim-t">Pedido recebido!</h2><p id="fim-p"></p><a class="pill ghost" href="/catalogo/" style="display:inline-block;width:auto;padding-inline:26px">Voltar ao catálogo</a></div>
+
+  <div class="gd" id="corpo" hidden>
+    <div>
+      <section class="bl" id="b1">
+        <h2><span class="nm">1</span>Quem é você?</h2>
+        <div id="b1-pro" hidden><p class="ok" id="b1-pro-t"></p></div>
+        <div id="b1-cli">
+          <p class="sb">Para te achar no cadastro, informe o seu CPF ou CNPJ e o WhatsApp.</p>
+          <div class="ln"><div><label class="l" for="f-doc">CPF ou CNPJ</label><input id="f-doc" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00"></div>
+          <div><label class="l" for="f-wa">Seu WhatsApp</label><input id="f-wa" type="tel" inputmode="tel" autocomplete="tel" placeholder="(77) 9 9999-9999"></div></div>
+          <input id="f-site" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+          <p class="nt">Primeira vez com a gente? <a href="/cadastro/?pedido=1" id="f-novo">Faça o cadastro aqui mesmo, em poucos minutos</a>. Seu carrinho fica guardado e o pedido segue junto.</p>
+        </div>
+      </section>
+
+      <section class="bl" id="b2">
+        <h2><span class="nm">2</span>Para onde a gente leva?</h2>
+        <p class="sb">Somos uma loja virtual: entregamos direto para você, no endereço do seu cadastro ou no local que escolher.</p>
+        <label class="op"><input type="radio" name="onde" value="cad"><div><b>No endereço do meu cadastro</b><small>Confirmamos com você pelo WhatsApp</small></div></label>
+        <label class="op"><input type="radio" name="onde" value="outro"><div><b>Em outro local</b><small>Combinamos o envio com você</small></div></label>
+        <div id="f-lw" hidden><label class="l" for="f-local">Endereço de entrega</label><textarea id="f-local" rows="2" placeholder="Rua, número, bairro, cidade e um ponto de referência"></textarea></div>
+        <label class="ck"><input type="checkbox" id="f-urg"> Preciso com urgência (combinamos a entrega expressa com você)</label>
+        <label class="l" for="f-obs">Observação (opcional)</label><textarea id="f-obs" rows="2" placeholder="Ex.: melhor horário para receber, dúvida sobre algum produto..."></textarea>
+      </section>
+
+      <section class="bl" id="b3">
+        <h2><span class="nm">3</span>Como prefere pagar?</h2>
+        <p class="sb" id="b3-sb">O Pix e o boleto à vista dão 4% de desconto.</p>
+        <div id="f-pags">
+          <label class="op"><input type="radio" name="pag" value="pix"><div><b>Pix</b><small>4% de desconto</small></div></label>
+          <label class="op"><input type="radio" name="pag" value="boleto"><div><b>Boleto à vista</b><small>4% de desconto</small></div></label>
+          <label class="op"><input type="radio" name="pag" value="cartao"><div><b>Cartão de crédito</b><small>Pagamento seguro, pelo link que enviamos</small></div></label>
+        </div>
+        <p class="er" id="f-err" role="alert"></p>
+        <button class="pill" type="button" id="f-ok">Confirmar pedido</button>
+        <p class="nt">Depois de confirmar, nossa equipe chama você no WhatsApp para combinar o pagamento e a entrega, e tirar qualquer dúvida.</p>
+      </section>
+    </div>
+
+    <aside class="ld" aria-label="Seu pedido">
+      <h2>Seu pedido</h2>
+      <div id="r-it"></div>
+      <div id="r-tt"></div>
+      <button class="alt" type="button" data-carrinho>Alterar itens</button>
+    </aside>
+  </div>
+</div></main>
+
+<script src="/catalogo/produtos.js"></script>
+<script src="/catalogo/pro.js"></script>
+<script src="/catalogo/carrinho.js"></script>
+<script>
+(function(){
+var C=window.BKOSCART;if(!C)return;
+function $(i){return document.getElementById(i)}
+var PRO=window.BKOSPRO,K='bkos_carrinho_v1_dados';
+function radios(n){return [].slice.call(document.querySelectorAll('input[name='+n+']'))}
+function val(n){var r=radios(n).filter(function(x){return x.checked})[0];return r?r.value:''}
+function marca(n,v){radios(n).forEach(function(x){x.checked=x.value===v})}
+
+function resumo(){
+  var it=C.itens();
+  var ok=!$('fim').hidden;
+  $('vazio').hidden=!!it.length||ok;
+  $('corpo').hidden=!it.length||ok;
+  if(!it.length)return;
+  $('r-it').innerHTML=it.map(function(i){return '<div class="it"><img src="'+(i.p.img||'/img/simbolo.png')+'" alt=""><div>'+C.esc(i.p.n)+'<small>'+i.q+(i.q===1?' unidade':' unidades')+'</small></div><b>'+C.brl(i.p.p*i.q)+'</b></div>'}).join('');
+  var c=C.contas();
+  $('r-tt').innerHTML='<div class="tt"><span>Produtos</span><span>'+C.brl(c.t)+'</span></div>'+
+    (c.d?'<div class="tt d"><span>Desconto no Pix ou boleto (4%)</span><span>− '+C.brl(c.d)+'</span></div>':'')+
+    '<div class="tt f"><span>'+(PRO?'Total':'Você paga')+'</span><span>'+C.brl(c.f)+'</span></div>'+
+    (PRO?'':'<div class="cb"><b>Super Cashback:</b> '+C.brl(c.cb)+' de crédito para a sua próxima compra, válido por 3 meses.</div>')+
+    '<p class="nt">Frete grátis na Bahia a partir de R$ 350. Abaixo disso, combinamos o envio com você.</p>';
+}
+function guarda(){
+  C.salvaEnt({onde:val('onde')||'cad',local:$('f-local').value.trim(),urg:$('f-urg').checked,obs:$('f-obs').value.trim(),pag:val('pag')||'pix'});
+  $('f-lw').hidden=val('onde')!=='outro';
+  resumo();
+}
+// estado inicial
+var E=C.ent();
+marca('onde',E.onde==='outro'?'outro':'cad');marca('pag',E.pag==='cartao'||E.pag==='boleto'?E.pag:'pix');
+$('f-local').value=E.local||'';$('f-urg').checked=!!E.urg;$('f-obs').value=E.obs||'';$('f-lw').hidden=val('onde')!=='outro';
+try{var s=JSON.parse(localStorage.getItem(K)||'{}');if(s.doc)$('f-doc').value=s.doc;if(s.wa)$('f-wa').value=s.wa}catch(e){}
+if(PRO){$('b1-cli').hidden=true;$('b1-pro').hidden=false;$('b1-pro-t').textContent='Pedido profissional em nome de '+PRO.nome+'. Preço de compra da tabela BKOS.';$('b3-sb').textContent='Combinamos o pagamento com você pelo WhatsApp.';$('f-pags').hidden=true}
+resumo();
+document.addEventListener('bkos:carrinho',resumo);
+['change','input'].forEach(function(ev){$('b2').addEventListener(ev,guarda);$('b3').addEventListener(ev,guarda)});
+$('f-novo').addEventListener('click',guarda);
+
+$('f-ok').addEventListener('click',function(){
+  var err=$('f-err'),doc=$('f-doc').value.trim(),wa=$('f-wa').value.trim();err.textContent='';guarda();
+  if(!PRO){
+    var nd=doc.replace(/\D/g,'');
+    if(nd.length!==11&&nd.length!==14){err.textContent='Escreva o CPF (11 números) ou o CNPJ (14 números) do seu cadastro.';$('f-doc').focus();return}
+    if(wa.replace(/\D/g,'').length<10){err.textContent='Escreva o WhatsApp com DDD.';$('f-wa').focus();return}
+    try{localStorage.setItem(K,JSON.stringify({doc:doc,wa:wa}))}catch(e){}
+  }
+  if($('f-site').value)return;
+  var b=$('f-ok');b.disabled=true;b.textContent='Enviando...';
+  C.enviar(doc,wa,$('f-site').value).then(function(j){
+    if(j&&j.ok&&j.pedido){
+      $('corpo').hidden=true;$('vazio').hidden=true;$('fim').hidden=false;
+      $('fim-t').textContent=j.nome?'Pedido recebido, '+String(j.nome).split(' ')[0]+'!':'Pedido recebido!';
+      $('fim-p').innerHTML='Pedido <b>'+C.esc(j.pedido)+'</b>. Nossa equipe já recebeu e vai chamar você no WhatsApp '+C.esc(wa||(PRO&&PRO.whats)||'')+' para combinar pagamento e entrega.';
+      window.scrollTo(0,0);
+    }else if(j&&j.erro==='sessao'&&PRO){PRO.sai()}
+    else if(j&&j.erro==='cadastro'){b.disabled=false;b.textContent='Confirmar pedido';err.innerHTML='Vamos confirmar seus dados rapidinho? <a href="/cadastro/?pedido=1">Toque aqui</a>: seu pedido fica guardado e segue junto.'}
+    else throw 0;
+  }).catch(function(){b.disabled=false;b.textContent='Tentar de novo';err.textContent='A internet oscilou. Seu pedido está guardado: toque de novo para enviar. Se preferir, nossa equipe atende você no (77) 98812-9822.'});
+});
+})();
+</script>
