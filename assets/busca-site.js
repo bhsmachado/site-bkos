@@ -115,6 +115,7 @@
   }
 
   /* ---------- chegada de um resultado (?b=termo): destaca o trecho na página ---------- */
+  var pede=new URLSearchParams(location.search).get('busca');if(pede)addEventListener('load',function(){abre(pede)});
   var chegou=new URLSearchParams(location.search).get('b');
   if(chegou)addEventListener('load',function(){setTimeout(function(){carrega().then(function(){marcaPagina(chegou)})},250)});
 })();
