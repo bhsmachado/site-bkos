@@ -17,7 +17,7 @@
     S.tabela.forEach(function(t){
       var p=P[t.c];
       if(!p){p={c:t.c,n:t.n,l:t.l,cat:t.cat,img:t.img,r:t.r,tags:''};C.produtos.push(p);P[t.c]=p}
-      p.pub=p.pf||'';p.p=t.compra;p.pf=brl(t.compra);p.pv=t.venda;p.so=t.venda==null;
+      p.pub=p.pf||'';p.p=t.compra;p.pf=brl(t.compra);p.pv=t.venda;p.so=t.venda==null;p.apl=t.apl||0;
     });
     var cat={pro:'Uso profissional'};Object.keys(C.cat).forEach(function(k){cat[k]=C.cat[k]});C.cat=cat;
     window.BKOSPRO={nome:S.nome,resp:S.resp,doc:S.doc,whats:S.whats,token:S.token,sai:sai};
@@ -42,6 +42,7 @@
   '.pro-t li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}.pro-t li b{display:block;font-weight:500;margin-bottom:8px}'+
   '.pro-t li div{display:flex;gap:8px;flex-wrap:wrap}.pro-t li button{font:inherit;font-size:.85rem;border-radius:99px;padding:7px 14px;cursor:pointer;border:1px solid var(--sage);background:var(--sage);color:#fff;min-height:40px}'+
   '.pro-t li button.sec{background:transparent;color:var(--sage)}.pro-t li button:disabled{opacity:.6;cursor:wait}'+
+  '.preco .pro-ca{display:block;margin-top:8px;color:var(--sage);font-size:.95rem}.preco .pro-ca b{font-size:1.15rem;display:inline}.pro-nt{display:block;font-size:.74rem;color:var(--muted);margin:4px 0 0;line-height:1.35}p.pro-nt{padding-block:8px 0}.card .ca{font-size:.76rem;color:var(--sage);margin-top:2px}'+
   '.card .ft .so{position:absolute;top:10px;right:10px;font-size:.7rem;background:#2E3438;color:#fff;padding:2px 9px;border-radius:99px}';
   document.head.appendChild(css);
 
@@ -81,6 +82,7 @@
   document.addEventListener('click',function(e){if(e.target.closest('[data-pro]')){e.preventDefault();abre()}});
   if(location.hash==='#profissional'&&!S)abre();          // porta "Sou profissional" da home
 
+  var NOTA='Tabela de referência Grandha. Dependendo da sua metodologia de uso, você pode alcançar mais aplicações.';
   function barra(){
     if(!S)return;var main=document.querySelector('main');if(!main)return;
     [].forEach.call(document.querySelectorAll('[data-cons]'),function(x){x.parentNode.removeChild(x)});   // benefícios do consumidor ficam fora da área pro
@@ -91,7 +93,9 @@
     main.insertBefore(b,main.firstChild);
     var mc=location.pathname.match(/\/catalogo\/p\/(\d+)\//),pr=document.querySelector('.preco');
     if(mc&&pr){var t=S.tabela.filter(function(x){return String(x.c)===mc[1]})[0];
-      if(t)pr.innerHTML='<span>Preço profissional de compra</span><b>'+brl(t.compra)+'</b>'+(t.venda?'<span style="margin-top:4px">Venda sugerida '+brl(t.venda)+'</span>':'')}
+      if(t)pr.innerHTML='<span>Preço profissional de compra</span><b>'+brl(t.compra)+'</b>'+(t.venda?'<span style="margin-top:4px">Venda sugerida '+brl(t.venda)+'</span>':'')+
+        (t.apl?'<span class="pro-ca">Custo por aplicação <b>'+brl(t.compra/t.apl)+'</b> ('+t.apl+' aplicações)</span><small class="pro-nt">'+NOTA+'</small>':'')}
+    else if(!mc&&main.querySelector('#produtos')){var nt=document.createElement('p');nt.className='pro-nt wrap';nt.textContent='Custo por aplicação: '+NOTA;b.parentNode.insertBefore(nt,b.nextSibling)}
   }
   // Informações técnicas (06/12/2026): materiais de cada família em PDF, guardados no Drive privado da BKOS.
   // A lista e os arquivos só chegam com a sessão profissional válida; nada fica no site.
