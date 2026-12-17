@@ -42,7 +42,7 @@
       var docs=(r[0].docs||[]).filter(Boolean).map(function(d){var x=ent((d.x||'').replace(/\{[%{][\s\S]*?[%}]\}/g,' ')).replace(/\s+/g,' ').trim();return {t:ent(d.t||''),u:d.u,k:d.k,g:d.g,d:ent(d.d||''),i:d.i,x:x,_t:n(d.t),_d:n(d.d),_x:n(x)}});
       var C=W.CATALOGO||{produtos:[],cat:{}},B=W.BUSCA||{nec:[],ing:{},alias:{}},F=W.FAMILIAS||[];
       var ps=C.produtos.filter(function(p){return p.pub!==''}).map(function(p){var f=null;F.forEach(function(x){if(p.l===x.k||p.l.indexOf(x.k+' · ')===0)f=x});
-        return {p:p,f:f,_t:n(p.n),_l:n(p.l),_r:n([p.r,p.tags,C.cat[p.cat]].join(' ')),_i:n(B.ing&&B.ing[p.c]||'')}});
+        return {p:p,f:f,_t:n(p.n),_l:n(p.l),_r:n([p.r,p.tags,C.cat[p.cat]].join(' ')),ci:(B.ing&&B.ing[p.c])||p.ia||'',_i:n(((B.ing&&B.ing[p.c])||p.ia||'')+' '+((B.ext&&B.ext[p.c])||''))}});
       var LS=[];(B.nec||[]).forEach(function(x){x.s.forEach(function(s){LS.push({s:s,x:x})})});LS.sort(function(a,b){return b.s.length-a.s.length});
       dados={docs:docs,ps:ps,B:B,LS:LS,F:F};
     });return carregando}
@@ -70,10 +70,11 @@
     {w:['cabelo','cabelos','fios','fio'],t:'Cabelo',d:'Escolha pela família ou pelo que o seu cabelo precisa',u:'/familias/'}];
   function atalho(v){var qn=' '+n(v).replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim()+' ';for(var i=0;i<ATALHO.length;i++)if(ATALHO[i].w.some(function(w){return qn.indexOf(' '+w+' ')>=0}))return ATALHO[i];return null}
   function noSite(v){var T=termos(v);if(!T.ws.length)return null;
-    var ps=dados.ps.map(function(o){var s=pontua([[o._t,6],[o._l,5],[o._r,3],[o._i,2]],T);if(T.nec&&T.nec.c.indexOf(o.p.c)>=0)s+=8-Math.min(6,T.nec.c.indexOf(o.p.c)/3);return {o:o,s:s}}).filter(function(x){return x.s>0}).sort(function(a,b){return b.s-a.s});
+    var ps=dados.ps.map(function(o){var s=pontua([[o._t,6],[o._l,5],[o._r,3],[o._i,2]],T);if(T.nec&&T.nec.c.indexOf(o.p.c)>=0)s+=8-Math.min(6,T.nec.c.indexOf(o.p.c)/3);var pc=s>0&&!pontua([[o._t,1],[o._l,1],[o._r,1]],T)&&pontua([[n(o.ci),1]],T)>0;return {o:o,s:s,pc:pc}}).filter(function(x){return x.s>0}).sort(function(a,b){return b.s-a.s});
     var aqui=location.pathname.replace(/index\.html$/,'');
     var ds=dados.docs.map(function(d){return {d:d,s:pontua([[d._t,6],[d._d,4],[d._x,1]],T)+(d.k==='Blog'?.5:0)}}).filter(function(x){return x.s>0}).sort(function(a,b){return b.s-a.s});
-    return {T:T,ps:ps,txt:ds.filter(function(x){return x.d.k!=='Página'}),pag:ds.filter(function(x){return x.d.k==='Página'&&x.d.u!==aqui})}}
+    var fs=(dados.F||[]).map(function(f){return {f:f,s:pontua([[n(f.t),6],[n(f.tx),2]],T)}}).filter(function(x){return x.s>0}).sort(function(a,b){return b.s-a.s});
+    return {T:T,fs:fs,ps:ps,txt:ds.filter(function(x){return x.d.k!=='Página'}),pag:ds.filter(function(x){return x.d.k==='Página'&&x.d.u!==aqui})}}
 
   /* ---------- nesta página ---------- */
   var BLOCOS='main h1,main h2,main h3,main p,main li,main .card,main summary,main td,article h1,article h2,article p,article li';
@@ -110,7 +111,10 @@
       var T=S.T,tudo=ref==='tudo',lim=tudo?4:60;
       var AT=!T.nec&&atalho(v);if(AT&&tudo)h+='<a class="bs-nec" href="'+AT.u+'"><small>Comece por aqui</small><b>'+esc(AT.t)+'</b><span>'+esc(AT.d)+'</span></a>';
       if(T.nec&&(tudo||ref==='prod'))h+='<a class="bs-nec" href="/catalogo/?q='+encodeURIComponent(T.nec.s[0])+'#produtos"><small>Para a sua necessidade</small><b>'+esc(T.nec.t)+'</b><span>Ver os '+T.nec.c.length+' cuidados escolhidos pela nossa equipe</span></a>';
-      if(S.ps.length&&(tudo||ref==='prod'))h+='<section class="bs-g"><h3>Produtos <span>'+S.ps.length+'</span></h3><ul class="bs-ps">'+S.ps.slice(0,lim).map(function(x){var p=x.o.p;return '<li><a href="/catalogo/p/'+p.c+'/">'+(p.img?'<img src="'+esc(p.img)+'" alt="" loading="lazy" width="56" height="56">':'<i></i>')+'<span><b>'+destaca(p.n,T)+'</b><small>'+esc(x.o.f?x.o.f.t:p.l)+' · '+esc(p.pf)+'</small></span></a></li>'}).join('')+'</ul>'+(tudo&&S.ps.length>lim?'<button type="button" class="bs-mais" data-ref-ir="prod">Ver os '+S.ps.length+' produtos</button>':'')+'</section>';
+      if(T.nec&&(tudo||ref==='prod')){var cnt={};dados.ps.forEach(function(o){if(o.f&&T.nec.c.indexOf(o.p.c)>=0)cnt[o.f.s]=(cnt[o.f.s]||0)+1});var fam=(dados.F||[]).filter(function(f){return cnt[f.s]}).sort(function(a,b){return cnt[b.s]-cnt[a.s]}).slice(0,2);
+        if(fam.length)h+='<p class="bs-ent">Entenda o porquê: '+fam.map(function(f){return '<a href="/familias/#'+f.s+'">família '+esc(f.t)+'</a>'}).join(' e ')+'</p>'}
+      if(S.fs.length&&tudo&&!T.nec)h+='<section class="bs-g"><h3>Para entender</h3><ul class="bs-lista">'+S.fs.slice(0,2).map(function(x){return '<li><a href="/familias/#'+x.f.s+'"><small>Família</small><b>'+destaca(x.f.t,T)+'</b><span>'+trecho(x.f.tx,T,140)+'</span></a></li>'}).join('')+'</ul></section>';
+      if(S.ps.length&&(tudo||ref==='prod'))h+='<section class="bs-g"><h3>Produtos <span>'+S.ps.length+'</span></h3><ul class="bs-ps">'+S.ps.slice(0,lim).map(function(x){var p=x.o.p;return '<li><a href="/catalogo/p/'+p.c+'/">'+(p.img?'<img src="'+esc(p.img)+'" alt="" loading="lazy" width="56" height="56">':'<i></i>')+'<span><b>'+destaca(p.n,T)+'</b><small>'+esc(x.o.f?x.o.f.t:p.l)+' · '+esc(p.pf)+'</small>'+(x.pc?'<em class="bs-ci">Na composição: '+trecho(x.o.ci,T,70)+'</em>':'')+'</span></a></li>'}).join('')+'</ul>'+(tudo&&S.ps.length>lim?'<button type="button" class="bs-mais" data-ref-ir="prod">Ver os '+S.ps.length+' produtos</button>':'')+'</section>';
       if(S.txt.length&&(tudo||ref==='txt'))h+='<section class="bs-g"><h3>Textos e notícias <span>'+S.txt.length+'</span></h3><ul class="bs-lista">'+S.txt.slice(0,lim).map(function(x){var d=x.d;return '<li><a href="'+esc(link(d.u,v))+'"><small>'+esc(d.k)+(d.g?' · '+esc(d.g):'')+'</small><b>'+destaca(d.t,T)+'</b><span>'+trecho(d.x,T,140)+'</span></a></li>'}).join('')+'</ul>'+(tudo&&S.txt.length>lim?'<button type="button" class="bs-mais" data-ref-ir="txt">Ver os '+S.txt.length+' textos</button>':'')+'</section>';
       if(S.pag.length&&(tudo||ref==='pag'))h+='<section class="bs-g"><h3>Páginas <span>'+S.pag.length+'</span></h3><ul class="bs-lista">'+S.pag.slice(0,lim).map(function(x){var d=x.d;return '<li><a href="'+esc(link(d.u,v))+'"><b>'+esc(d.t)+'</b><span>'+trecho(d.x,T,140)+'</span></a></li>'}).join('')+'</ul>'+(tudo&&S.pag.length>lim?'<button type="button" class="bs-mais" data-ref-ir="pag">Ver as '+S.pag.length+' páginas</button>':'')+'</section>';
       if(!h)h='<div class="bs-vz"><p>Para “'+esc(v)+'”, tente outra palavra, como um problema (queda, frizz) ou um ingrediente (lavanda). Se preferir, nossa equipe ajuda pelo <a href="https://wa.me/5577988129822?text='+encodeURIComponent('Olá! Procurei no site por: '+v)+'" target="_blank" rel="noopener">WhatsApp</a>.</p></div>';
