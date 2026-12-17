@@ -5,6 +5,7 @@ description: Textos do Bruno Machado sobre mercado, Grandha e terapia capilar.
 ---
 <main><section><div class="wrap">
   <div class="sh"><div><p class="eye">Blog do Bruno</p><h2>Textos para o seu salão</h2><p class="sub">Mercado, Grandha e terapia capilar, como um caderno de estudos.</p></div></div>
+  {% include faixa-novidades.html texto="Cada texto novo do blog chega no seu e-mail. Só nome e e-mail." %}
   <div class="grid">
     {% for post in site.posts %}
     <article class="card" data-surge>{% if post.image %}<a href="{{ post.url }}" tabindex="-1" aria-hidden="true"><img class="thumb" src="{{ post.image }}" alt="" loading="lazy"></a>{% endif %}<span class="tag">{{ post.tag }}</span><h3>{{ post.title }}</h3>{% if post.description %}<p>{{ post.description }}</p>{% endif %}<span class="src">{{ post.date | date: "%d/%m/%Y" }}</span><a class="go" href="{{ post.url }}">Ler o texto →</a></article>
