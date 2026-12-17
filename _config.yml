@@ -3,4 +3,4 @@ description: A hist√≥ria da BKOS e do Bruno Machado, terapeuta capilar, com not√
 lang: pt-BR
 timezone: America/Bahia
 url: https://bkos.com.br
-exclude: [README.md]
+exclude: [README.md, MAPA_DO_SITE.md]
