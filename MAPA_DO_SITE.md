@@ -17,6 +17,7 @@ Atualizado em 17/12/2026. Jekyll no GitHub Pages. Todas as páginas usam `_layou
 | Novidades (newsletter) | `_includes/novidades.html` + `novidades/index.html` | Caixa já incluída em blog, notícias e posts |
 | Blog | `blog/index.html` (lista) + `_layouts/post.html` + `_posts/*.html` | |
 | Notícias | `noticias.html` | |
+| Suplementos (lançamento Alkymia, in & out, horário, custo por dia) | `suplementos/index.html` | Escrita à mão (21/12/2026). Fichas dos 4 produtos vêm do gerador (`SUPL_USO` em `complementos.py`) |
 | Famílias | `familias/index.html` | GERADO |
 | Catálogo | `catalogo/index.html` + `catalogo/catalogo.css` | Cards montados em JS dentro do index |
 | Carrinho | `catalogo/carrinho.js` | Gaveta no canto |
