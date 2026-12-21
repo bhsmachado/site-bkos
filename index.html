@@ -5,6 +5,7 @@ layout: default
 <section class="bnr-sec" aria-label="Novidades"><div class="wrap">
   <div class="bnr">
     <div class="bnr-trilho">
+      <a class="bnr-sl" href="/suplementos/" style="--c:#4B2D4F"><div class="bnr-tx"><span class="tag">Chegou · em estoque</span><h2>Suplementos Alkymia di Grandha</h2><p>O cuidado que começa por dentro. Veja o que tem em cada um e quanto custa por dia.</p><span class="bnr-bt">Conhecer os quatro</span></div><div class="bnr-im"><img src="/img/catalogo/bn-suplementos.jpg" alt="" loading="lazy"></div></a>
       <a class="bnr-sl" href="/catalogo/" style="--c:#5E7F70"><div class="bnr-tx"><span class="tag">Catálogo</span><h2>Cuidados Grandha para usar em casa</h2><p>Escolha, adicione e receba no local que você escolher.</p><span class="bnr-bt">Ver o catálogo</span></div><div class="bnr-im"><img src="/img/catalogo/bn-entrega.jpg" alt="" loading="lazy"></div></a>
       {% for post in site.posts limit:4 %}{% if post.image %}
       <a class="bnr-sl" href="{{ post.url }}" style="--c:{% cycle '#3F5E50', '#2F4F73', '#7A5C8E', '#8A6A2E' %}"><div class="bnr-tx"><span class="tag">Blog · {{ post.tag }}</span><h2>{{ post.title }}</h2><p>{{ post.description | truncate: 110 }}</p><span class="bnr-bt">Ler o texto</span></div><div class="bnr-im"><img src="{{ post.image }}" alt="" loading="lazy"></div></a>
